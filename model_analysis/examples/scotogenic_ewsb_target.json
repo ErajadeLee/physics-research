@@ -1,0 +1,12 @@
+{
+  "target": {
+    "fields": ["Phi", "Omega"],
+    "preserve_factors": ["color"],
+    "generators": [
+      {"coefficients": [
+        {"factor": "weak", "generator": "K0", "coefficient": "1/2"},
+        {"factor": "Y", "generator": "Q", "coefficient": 1}
+      ]}
+    ]
+  }
+}

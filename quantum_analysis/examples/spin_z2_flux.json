@@ -1,0 +1,37 @@
+{
+  "schema": 2,
+  "name": "Mixed U(1) and Z2 lens-space obstruction",
+  "groups": [
+    {
+      "id": "Y",
+      "kind": "u1",
+      "charge_unit": 1
+    },
+    {
+      "id": "Z2",
+      "kind": "cyclic",
+      "order": 2,
+      "role": "gauge"
+    }
+  ],
+  "fields": [
+    {
+      "id": "f",
+      "spin": "weyl",
+      "flavours": 2,
+      "representations": {
+        "Y": 1,
+        "Z2": 1
+      }
+    },
+    {
+      "id": "g",
+      "spin": "weyl",
+      "flavours": 2,
+      "representations": {
+        "Y": -1,
+        "Z2": 0
+      }
+    }
+  ]
+}

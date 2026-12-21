@@ -1,0 +1,13 @@
+{
+  "real_symbols": [
+    "m2",
+    "lam",
+    "yt"
+  ],
+  "parameters": {
+    "c_V_1": "m2",
+    "c_V_2": "lam",
+    "c_Y_18": "yt"
+  },
+  "unspecified": "zero"
+}

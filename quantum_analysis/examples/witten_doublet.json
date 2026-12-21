@@ -1,0 +1,21 @@
+{
+  "groups": [
+    {
+      "kind": "lie",
+      "family": "A",
+      "rank": 1,
+      "id": "weak"
+    }
+  ],
+  "fields": [
+    {
+      "id": "psi",
+      "spin": "weyl",
+      "representations": {
+        "weak": [
+          1
+        ]
+      }
+    }
+  ]
+}

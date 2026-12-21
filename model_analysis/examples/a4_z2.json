@@ -1,0 +1,9 @@
+{
+  "vevs": [
+    {
+      "field": "Phi",
+      "amplitude": "v",
+      "components": [{"indices": [0], "coefficient": 1}]
+    }
+  ]
+}

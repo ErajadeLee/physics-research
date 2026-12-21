@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "name": "Three-generation Standard Model",
+  "sources": [
+    "Canonical SM electroweak Lagrangian"
+  ],
+  "conventions": [
+    "Q = T3+Y",
+    "All fermion carriers are left-handed Weyl fields"
+  ],
+  "symmetries": {
+    "gauge": [
+      "SU(3)_c",
+      "SU(2)_L",
+      "U(1)_Y"
+    ],
+    "discrete": []
+  },
+  "fields": [
+    {
+      "id": "Phi",
+      "spin": "scalar",
+      "su2": 2,
+      "y": "1/2",
+      "reality": "complex"
+    },
+    {
+      "id": "L",
+      "spin": "weyl",
+      "su2": 2,
+      "y": "-1/2",
+      "flavours": 3
+    },
+    {
+      "id": "ec",
+      "spin": "weyl",
+      "su2": 1,
+      "y": 1,
+      "flavours": 3
+    },
+    {
+      "id": "Q",
+      "spin": "weyl",
+      "su2": 2,
+      "y": "1/6",
+      "flavours": 3,
+      "color": 3
+    },
+    {
+      "id": "uc",
+      "spin": "weyl",
+      "su2": 1,
+      "y": "-2/3",
+      "flavours": 3,
+      "color": -3
+    },
+    {
+      "id": "dc",
+      "spin": "weyl",
+      "su2": 1,
+      "y": "1/3",
+      "flavours": 3,
+      "color": -3
+    }
+  ]
+}

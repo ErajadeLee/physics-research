@@ -1,0 +1,27 @@
+{
+  "groups": [
+    {
+      "kind": "u1",
+      "id": "Y"
+    },
+    {
+      "kind": "lie",
+      "family": "A",
+      "rank": 1,
+      "id": "W"
+    }
+  ],
+  "fields": [
+    {
+      "id": "H",
+      "flavours": 2,
+      "spin": "scalar",
+      "reps": {
+        "Y": "1/2",
+        "W": [
+          1
+        ]
+      }
+    }
+  ]
+}

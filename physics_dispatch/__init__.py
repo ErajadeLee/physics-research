@@ -1,0 +1,5 @@
+"""Optional application layer for Physics Suite. No network required."""
+from .api import invoke, tools_catalog
+
+__version__ = "0.19.0"
+__all__ = ["invoke", "tools_catalog"]

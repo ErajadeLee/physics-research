@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "name": "One unit of the Spin-Z4 mixed spin structure",
+  "groups": [
+    {
+      "id": "R",
+      "kind": "cyclic",
+      "order": 4,
+      "role": "global"
+    }
+  ],
+  "fields": [
+    {
+      "id": "psi",
+      "spin": "weyl",
+      "representations": {
+        "R": 1
+      }
+    },
+    {
+      "id": "S",
+      "spin": "scalar",
+      "representations": {
+        "R": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 2,
+  "name": "Z6 with a specified residual Z3 and a heavy pair",
+  "groups": [
+    {
+      "id": "A",
+      "kind": "cyclic",
+      "order": 6,
+      "role": "global"
+    }
+  ],
+  "fields": [
+    {
+      "id": "light",
+      "spin": "weyl",
+      "representations": {
+        "A": 1
+      }
+    },
+    {
+      "id": "a",
+      "spin": "weyl",
+      "representations": {
+        "A": 2
+      }
+    },
+    {
+      "id": "b",
+      "spin": "weyl",
+      "representations": {
+        "A": 1
+      }
+    },
+    {
+      "id": "S",
+      "spin": "scalar",
+      "representations": {
+        "A": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "kind": "cyclic",
+      "id": "P",
+      "order": 3
+    },
+    {
+      "kind": "cyclic",
+      "id": "R",
+      "order": 3
+    }
+  ],
+  "fields": [
+    {
+      "id": "X",
+      "spin": "scalar",
+      "reality": "complex",
+      "representations": {
+        "P": 1,
+        "R": 0
+      }
+    },
+    {
+      "id": "Y",
+      "spin": "scalar",
+      "reality": "complex",
+      "representations": {
+        "P": 0,
+        "R": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "real_symbols": [
+    "m2",
+    "lam"
+  ],
+  "parameters": {
+    "c_V_2": "m2/2",
+    "c_V_4": "lam/24"
+  },
+  "unspecified": "zero"
+}

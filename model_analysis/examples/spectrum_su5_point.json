@@ -1,0 +1,4 @@
+{
+  "parameters": {"v_GUT": "1/2", "c_V_2": 1, "c_V_3": 1, "c_V_4": 1, "g_gut": 1},
+  "solve_tadpoles": ["c_V_1"]
+}

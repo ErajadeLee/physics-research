@@ -1,0 +1,36 @@
+{
+  "real_symbols": [
+    "x",
+    "y"
+  ],
+  "unspecified": "zero",
+  "matrices": [
+    {
+      "factors": [
+        "~S",
+        "S"
+      ],
+      "matrix": [
+        [
+          "x",
+          0,
+          0
+        ],
+        [
+          0,
+          "y",
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "relations": [
+    "x-y",
+    "x-2"
+  ]
+}

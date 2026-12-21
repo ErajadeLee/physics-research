@@ -1,0 +1,24 @@
+{
+  "target": {
+    "fields": ["Sigma"],
+    "generators": [
+      {"coefficients": [{"factor": "gut", "generator": "K0", "coefficient": 1}]},
+      {"coefficients": [{"factor": "gut", "generator": "K1", "coefficient": 1}]},
+      {"coefficients": [{"factor": "gut", "generator": "K3", "coefficient": 1}]},
+      {"coefficients": [
+        {"factor": "gut", "generator": "K0", "coefficient": "-1/3"},
+        {"factor": "gut", "generator": "K1", "coefficient": "-2/3"},
+        {"factor": "gut", "generator": "K2", "coefficient": -1},
+        {"factor": "gut", "generator": "K3", "coefficient": "-1/2"}
+      ]},
+      {"coefficients": [{"factor": "gut", "generator": "R0", "coefficient": 1}]},
+      {"coefficients": [{"factor": "gut", "generator": "I0", "coefficient": 1}]},
+      {"coefficients": [{"factor": "gut", "generator": "R2", "coefficient": 1}]},
+      {"coefficients": [{"factor": "gut", "generator": "I2", "coefficient": 1}]},
+      {"coefficients": [{"factor": "gut", "generator": "R3", "coefficient": 1}]},
+      {"coefficients": [{"factor": "gut", "generator": "I3", "coefficient": 1}]},
+      {"coefficients": [{"factor": "gut", "generator": "R6", "coefficient": 1}]},
+      {"coefficients": [{"factor": "gut", "generator": "I6", "coefficient": 1}]}
+    ]
+  }
+}

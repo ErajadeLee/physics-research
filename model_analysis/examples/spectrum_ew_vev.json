@@ -1,0 +1,4 @@
+{
+  "vevs": [{"field": "H", "amplitude": "v", "components": [{"indices": [1, 0],
+    "coefficient": {"cyclotomic_order": 8, "coefficients": [0, "1/2", 0, "-1/2"]}}]}]
+}

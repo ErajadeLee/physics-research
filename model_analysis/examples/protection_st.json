@@ -1,0 +1,15 @@
+{
+  "real_symbols": [
+    "x",
+    "y"
+  ],
+  "parameters": {
+    "c_V_10": "x+I*y"
+  },
+  "unspecified": "independent",
+  "independent_mode": "common",
+  "relations": [
+    "x",
+    "y"
+  ]
+}

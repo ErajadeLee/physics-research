@@ -1,0 +1,24 @@
+{
+  "real_symbols": [
+    "lambda5"
+  ],
+  "parameters": {
+    "c_V_4": "lambda5/2"
+  },
+  "relations": [
+    "lambda5"
+  ],
+  "unspecified": "independent",
+  "independent_mode": "common",
+  "spectators": [
+    "lambda1",
+    "lambda2",
+    "lambda3",
+    "lambda4",
+    "g1",
+    "g2",
+    "T",
+    "Tnu",
+    "Tnue"
+  ]
+}

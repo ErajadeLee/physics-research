@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "name": "Charged scalar pair after a complex rotation",
+  "groups": [
+    {
+      "id": "Y",
+      "kind": "u1"
+    }
+  ],
+  "fields": [
+    {
+      "id": "T",
+      "spin": "scalar",
+      "flavours": 2,
+      "reps": {
+        "Y": 1
+      }
+    }
+  ]
+}

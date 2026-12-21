@@ -1,0 +1,12 @@
+{
+  "expression": "abef,efcd->abcd",
+  "dimensions": {"a": 2, "b": 2, "c": 2, "d": 2, "e": 2, "f": 2},
+  "real_symbols": ["lam"],
+  "tensors": {
+    "quartic": [
+      [[0, 0, 0, 0], "lam"],
+      [[1, 1, 1, 1], "lam"]
+    ]
+  },
+  "operands": ["quartic", "quartic"]
+}

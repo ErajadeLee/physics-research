@@ -1,0 +1,11 @@
+{
+  "schema": 2,
+  "name": "Spin(10) with 45_H and 16_H",
+  "groups": [
+    {"id": "gut", "kind": "lie", "family": "D", "rank": 5, "global_form": "Spin(10)"}
+  ],
+  "fields": [
+    {"id": "A45", "spin": "scalar", "reality": "real", "representations": {"gut": [0, 1, 0, 0, 0]}},
+    {"id": "S16", "spin": "scalar", "representations": {"gut": [0, 0, 0, 0, 1]}}
+  ]
+}

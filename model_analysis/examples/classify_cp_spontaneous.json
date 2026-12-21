@@ -1,0 +1,24 @@
+{
+  "unspecified": "zero",
+  "parameters": {
+    "c_V_1": -2,
+    "c_V_2": -4,
+    "c_V_4": -4,
+    "c_V_5": 1,
+    "c_V_8": 2,
+    "c_V_10": 2,
+    "c_V_13": 2
+  },
+  "vevs": [
+    {
+      "field": "S",
+      "flavour": 0,
+      "value": 1
+    },
+    {
+      "field": "S",
+      "flavour": 1,
+      "value": "(1+I*sqrt(3))/2"
+    }
+  ]
+}

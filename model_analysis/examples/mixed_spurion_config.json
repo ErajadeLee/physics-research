@@ -1,0 +1,17 @@
+{
+  "couplings": {
+    "a": ["X","X","X"],
+    "b": ["Y","Y","Y"]
+  },
+  "spurions": ["a","b"],
+  "targets": [
+    {
+      "id": "mixed",
+      "factors": ["X","X","X","~Y","~Y","~Y"]
+    },
+    {
+      "id": "neutral",
+      "factors": ["X","~X"]
+    }
+  ]
+}

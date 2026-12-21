@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "name": "Complete SU(5) restriction to the Standard Model Lie algebra",
+  "groups": [
+    {"id": "color", "kind": "lie", "family": "A", "rank": 2},
+    {"id": "weak", "kind": "lie", "family": "A", "rank": 1},
+    {"id": "Y", "kind": "u1", "charge_unit": "1/6"}
+  ],
+  "fields": [
+    {"id": "O", "spin": "scalar", "reality": "real", "representations": {"color": [1, 1], "weak": [0], "Y": 0}},
+    {"id": "T", "spin": "scalar", "reality": "real", "representations": {"color": [0, 0], "weak": [2], "Y": 0}},
+    {"id": "s", "spin": "scalar", "reality": "real", "representations": {"color": [0, 0], "weak": [0], "Y": 0}},
+    {"id": "X", "spin": "scalar", "representations": {"color": [1, 0], "weak": [1], "Y": "-5/6"}},
+    {"id": "dc", "spin": "weyl", "representations": {"color": [0, 1], "weak": [0], "Y": "1/3"}},
+    {"id": "L", "spin": "weyl", "representations": {"color": [0, 0], "weak": [1], "Y": "-1/2"}},
+    {"id": "Q", "spin": "weyl", "representations": {"color": [1, 0], "weak": [1], "Y": "1/6"}},
+    {"id": "uc", "spin": "weyl", "representations": {"color": [0, 1], "weak": [0], "Y": "-2/3"}},
+    {"id": "ec", "spin": "weyl", "representations": {"color": [0, 0], "weak": [0], "Y": 1}}
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "parameters": {"v": 1, "c_V_2": 1, "c_V_3": 1, "c_V_4": 2},
+  "solve_tadpoles": ["c_V_1"]
+}

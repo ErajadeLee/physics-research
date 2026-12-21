@@ -1,0 +1,58 @@
+name: Local calculations and packaging
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: ubuntu-latest
+            python: "3.12"
+          - os: windows-latest
+            python: "3.12"
+          - os: macos-latest
+            python: "3.12"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Build the combined wheel
+        run: python -m pip wheel --no-deps --wheel-dir dist .
+      - name: Install from wheel
+        working-directory: ${{ runner.temp }}
+        run: python -m pip install --pre --find-links "${{ github.workspace }}/dist" --no-index physics-research-suite --no-deps
+      - name: Install numerical dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Check installed entry point outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: physics-research plan gauge --example sm-gauge
+      - name: Check the host environment
+        run: python -I -B -X utf8 skills/physics-research/scripts/physics.py doctor
+      - name: Run regression tests
+        run: python -B -m unittest discover -s tests
+      - name: Verify analytic references
+        run: python -B benchmarks/check.py
+      - name: Build the skill
+        run: python -B tools/package_physics_skill.py
+      - name: Inspect candidate files
+        run: python -B tools/check_release.py

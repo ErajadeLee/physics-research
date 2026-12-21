@@ -1,0 +1,5 @@
+{
+  "name": "Electroweak Higgs sector",
+  "groups": [{"id": "W", "kind": "lie", "family": "A", "rank": 1}, {"id": "Y", "kind": "u1"}],
+  "fields": [{"id": "H", "spin": "scalar", "representations": {"W": [1], "Y": "1/2"}}]
+}

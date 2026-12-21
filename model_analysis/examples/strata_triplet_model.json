@@ -1,0 +1,8 @@
+{
+  "schema": 2,
+  "name": "Three equal-charge complex scalars",
+  "groups": [{"id": "Q", "kind": "u1", "role": "gauge"}],
+  "fields": [
+    {"id": "S", "spin": "scalar", "flavours": 3, "representations": {"Q": 1}}
+  ]
+}

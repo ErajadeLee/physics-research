@@ -1,0 +1,7 @@
+{
+  "real_symbols": ["x", "y", "a", "b"],
+  "unspecified": "zero",
+  "matrices": [
+    {"factors": ["~S", "S"], "matrix": [["x", "a+I*b"], ["a-I*b", "y"]]}
+  ]
+}

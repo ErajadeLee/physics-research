@@ -1,0 +1,24 @@
+{
+  "mu": 2,
+  "tree": -1,
+  "spectrum": [
+    {
+      "name": "S",
+      "kind": "scalar",
+      "m2": 4,
+      "multiplicity": 1
+    },
+    {
+      "name": "Z",
+      "kind": "vector",
+      "m2": 4,
+      "multiplicity": 3
+    },
+    {
+      "name": "N",
+      "kind": "fermion",
+      "m2": 4,
+      "multiplicity": 2
+    }
+  ]
+}

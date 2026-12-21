@@ -1,0 +1,10 @@
+{
+  "name": "Singlet–triplet scotogenic from field representations",
+  "include_sm": true,
+  "fields": [
+    {"id": "N", "spin": "weyl", "su2": 1, "y": 0, "z2": 1},
+    {"id": "Sigma", "spin": "weyl", "su2": 3, "y": 0, "z2": 1},
+    {"id": "eta", "spin": "scalar", "su2": 2, "y": "1/2", "z2": 1},
+    {"id": "Omega", "spin": "scalar", "su2": 3, "y": 0, "z2": 0, "reality": "real"}
+  ]
+}

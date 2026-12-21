@@ -1,0 +1,19 @@
+{
+  "name": "Two real singlets",
+  "schema": 2,
+  "groups": [],
+  "fields": [
+    {
+      "id": "X",
+      "spin": "scalar",
+      "reality": "real",
+      "representations": {}
+    },
+    {
+      "id": "Y",
+      "spin": "scalar",
+      "reality": "real",
+      "representations": {}
+    }
+  ]
+}

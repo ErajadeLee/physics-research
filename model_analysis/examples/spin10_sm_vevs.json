@@ -1,0 +1,10 @@
+{
+  "vevs": [
+    {"field": "A45", "amplitude": "v_A", "components": [
+      {"indices": [20], "coefficient": {"root_of_unity": [4, 1]}}
+    ]},
+    {"field": "S16", "amplitude": "v_S", "components": [
+      {"indices": [0], "coefficient": 1}
+    ]}
+  ]
+}

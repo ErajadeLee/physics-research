@@ -1,0 +1,22 @@
+{
+  "schema": 2,
+  "name": "Three Weyl singlets of Z3 charge one",
+  "groups": [
+    {
+      "id": "Z3",
+      "kind": "cyclic",
+      "order": 3,
+      "role": "gauge"
+    }
+  ],
+  "fields": [
+    {
+      "id": "chi",
+      "spin": "weyl",
+      "flavours": 3,
+      "representations": {
+        "Z3": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "name": "A4 complex triplet with external Z3 charge one",
+  "groups": [
+    {"id": "flavor", "kind": "finite", "order": 12, "catalog_id": 3},
+    {"id": "phase", "kind": "cyclic", "order": 3}
+  ],
+  "fields": [
+    {
+      "id": "Phi",
+      "spin": "scalar",
+      "reality": "complex",
+      "representations": {"flavor": 4, "phase": 1}
+    }
+  ]
+}

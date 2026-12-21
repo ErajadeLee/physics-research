@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "name": "Two complex scalars of equal gauge charge",
+  "groups": [
+    {
+      "id": "Q",
+      "kind": "u1",
+      "role": "gauge"
+    }
+  ],
+  "fields": [
+    {
+      "id": "S",
+      "spin": "scalar",
+      "flavours": 2,
+      "reps": {
+        "Q": 1
+      }
+    }
+  ]
+}

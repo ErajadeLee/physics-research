@@ -1,0 +1,8 @@
+{
+  "schema": 2,
+  "name": "SU(5) with a real adjoint scalar",
+  "groups": [{"id": "gut", "kind": "lie", "family": "A", "rank": 4}],
+  "fields": [
+    {"id": "Sigma", "spin": "scalar", "reality": "real", "representations": {"gut": [1, 0, 0, 1]}}
+  ]
+}

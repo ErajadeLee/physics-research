@@ -1,0 +1,10 @@
+{
+  "groups": [],
+  "fields": [
+    {
+      "id": "S",
+      "spin": "scalar",
+      "reality": "real"
+    }
+  ]
+}

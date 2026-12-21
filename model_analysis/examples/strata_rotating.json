@@ -1,0 +1,10 @@
+{
+  "real_symbols": ["t"],
+  "unspecified": "zero",
+  "matrices": [
+    {
+      "factors": ["~S", "S"],
+      "matrix": [[1, "t"], ["t", -1]]
+    }
+  ]
+}

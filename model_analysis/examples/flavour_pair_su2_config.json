@@ -1,0 +1,49 @@
+{
+  "unspecified": "zero",
+  "real_symbols": [
+    "m2",
+    "lam"
+  ],
+  "matrices": [
+    {
+      "factors": [
+        "~S",
+        "S"
+      ],
+      "matrix": [
+        [
+          "m2",
+          0
+        ],
+        [
+          0,
+          "m2"
+        ]
+      ]
+    }
+  ],
+  "parameters": {
+    "c_V_5": "lam",
+    "c_V_10": "2*lam",
+    "c_V_13": "lam"
+  },
+  "rotations": {
+    "S": [
+      [
+        "1/sqrt(2)",
+        "1/sqrt(2)"
+      ],
+      [
+        "1/sqrt(2)",
+        "-1/sqrt(2)"
+      ]
+    ]
+  },
+  "vevs": [
+    {
+      "field": "S",
+      "flavour": 0,
+      "value": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "real_symbols": [
+    "x"
+  ],
+  "beta": {
+    "x": "-1"
+  },
+  "initial": {
+    "x": 1
+  },
+  "mu_start": 1,
+  "mu_end": 10,
+  "samples": 5,
+  "loop_order": 1,
+  "normalization": "d/d ln mu",
+  "monitors": {
+    "root": "x"
+  }
+}

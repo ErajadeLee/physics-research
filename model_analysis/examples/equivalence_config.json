@@ -1,0 +1,56 @@
+{
+  "left": {
+    "unspecified": "zero",
+    "matrices": [
+      {
+        "factors": [
+          "~S",
+          "S"
+        ],
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      }
+    ]
+  },
+  "right": {
+    "unspecified": "zero",
+    "matrices": [
+      {
+        "factors": [
+          "~T",
+          "T"
+        ],
+        "matrix": [
+          [
+            2,
+            "-I"
+          ],
+          [
+            "I",
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  "rotations": {
+    "S": [
+      [
+        "1/sqrt(2)",
+        "I/sqrt(2)"
+      ],
+      [
+        "I/sqrt(2)",
+        "1/sqrt(2)"
+      ]
+    ]
+  }
+}

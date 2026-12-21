@@ -1,0 +1,7 @@
+{
+  "mu_start": 100,
+  "mu_end": 1000000,
+  "initial": {"g_color": 1.2, "g_weak": 0.65, "g_Y": 0.36},
+  "samples": 5,
+  "max_abs": 3.5
+}

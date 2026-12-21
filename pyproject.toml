@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physics-research-suite"
+dynamic = ["version", "dependencies"]
+description = "Local model calculations and verifiable research reports for particle physics"
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = ["Private :: Do Not Upload", "Programming Language :: Python :: 3"]
+
+[project.scripts]
+physics-research = "physics_dispatch.__main__:main"
+physics-research-mcp = "physics_dispatch.mcp_server:main"
+physics-core = "physics_core.__main__:main"
+model-analysis = "model_analysis.__main__:main"
+quantum-analysis = "quantum_analysis.__main__:main"
+physics-rge = "physics_rge.__main__:main"
+
+[tool.setuptools]
+include-package-data = false
+packages = [
+    "physics_core", "physics_dispatch", "physics_dispatch.reporting",
+    "model_analysis", "model_analysis.adapters", "quantum_analysis", "physics_rge"
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "physics_dispatch.release.VERSION"}
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "examples/*.json"]
+physics_core = ["data/StandardModel.json", "data/PROVENANCE.md", "native/*.c", "native/*.h"]
+model_analysis = ["requirements-spectrum.txt"]
+
+[tool.setuptools.data-files]
+"share/physics-research" = ["LICENSING.md", "THIRD_PARTY.md"]

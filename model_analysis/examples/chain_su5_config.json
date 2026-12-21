@@ -1,0 +1,19 @@
+{
+  "embedding": {
+    "factor_embeddings": [
+      {"target_factor": "color", "kind": "lie", "simple_roots": [
+        {"parent_factor": "gut", "root": [1, 0, 0, 0]},
+        {"parent_factor": "gut", "root": [0, 1, 0, 0]}
+      ]},
+      {"target_factor": "weak", "kind": "lie", "simple_roots": [
+        {"parent_factor": "gut", "root": [0, 0, 0, 1]}
+      ]},
+      {"target_factor": "Y", "kind": "u1", "generator": [
+        {"factor": "gut", "generator": "K0", "coefficient": "-1/3"},
+        {"factor": "gut", "generator": "K1", "coefficient": "-2/3"},
+        {"factor": "gut", "generator": "K2", "coefficient": -1},
+        {"factor": "gut", "generator": "K3", "coefficient": "-1/2"}
+      ]}
+    ]
+  }
+}

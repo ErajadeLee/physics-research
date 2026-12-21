@@ -1,0 +1,37 @@
+{
+  "vev_fields": [
+    "Phi",
+    "Omega"
+  ],
+  "couplings": {
+    "lambda5": [
+      "~Phi",
+      "~Phi",
+      "eta",
+      "eta"
+    ],
+    "portal": [
+      "~Phi",
+      "Phi",
+      "~eta",
+      "eta"
+    ]
+  },
+  "probe": [
+    "lambda5",
+    "portal"
+  ],
+  "targets": [
+    {
+      "id": "scalar_sextic",
+      "factors": [
+        "~eta",
+        "~eta",
+        "Phi",
+        "Phi",
+        "~Phi",
+        "Phi"
+      ]
+    }
+  ]
+}

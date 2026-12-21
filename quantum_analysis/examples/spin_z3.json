@@ -1,0 +1,37 @@
+{
+  "schema": 2,
+  "name": "Vectorlike Spin x SU(2) x U(1) x Z3",
+  "groups": [
+    {
+      "id": "weak",
+      "kind": "lie",
+      "family": "A",
+      "rank": 1,
+      "global_form": "SU(2)"
+    },
+    {
+      "id": "Y",
+      "kind": "u1",
+      "charge_unit": "1/2"
+    },
+    {
+      "id": "Z3",
+      "kind": "cyclic",
+      "order": 3,
+      "role": "gauge"
+    }
+  ],
+  "fields": [
+    {
+      "id": "psi",
+      "kind": "dirac",
+      "representations": {
+        "weak": [
+          1
+        ],
+        "Y": "1/2",
+        "Z3": 1
+      }
+    }
+  ]
+}

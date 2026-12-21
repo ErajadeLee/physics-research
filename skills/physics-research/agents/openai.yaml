@@ -1,0 +1,4 @@
+interface:
+  display_name: "Physics Research"
+  short_description: "Run scoped physics studies and propose further research"
+  default_prompt: "Use $physics-research to run the required checks for my field table and present original research ideas separately as uncomputed proposals in the report."

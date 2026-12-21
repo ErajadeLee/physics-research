@@ -1,0 +1,33 @@
+{
+  "unspecified": "zero",
+  "matrices": [
+    {
+      "factors": [
+        "~S",
+        "S"
+      ],
+      "matrix": [
+        [
+          2,
+          "I"
+        ],
+        [
+          "-I",
+          2
+        ]
+      ]
+    }
+  ],
+  "vevs": [
+    {
+      "field": "S",
+      "flavour": 0,
+      "value": "1+I"
+    },
+    {
+      "field": "S",
+      "flavour": 1,
+      "value": "1-I"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "vevs": [
+    {
+      "field": "Phi",
+      "amplitude": "v",
+      "components": [
+        {"indices": [0, 0], "coefficient": 1},
+        {"indices": [1, 0], "coefficient": {"root_of_unity": [3, 2]}},
+        {"indices": [2, 0], "coefficient": {"root_of_unity": [3, 1]}}
+      ]
+    }
+  ]
+}

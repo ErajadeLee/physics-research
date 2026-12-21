@@ -1,0 +1,25 @@
+{
+  "groups": [
+    {
+      "id": "q",
+      "kind": "cyclic",
+      "order": 5
+    }
+  ],
+  "fields": [
+    {
+      "id": "X",
+      "spin": "scalar",
+      "reps": {
+        "q": 1
+      }
+    },
+    {
+      "id": "Y",
+      "spin": "scalar",
+      "reps": {
+        "q": 2
+      }
+    }
+  ]
+}

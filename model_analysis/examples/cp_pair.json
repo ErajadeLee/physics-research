@@ -1,0 +1,21 @@
+{
+  "name": "CP in a charged scalar pair",
+  "schema": 2,
+  "groups": [
+    {
+      "id": "Q",
+      "role": "gauge",
+      "kind": "u1"
+    }
+  ],
+  "fields": [
+    {
+      "id": "S",
+      "spin": "scalar",
+      "flavours": 2,
+      "reps": {
+        "Q": 1
+      }
+    }
+  ]
+}

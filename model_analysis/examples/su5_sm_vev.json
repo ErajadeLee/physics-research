@@ -1,0 +1,13 @@
+{
+  "vevs": [
+    {
+      "field": "Sigma",
+      "amplitude": "v_GUT",
+      "components": [
+        {"indices": [11], "coefficient": "10/3"},
+        {"indices": [12], "coefficient": "-5/2"},
+        {"indices": [13], "coefficient": 2}
+      ]
+    }
+  ]
+}

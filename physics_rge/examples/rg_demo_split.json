@@ -1,0 +1,8 @@
+{
+  "name": "Illustrative polynomial flow, not a model-derived beta function",
+  "loop_order": 1,
+  "beta": {
+    "x": "2*x + 1",
+    "y": "2*y"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "mu_start": 1000.0,
+  "mu_end": 100000.0,
+  "samples": 17,
+  "initial": {
+    "g_color": 1.1,
+    "g_weak": 0.65,
+    "g_Y": 0.36,
+    "yt": 0.92,
+    "yN": 0.6,
+    "MN": 1000,
+    "m1sq": -8000,
+    "m2sq": 20000,
+    "lambda1": 0.26,
+    "lambda2": 0.2,
+    "lambda3": 0.15,
+    "lambda4": -0.05,
+    "lambda5": 1e-05
+  },
+  "monitors": {
+    "m_eta_squared": "m2sq",
+    "curvature_times_lambda1": "lambda1*m2sq-(lambda3+lambda4-lambda5)*m1sq"
+  }
+}

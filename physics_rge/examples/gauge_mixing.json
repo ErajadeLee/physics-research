@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "name": "Two Abelian gauge factors with kinetic mixing",
+  "groups": [
+    {"id":"Y","kind":"u1"},
+    {"id":"X","kind":"u1"}
+  ],
+  "fields": [
+    {"id":"D","kind":"dirac","representations":{"Y":1,"X":-2}},
+    {"id":"S","spin":"scalar","representations":{"Y":2,"X":1}}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Real Z2 scalar",
+  "groups": [{"id": "P", "kind": "cyclic", "order": 2}],
+  "fields": [{"id": "S", "spin": "scalar", "reality": "real", "representations": {"P": 1}}]
+}

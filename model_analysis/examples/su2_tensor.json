@@ -1,0 +1,9 @@
+{
+  "dimensions": [2, 2],
+  "generators": [
+    {"kind": "lie", "matrices": [[[0, 1], [0, 0]], [[0, 1], [0, 0]]]},
+    {"kind": "lie", "matrices": [[[0, 0], [1, 0]], [[0, 0], [1, 0]]]},
+    {"kind": "lie", "matrices": [[[1, 0], [0, -1]], [[1, 0], [0, -1]]]}
+  ],
+  "exchanges": [{"slots": [0, 1], "sign": -1}]
+}

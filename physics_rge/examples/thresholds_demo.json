@@ -1,0 +1,164 @@
+{
+  "mu_start": 100000,
+  "initial": {
+    "y11r": 0.4,
+    "y11i": 0.1,
+    "y12r": -0.2,
+    "y12i": 0.3,
+    "y21r": 0.05,
+    "y21i": -0.2,
+    "y22r": 0.3,
+    "y22i": 0.07,
+    "MH": 10000,
+    "ML": 1000
+  },
+  "regimes": [
+    {
+      "name": "UV-toy",
+      "mu_end": 10000,
+      "loop_order": 1,
+      "normalization": "(4 pi)^2 d/d ln mu",
+      "samples": 7,
+      "real_symbols": [
+        "y11r",
+        "y11i",
+        "y12r",
+        "y12i",
+        "y21r",
+        "y21i",
+        "y22r",
+        "y22i",
+        "MH",
+        "ML"
+      ],
+      "beta": {
+        "y11r": "(y11r**2+y11i**2+y12r**2+y12i**2)*y11r+(y11r*y21r+y11i*y21i+y12r*y22r+y12i*y22i)*y21r-(y11i*y21r-y11r*y21i+y12i*y22r-y12r*y22i)*y21i",
+        "y11i": "(y11r**2+y11i**2+y12r**2+y12i**2)*y11i+(y11r*y21r+y11i*y21i+y12r*y22r+y12i*y22i)*y21i+(y11i*y21r-y11r*y21i+y12i*y22r-y12r*y22i)*y21r",
+        "y21r": "(y21r**2+y21i**2+y22r**2+y22i**2)*y21r+(y11r*y21r+y11i*y21i+y12r*y22r+y12i*y22i)*y11r+(y11i*y21r-y11r*y21i+y12i*y22r-y12r*y22i)*y11i",
+        "y21i": "(y21r**2+y21i**2+y22r**2+y22i**2)*y21i+(y11r*y21r+y11i*y21i+y12r*y22r+y12i*y22i)*y11i-(y11i*y21r-y11r*y21i+y12i*y22r-y12r*y22i)*y11r",
+        "y12r": "(y11r**2+y11i**2+y12r**2+y12i**2)*y12r+(y11r*y21r+y11i*y21i+y12r*y22r+y12i*y22i)*y22r-(y11i*y21r-y11r*y21i+y12i*y22r-y12r*y22i)*y22i",
+        "y12i": "(y11r**2+y11i**2+y12r**2+y12i**2)*y12i+(y11r*y21r+y11i*y21i+y12r*y22r+y12i*y22i)*y22i+(y11i*y21r-y11r*y21i+y12i*y22r-y12r*y22i)*y22r",
+        "y22r": "(y21r**2+y21i**2+y22r**2+y22i**2)*y22r+(y11r*y21r+y11i*y21i+y12r*y22r+y12i*y22i)*y12r+(y11i*y21r-y11r*y21i+y12i*y22r-y12r*y22i)*y12i",
+        "y22i": "(y21r**2+y21i**2+y22r**2+y22i**2)*y22i+(y11r*y21r+y11i*y21i+y12r*y22r+y12i*y22i)*y12i-(y11i*y21r-y11r*y21i+y12i*y22r-y12r*y22i)*y12r",
+        "ML": 0,
+        "MH": 0
+      },
+      "monitors": {
+        "Y11_real_example": "y11r-199/500"
+      }
+    },
+    {
+      "name": "one-heavy-toy",
+      "mu_end": 1000,
+      "loop_order": 1,
+      "normalization": "(4 pi)^2 d/d ln mu",
+      "samples": 7,
+      "beta": {
+        "ML": 0,
+        "l1r": "(l1r**2+l1i**2+l2r**2+l2i**2)*l1r",
+        "l1i": "(l1r**2+l1i**2+l2r**2+l2i**2)*l1i",
+        "l2r": "(l1r**2+l1i**2+l2r**2+l2i**2)*l2r",
+        "l2i": "(l1r**2+l1i**2+l2r**2+l2i**2)*l2i",
+        "K11r": 0,
+        "K11i": 0,
+        "K12r": 0,
+        "K12i": 0,
+        "K22r": 0,
+        "K22i": 0
+      },
+      "match": {
+        "ML": "ML",
+        "l1r": "(y11r+y12i)/sqrt(2)",
+        "l1i": "(y11i-y12r)/sqrt(2)",
+        "l2r": "(y21r+y22i)/sqrt(2)",
+        "l2i": "(y21i-y22r)/sqrt(2)",
+        "K11r": {
+          "numerator": "(y11r-y12i)*(y11r-y12i)-(y11i+y12r)*(y11i+y12r)",
+          "denominator": "2*MH"
+        },
+        "K11i": {
+          "numerator": "(y11r-y12i)*(y11i+y12r)+(y11i+y12r)*(y11r-y12i)",
+          "denominator": "2*MH"
+        },
+        "K12r": {
+          "numerator": "(y11r-y12i)*(y21r-y22i)-(y11i+y12r)*(y21i+y22r)",
+          "denominator": "2*MH"
+        },
+        "K12i": {
+          "numerator": "(y11r-y12i)*(y21i+y22r)+(y11i+y12r)*(y21r-y22i)",
+          "denominator": "2*MH"
+        },
+        "K22r": {
+          "numerator": "(y21r-y22i)*(y21r-y22i)-(y21i+y22r)*(y21i+y22r)",
+          "denominator": "2*MH"
+        },
+        "K22i": {
+          "numerator": "(y21r-y22i)*(y21i+y22r)+(y21i+y22r)*(y21r-y22i)",
+          "denominator": "2*MH"
+        }
+      },
+      "real_symbols": [
+        "ML",
+        "l1r",
+        "l1i",
+        "l2r",
+        "l2i",
+        "K11r",
+        "K11i",
+        "K12r",
+        "K12i",
+        "K22r",
+        "K22i"
+      ]
+    },
+    {
+      "name": "light-toy",
+      "mu_end": 100,
+      "loop_order": 1,
+      "normalization": "(4 pi)^2 d/d ln mu",
+      "samples": 7,
+      "beta": {
+        "K11r": 0,
+        "K11i": 0,
+        "K12r": 0,
+        "K12i": 0,
+        "K22r": 0,
+        "K22i": 0
+      },
+      "match": {
+        "K11r": {
+          "numerator": "K11r*ML+l1r*l1r-l1i*l1i",
+          "denominator": "ML"
+        },
+        "K11i": {
+          "numerator": "K11i*ML+l1r*l1i+l1i*l1r",
+          "denominator": "ML"
+        },
+        "K12r": {
+          "numerator": "K12r*ML+l1r*l2r-l1i*l2i",
+          "denominator": "ML"
+        },
+        "K12i": {
+          "numerator": "K12i*ML+l1r*l2i+l1i*l2r",
+          "denominator": "ML"
+        },
+        "K22r": {
+          "numerator": "K22r*ML+l2r*l2r-l2i*l2i",
+          "denominator": "ML"
+        },
+        "K22i": {
+          "numerator": "K22i*ML+l2r*l2i+l2i*l2r",
+          "denominator": "ML"
+        }
+      },
+      "real_symbols": [
+        "K11r",
+        "K11i",
+        "K12r",
+        "K12i",
+        "K22r",
+        "K22i"
+      ]
+    }
+  ]
+}

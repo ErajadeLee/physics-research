@@ -1,0 +1,24 @@
+{
+  "couplings": {
+    "linear": [
+      "S"
+    ],
+    "cubic": [
+      "S",
+      "S",
+      "S"
+    ]
+  },
+  "targets": [
+    {
+      "id": "odd",
+      "factors": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 2,
+  "name": "Real A4 triplet restricted to a residual Z3",
+  "groups": [{"id": "residual", "kind": "cyclic", "order": 3}],
+  "fields": [
+    {"id": "s", "spin": "scalar", "reality": "real", "representations": {"residual": 0}},
+    {"id": "z", "spin": "scalar", "representations": {"residual": 1}}
+  ]
+}

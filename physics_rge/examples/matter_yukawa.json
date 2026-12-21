@@ -1,0 +1,21 @@
+{
+  "fields": [
+    "s"
+  ],
+  "real_symbols": [
+    "m2",
+    "lam",
+    "y"
+  ],
+  "potential": "m2*s**2/2 + lam*s**4/24",
+  "weyl_mass": [
+    [
+      0,
+      "y*s"
+    ],
+    [
+      "y*s",
+      0
+    ]
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "real_symbols": ["t"],
+  "parameters": {"c_V_10": "t"},
+  "unspecified": "independent",
+  "independent_mode": "common"
+}

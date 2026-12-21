@@ -1,0 +1,27 @@
+{
+  "real_symbols": [
+    "m1sq",
+    "m2sq",
+    "lambda1",
+    "lambda2",
+    "lambda3",
+    "lambda4",
+    "lambda5",
+    "yt",
+    "yN",
+    "MN"
+  ],
+  "parameters": {
+    "c_V_1": "m1sq",
+    "c_V_2": "m2sq",
+    "c_V_3": "lambda1/2",
+    "c_V_4": "lambda5/2",
+    "c_V_5": "lambda3",
+    "c_V_6": "lambda3+lambda4",
+    "c_V_7": "lambda2/2",
+    "c_Y_27": "yt",
+    "c_Y_1": "yN",
+    "c_M_1": "MN/2"
+  },
+  "unspecified": "zero"
+}

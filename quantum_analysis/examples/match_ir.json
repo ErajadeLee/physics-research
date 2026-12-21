@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "name": "Massless residual Z3 fermion",
+  "groups": [
+    {
+      "id": "H",
+      "kind": "cyclic",
+      "order": 3,
+      "role": "global"
+    }
+  ],
+  "fields": [
+    {
+      "id": "chi",
+      "spin": "weyl",
+      "representations": {
+        "H": 1
+      }
+    }
+  ]
+}

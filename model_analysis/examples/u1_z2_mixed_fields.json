@@ -1,0 +1,10 @@
+{
+  "name": "Combined continuous and finite stabilizer benchmark",
+  "groups": [
+    {"id": "U", "kind": "u1", "role": "gauge", "charge_unit": "1"},
+    {"id": "P", "kind": "cyclic", "role": "global", "order": 2}
+  ],
+  "fields": [
+    {"id": "S", "spin": "scalar", "representations": {"U": 1, "P": 1}}
+  ]
+}

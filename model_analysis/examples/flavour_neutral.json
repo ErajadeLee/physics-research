@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "name": "Three identical neutral Weyl carriers",
+  "groups": [],
+  "fields": [
+    {
+      "id": "N",
+      "spin": "weyl",
+      "flavours": 3
+    }
+  ]
+}

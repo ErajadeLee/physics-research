@@ -1,0 +1,13 @@
+{
+  "real_symbols": [
+    "x",
+    "y"
+  ],
+  "relations": [
+    "x**2 - 2",
+    "y-x"
+  ],
+  "nonnegative": [
+    "x"
+  ]
+}

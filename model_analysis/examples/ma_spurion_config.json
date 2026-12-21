@@ -1,0 +1,13 @@
+{
+  "vev_fields": ["Phi"],
+  "couplings": {
+    "lambda5": ["~Phi","~Phi","eta","eta"]
+  },
+  "spurions": ["lambda5"],
+  "targets": [
+    {
+      "id": "scalar_sextic",
+      "factors": ["~eta","~eta","Phi","Phi","~Phi","Phi"]
+    }
+  ]
+}

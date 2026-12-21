@@ -1,0 +1,39 @@
+{
+  "name": "Ma scotogenic model, lambda5 = 0",
+  "relations": [
+    "lambda5"
+  ],
+  "loop_order": 1,
+  "normalization": "(4 pi)^2 d/d ln mu",
+  "reference": "Merle and Platscher, arXiv:1507.06314, Appendix A, Eqs. (A-4d) and (A-4e)",
+  "real_symbols": [
+    "lambda5",
+    "lambda1",
+    "lambda2",
+    "lambda3",
+    "lambda4",
+    "g1",
+    "g2",
+    "T",
+    "Tnu",
+    "Tnue"
+  ],
+  "beta": {
+    "lambda4": "2*(lambda1+lambda2)*lambda4 + 8*lambda3*lambda4 + 4*lambda4**2 + 8*lambda5**2 + 3*g1**2*g2**2 - 3*lambda4*(g1**2+3*g2**2) + 2*lambda4*(T+Tnu) + 4*Tnue",
+    "lambda5": "lambda5*(2*(lambda1+lambda2)+8*lambda3+12*lambda4-3*(g1**2+3*g2**2)+2*(T+Tnu))"
+  },
+  "witnesses": [
+    {
+      "lambda1": 1,
+      "lambda2": 1,
+      "lambda3": 0,
+      "lambda4": 0,
+      "lambda5": 0,
+      "g1": 1,
+      "g2": 1,
+      "T": 0,
+      "Tnu": 0,
+      "Tnue": 0
+    }
+  ]
+}

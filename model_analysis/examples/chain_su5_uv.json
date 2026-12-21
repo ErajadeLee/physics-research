@@ -1,0 +1,10 @@
+{
+  "schema": 2,
+  "name": "SU(5) real adjoint and one chiral matter generation",
+  "groups": [{"id": "gut", "kind": "lie", "family": "A", "rank": 4}],
+  "fields": [
+    {"id": "Sigma", "spin": "scalar", "reality": "real", "representations": {"gut": [1, 0, 0, 1]}},
+    {"id": "Fbar5", "spin": "weyl", "representations": {"gut": [0, 0, 0, 1]}},
+    {"id": "F10", "spin": "weyl", "representations": {"gut": [0, 1, 0, 0]}}
+  ]
+}

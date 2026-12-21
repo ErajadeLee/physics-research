@@ -1,0 +1,10 @@
+{
+  "fields": [
+    "s"
+  ],
+  "real_symbols": [
+    "m2",
+    "lam"
+  ],
+  "potential": "m2*s**2/2 + lam*s**4/24"
+}

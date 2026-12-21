@@ -1,0 +1,26 @@
+{
+  "groups": [
+    {
+      "kind": "cyclic",
+      "order": 3,
+      "id": "H",
+      "role": "global"
+    }
+  ],
+  "fields": [
+    {
+      "id": "S",
+      "spin": "scalar",
+      "reps": {
+        "H": 0
+      }
+    },
+    {
+      "id": "P",
+      "spin": "weyl",
+      "reps": {
+        "H": 1
+      }
+    }
+  ]
+}
