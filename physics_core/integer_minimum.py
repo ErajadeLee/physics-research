@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Nonnegative integer degree minimization with equality and cyclic rows."""
 
 from collections import deque

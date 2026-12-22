@@ -1,9 +1,11 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Physical checks of the portable field-table action compiler."""
 
 from collections import Counter
 import json
 from pathlib import Path
-import os
 import unittest
 
 from model_analysis.analysis import analyze
@@ -43,7 +45,6 @@ class LagrangianTests(unittest.TestCase):
                                          ("Phi", "Q", "dc"): 9,
                                          ("L", "Phi", "ec"): 9})
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_real_su3_adjoint_and_finite_a4_scalar(self):
         document = json.loads((ROOT / "model_analysis/examples/su3_a4.json").read_text(encoding="utf-8"))
         report = compile_lagrangian(document)
@@ -76,7 +77,6 @@ class LagrangianTests(unittest.TestCase):
         self.assertEqual(actions, {"g_U": imaginary / 2, "g_V": -3 * imaginary})
         self.assertEqual({int(term["operator_dimension"]) for term in report["local_terms"]}, {2, 4})
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_pseudoreal_finite_fermion_needs_two_flavours_for_mass(self):
         group = {"id": "Q8", "kind": "finite", "order": 8, "catalog_id": 4}
         field = {"id": "psi", "spin": "weyl", "representations": {"Q8": 5}}

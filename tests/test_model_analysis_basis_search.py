@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Full-action regression tests for CP and continuous basis searches."""
 from pathlib import Path
 import unittest

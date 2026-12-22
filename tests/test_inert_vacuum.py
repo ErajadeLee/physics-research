@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Check the doublet orbit reduction and exact two-coordinate extrema."""
 from copy import deepcopy
 from fractions import Fraction

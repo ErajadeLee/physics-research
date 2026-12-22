@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """User-owned authorization and coverage for an individual research session."""
 from copy import deepcopy
 import json
@@ -133,7 +136,7 @@ def _scope(model):
     return required, suggestions
 
 
-def make_contract(model, *, tasks=None, objective="模型一致性与结构 / Model consistency and structure",
+def make_contract(model, *, tasks=None, objective="Model consistency and structure",
                   inputs=None, budget=None, required_controls=None, require_interpretation=False,
                   scope_mode="strict"):
     """Freeze the requested coverage and any explicitly supplied task settings."""

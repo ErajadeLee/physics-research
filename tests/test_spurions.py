@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Physics-level checks of the Abelian spurion interface."""
 
 import json

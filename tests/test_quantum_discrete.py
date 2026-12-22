@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent checks of the Spin x Z_n invariants and product backgrounds."""
 import cmath
 from contextlib import redirect_stderr, redirect_stdout
@@ -7,7 +10,6 @@ import json
 from math import pi
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import os
 import unittest
 from unittest.mock import patch
 
@@ -137,7 +139,6 @@ class DiscreteTests(unittest.TestCase):
                     self.assertAlmostEqual(cmath.exp(2j*pi*eta),
                                            cmath.exp(2j*pi*float(Fraction(phase))), places=10)
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_unsupported_finite_or_joint_factors(self):
         m = cyclic(3, 1, -1)
         m["groups"].append({"id": "A4", "kind": "finite", "order": 12, "catalog_id": 3})
@@ -191,7 +192,7 @@ class DiscreteTests(unittest.TestCase):
             self.assertTrue(r["input_report"]["model_id_verified"])
             self.assertEqual(r["checks"], read_model_document(a["report_json"])["checks"])
             md = Path(b["report_markdown"]).read_text(encoding="utf-8")
-            for term in ("模数", "相位", "必要条件", "电荷单位", "1808.02881", "1808.00009"):
+            for term in ("Modulus", "Phase (turns)", "necessary conditions", "charge units", "1808.02881", "1808.00009"):
                 self.assertIn(term, md)
 
 

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact invariant tensors from explicit continuous or finite generator actions."""
 
 from __future__ import annotations

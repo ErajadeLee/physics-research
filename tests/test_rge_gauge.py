@@ -1,9 +1,11 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent checks of the field-table gauge generator and its transport."""
 from fractions import Fraction
 from importlib.resources import files
 import json
 from math import comb
-import os
 import unittest
 
 from physics_core import LieGroup, Model
@@ -68,7 +70,6 @@ class GaugeGenerationTests(unittest.TestCase):
         self.assertEqual(r["contributions"][0]["total_multiplicity"], dim)
         self.assertEqual(Fraction(r["coefficients"]["L"]), -Fraction(11*n,3)+dim*expected/(3*(n*n-1)))
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_global_irreps_and_dirac(self):
         doc = {"groups":[dict(id="Q",kind="u1",charge_unit="1/6"),
                          dict(id="S",kind="lie",role="global",family="A",rank=1),

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Versioned, immutable model snapshots shared by classical and quantum analyses."""
 from __future__ import annotations
 

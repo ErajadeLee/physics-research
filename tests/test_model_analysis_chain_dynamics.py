@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """One UV potential must be used across candidate breaking-chain backgrounds."""
 from copy import deepcopy
 import unittest

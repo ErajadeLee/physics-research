@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Classical scalar potential, global certificate and witness checks."""
 from importlib.resources import files
 import json

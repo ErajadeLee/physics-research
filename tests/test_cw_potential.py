@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """One-loop normalizations and independent eight-real-field checks."""
 from copy import deepcopy
 from importlib.resources import files
@@ -54,7 +57,7 @@ class CWTests(unittest.TestCase):
         self.assertAlmostEqual(p["loop_imag"],1/(4*math.pi))
         self.assertEqual(p["spectrum"][1]["loop_real"],0)
         self.assertIsNone(p["spectrum"][1]["log_ratio"])
-        self.assertIn("负",cw_markdown(r))
+        self.assertIn("Negative scalar mass squared", cw_markdown(r))
         json.dumps(r,allow_nan=False)
 
     def test_inert_spectrum_and_symmetry(self):

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact homogeneous lifts of rational phase constraints."""
 from fractions import Fraction as F
 from itertools import product

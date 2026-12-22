@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact polynomial vector fields, ordinary ideal closure and real witnesses."""
 from __future__ import annotations
 

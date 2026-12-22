@@ -1,8 +1,10 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent exact subgroup and branching benchmarks for finite chain steps."""
 from copy import deepcopy
 import json
 from pathlib import Path
-import os
 import unittest
 
 from model_analysis.chain_finite import (FiniteProduct, finite_embedding_candidates,
@@ -23,7 +25,6 @@ def a4(name='A'):
 
 
 class FiniteChainTests(unittest.TestCase):
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_a4_to_z3_embedding_triplet_restriction_and_vev(self):
         model = json.loads((EXAMPLES/'a4_triplet.json').read_text())
         compiled = compile_lagrangian(model)
@@ -40,7 +41,6 @@ class FiniteChainTests(unittest.TestCase):
         report = break_model(model, {'vevs':[{'field':'Phi', 'amplitude':'v', 'components':fixed['directions'][0]}]})
         self.assertEqual(report['residual_symmetry']['discrete']['embedding']['elements'], embedding['element_images'])
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_a4_to_z2_and_to_identity(self):
         uv = [a4()]
         result = finite_embedding_candidates(uv, [cyclic('P',2)])
@@ -51,7 +51,6 @@ class FiniteChainTests(unittest.TestCase):
         self.assertEqual(finite_restriction({'representations':{'A':4}}, uv, [], trivial)['branches'],
                          [{'representations':{},'multiplicity':3,'dimension':1}])
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_nonabelian_target_embeddings(self):
         uv = [a4()]
         ir = [{'id':'V','kind':'finite','order':4,'catalog_id':2,'role':'global'}]
@@ -70,7 +69,6 @@ class FiniteChainTests(unittest.TestCase):
         fixed = finite_fixed_spaces(compile_lagrangian(model),diagonal)['fixed_spaces'][0]
         self.assertEqual(fixed['directions'],[[{'indices':[0,0],'coefficient':1}]])
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_explicit_embeddings_are_independently_validated(self):
         uv, ir = [a4()], [cyclic('Z',3)]
         images = [[0],[1],[4]]
@@ -84,7 +82,6 @@ class FiniteChainTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             finite_embedding_candidates([cyclic('P',2,'gauge')],[cyclic('Q',2)],element_images=[[0],[1]])
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_cutoffs_are_not_nonexistence_proofs(self):
         truncated = finite_embedding_candidates([a4()],[cyclic('Z',3)],max_candidates=1)
         self.assertEqual(truncated['status'],'inconclusive')
@@ -113,7 +110,6 @@ class FiniteChainTests(unittest.TestCase):
         fixed = finite_fixed_spaces(compiled,unbroken_parity)['fixed_spaces'][0]
         self.assertEqual(fixed['real_dimension_per_flavour'],0)
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_incomplete_generator_certificate_is_rejected(self):
         model = json.loads((EXAMPLES/'a4_triplet.json').read_text())
         compiled = compile_lagrangian(model)

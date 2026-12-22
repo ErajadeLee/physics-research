@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent analytic checks of the fixed-scale one-loop search."""
 from copy import deepcopy
 import json

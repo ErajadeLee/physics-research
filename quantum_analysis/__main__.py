@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Run anomaly checks and test supplied polynomial RG equations."""
 import argparse
 import json
@@ -84,7 +87,9 @@ def _run(args):
         data, markdown = base/"evidence.json", base/"evidence.md"
         data.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
         markdown.write_text(evidence_markdown(report), encoding="utf-8")
-        return {**{k:report.get(k) for k in ("status", "task", "model_id","anomaly_status","current_status","classical_status","rg_status")},
+        return {**{k:report[k] for k in ("status", "complete", "task", "model_id", "anomaly_status",
+                                         "current_status", "classical_status", "rg_status", "discrete_status",
+                                         "discrete_channel_count", "discrete_residues")},
                 "report_json":str(data), "report_markdown":str(markdown)}
     if args.command == "rg-stability":
         from physics_core import attach_relations

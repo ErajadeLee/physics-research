@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Linear combinations of explicit multiplet rephasings, with exact charges."""
 from fractions import Fraction
 

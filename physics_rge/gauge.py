@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """One-loop gauge running from normalized field tables, with rational arithmetic.
 
 The matrix convention is q^T G A. No action compiler, computer algebra

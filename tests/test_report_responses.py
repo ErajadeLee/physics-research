@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Report sessions use local computations and offline Responses test doubles."""
 import json
 from types import SimpleNamespace

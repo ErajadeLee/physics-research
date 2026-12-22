@@ -1,10 +1,13 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Local-only publication and verification. Never accept a report path from the LLM."""
 from pathlib import Path
 import json
 
 from physics_core import read_model_document, source_digest
 from ..release import environment
-from .render import render_html, render_markdown
+from .render import check_language, render_html, render_markdown
 from .session import ReportSession
 from .validation import validate_report
 
@@ -33,8 +36,9 @@ def _replay_inputs(report, receipts):
                 actions=actions)
 
 
-def export_report(directory, report, receipts):
+def export_report(directory, report, receipts, *, language="en"):
     """Write only a new directory. report.json is the last file, marking a finished export."""
+    check_language(language)
     result = validate_report(report, receipts)
     if result["issues"]:
         raise ValueError("Report validation failed. " + " ".join(result["issues"]))
@@ -44,9 +48,9 @@ def export_report(directory, report, receipts):
     for key, data in receipts.items():
         _save(root / "evidence" / (key + ".json"), _json(data))
     _save(root / "replay.json", _json(_replay_inputs(report, receipts)))
-    _save(root / "report.md", render_markdown(report))
-    _save(root / "report.html", render_html(report))
-    provenance = dict(report_id=report["report_id"], environment=environment())
+    _save(root / "report.md", render_markdown(report, language=language))
+    _save(root / "report.html", render_html(report, language=language))
+    provenance = dict(report_id=report["report_id"], environment=environment(), language=language)
     _save(root / "environment.json", _json(dict(provenance, digest=source_digest(provenance))))
     _save(root / "report.json", _json(report))
     return dict(result, directory=str(root.resolve()))
@@ -66,7 +70,8 @@ def _verify(root):
     outcome = validate_report(report, receipts)
     if outcome["issues"]:
         return outcome
-    # Legacy bundles predate the distribution and environment manifest.
+    # Earlier bundles only supported the original Chinese/English view.
+    language = "both"
     if "scope_mode" in report["contract"] or (root / "environment.json").exists():
         manifest = read_model_document(root / "environment.json")
         digest = manifest.pop("digest", None) if isinstance(manifest, dict) else None
@@ -74,7 +79,9 @@ def _verify(root):
                 or not isinstance(manifest.get("environment"), dict)
                 or digest != source_digest(manifest)):
             return dict(status="error", report_status="invalid", issues=["Invalid environment.json."])
-    expected = {"report.md": render_markdown(report), "report.html": render_html(report),
+        language = manifest.get("language", "both")
+    expected = {"report.md": render_markdown(report, language=language),
+                "report.html": render_html(report, language=language),
                 "replay.json": _json(_replay_inputs(report, receipts))}
     for filename, content in expected.items():
         if (root / filename).read_text(encoding="utf-8") != content:
@@ -82,8 +89,9 @@ def _verify(root):
     return outcome
 
 
-def run_local(settings, *, plan_only=False, directory=None):
+def run_local(settings, *, plan_only=False, directory=None, language="en"):
     """Execute a user-supplied sequence offline. No implicit LLM calls or invented inputs."""
+    check_language(language)
     if not isinstance(settings, dict):
         raise ValueError("Expected a research contract object.")
     settings = settings.copy()
@@ -107,4 +115,4 @@ def run_local(settings, *, plan_only=False, directory=None):
             result = session.invoke("physics_run", {"inputs": {}, **action})
         if result["status"] == "budget_exhausted":
             break
-    return session.export(directory) if directory is not None else session.generate()
+    return session.export(directory, language=language) if directory is not None else session.generate()

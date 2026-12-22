@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared model identity, exact representations, invariant tensors and native backend."""
 
 __version__ = "0.7.0"

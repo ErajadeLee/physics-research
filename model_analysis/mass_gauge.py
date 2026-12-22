@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Gauge-boson mass and kinetic matrices at an explicitly shifted background.
 
 The matrices retain the compiler's compact, generally non-orthonormal gauge

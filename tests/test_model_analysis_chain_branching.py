@@ -1,5 +1,7 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent dimension and character checks for UV to IR field matching."""
-import os
 import unittest
 
 from model_analysis.chain_branching import branch_fields, match_models
@@ -74,7 +76,6 @@ class ChainBranchingTests(unittest.TestCase):
         self.assertEqual(result['decoupling']['status'], 'assumed')
         self.assertFalse(result['decoupling']['mass_hierarchy_verified'])
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_symmetric_su6_representation_and_dropped_finite_multiplicity(self):
         uv = {'groups': [{'id': 'G', 'kind': 'lie', 'family': 'A', 'rank': 5},
                          {'id': 'A4', 'kind': 'finite', 'order': 12, 'catalog_id': 3}],
@@ -103,7 +104,6 @@ class ChainBranchingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             branch_fields(uv, ir, embedding)
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_a4_real_triplet_to_z3_matches_real_plus_complex_scalar(self):
         from model_analysis.chain_finite import finite_embedding_candidates
         uv = {'groups': [{'id': 'A', 'kind': 'finite', 'order': 12, 'catalog_id': 3}],

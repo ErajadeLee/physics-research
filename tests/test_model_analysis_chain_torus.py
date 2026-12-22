@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact membership of known pure-U(1) remnants in connected target tori."""
 
 from fractions import Fraction

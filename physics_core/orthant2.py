@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Closed-form constrained minimization for two nonnegative coordinates.
 
 Use exact rational arithmetic for all sign and ordering tests. Input floats

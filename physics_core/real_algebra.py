@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact zero-dimensional real loci and quadratic optimization on an orthant."""
 from __future__ import annotations
 

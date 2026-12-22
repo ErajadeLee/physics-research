@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Bounded, per-investigation tool context. No shared evidence store or agent-supplied paths."""
 from copy import deepcopy
 from time import monotonic
@@ -114,10 +117,10 @@ class ReportSession:
     def validate(self):
         return validate_report(self.generate(), {m["id"]: r for m, r in self._records})
 
-    def export(self, directory, *, stop_reason="requested"):
+    def export(self, directory, *, stop_reason="requested", language="en"):
         """Explicit local host operation. Not a tool in the LLM or MCP catalog."""
         from .bundle import export_report
-        return export_report(directory, self.generate(stop_reason), self.receipts())
+        return export_report(directory, self.generate(stop_reason), self.receipts(), language=language)
 
     def _plan_calculation(self, name, args, records):
         contract = self._scope()

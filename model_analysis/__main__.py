@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Command-line entry points for portable Model Analysis."""
 
 from __future__ import annotations
@@ -188,7 +191,7 @@ def main():
             out = base/"inert-vacuum.json"
             out.write_text(json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2)+"\n",encoding="utf8")
             note = out.with_suffix(".md")
-            lines = ["# 两双重态树级真空", "", "这里只比较指定参数点的经典势。", ""]
+            lines = ["# Tree-level vacuum for two doublets", "", "This comparison uses the classical potential at the specified parameter point only.", ""]
             lines += [f"- {k} = {report[k]}" for k in ("status","phase","parity","minimum","bounded_from_below")]
             lines.extend("- "+v for v in report["diagnostics"])
             note.write_text("\n".join(lines)+"\n",encoding="utf8")

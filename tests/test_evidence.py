@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Audit the boundaries between upstream, quantum and independently generated data."""
 from copy import deepcopy
 from importlib.resources import files
@@ -20,7 +23,7 @@ class EvidenceTests(unittest.TestCase):
         saved = deepcopy((model, cfg, kw))
         result = analyze_evidence(model, cfg, **kw)
         self.assertEqual(saved, (model, cfg, kw))
-        self.assertIn("全阶辐射保护", evidence_markdown(result))
+        self.assertIn("Radiative protection to all orders | Not established", evidence_markdown(result))
         json.dumps(result, allow_nan=False)
         self.assertEqual(result["radiative_stability"]["all_orders"], "not_established")
         return result

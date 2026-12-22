@@ -1,0 +1,33 @@
+LicenseRef-UVBuilder-Snapshot
+
+Scope
+
+This notice identifies only the unmodified UVBuilder 0.23.0 snapshot
+distributed as physics_core/data/BundledFiniteGroups.json in Physics Research.
+SHA-256 5c0bed2d82391d6fcbe4708dad4de36d36bbd4ec2713f93ccc742434a8c95056
+
+UVBuilder developers
+
+Ping-Tao Chen, Gui-Jun Ding, Shi-Yu Li and Chang-Yuan Yao
+
+Permission and limits
+
+UVBuilder developer Shi-Yu Li authorized the inclusion of this specific
+snapshot in Physics Research. Physics Research does not apply its Apache
+License 2.0 to the snapshot. This notice grants no additional rights to
+redistribute the snapshot, separately or as part of a copy or derivative
+of this package. Before redistributing the data, check the applicable
+upstream terms or obtain permission from the relevant rights holders.
+This notice does not limit rights you already have under applicable law
+or a separate authorization. It does not set terms for other UVBuilder files.
+
+See physics_core/data/PROVENANCE.md for the source, format and checksum.
+
+授权范围
+
+本说明仅涉及随 Physics Research 提供的上述 UVBuilder 0.23.0 原始数据快照。
+UVBuilder 开发者 Shi-Yu Li 已同意本项目随包提供此快照。项目自有代码的
+Apache-2.0 许可证不适用于该数据。本说明不另行授予下游用户单独再分发
+数据或随本项目副本、衍生版本再分发数据的权利。再分发数据前，请核实适用的
+上游条款或取得相关权利人的许可。本说明不影响依法或经单独授权已享有的权利，
+也不规定 UVBuilder 其他文件的许可条款。

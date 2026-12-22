@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Markdown output for standalone RG computations."""
 from html import escape
 
@@ -9,15 +12,15 @@ def _safe(text):
     return result
 
 def equations(report):
-    scope = ("规范耦合" if report["task"] == "gauge" else "物质与规范耦合")
-    lines = ["# " + scope + "的一圈方程", "", "计算状态为 " + report["status"] + "。", "",
-             "以下使用 $D=(4\\pi)^2 d/d\\ln\\mu$。参数按实坐标表示。", ""]
+    scope = "gauge couplings" if report["task"] == "gauge" else "matter and gauge couplings"
+    lines = [f"# One-loop equations for {scope}", "", f"Calculation status **{report['status']}**", "",
+             "The equations use $D=(4\\pi)^2 d/d\\ln\\mu$ and real parameter coordinates.", ""]
     if report.get("beta"):
-        lines += ["| 参数 | D 作用于参数的结果 |","| --- | --- |"]
+        lines += ["| Parameter | D applied to the parameter |", "| --- | --- |"]
         lines += ["| " + _safe(k) + " | " + _safe(v) + " |" for k,v in report["beta"].items()]
     if report.get("diagnostics"):
-        lines += ["","## 诊断",""] + ["- " + _safe(v) for v in report["diagnostics"]]
+        lines += ["", "## Diagnostics", ""] + ["- " + _safe(v) for v in report["diagnostics"]]
     if report.get("projection",{}).get("residuals"):
-        lines += ["", "## 所选基底无法表示的方向", ""]
+        lines += ["", "## Directions outside the selected basis", ""]
         lines += ["- "+_safe(v) for v in report["projection"]["residuals"]]
     return "\n".join(lines)+"\n"

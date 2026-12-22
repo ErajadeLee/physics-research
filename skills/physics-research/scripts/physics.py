@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Offline Codex entry points for a source checkout or a packaged skill."""
 import json
 import os
@@ -7,6 +10,7 @@ import sys
 
 
 SCRIPT = Path(__file__).resolve()
+VENDOR = SCRIPT.parent / "vendor"
 PACKAGES = ("physics_core", "model_analysis", "quantum_analysis", "physics_rge", "physics_dispatch")
 
 
@@ -33,29 +37,34 @@ def doctor(root):
     from physics_core import finite_group_catalog
 
     bounds = {"numpy": ((1, 24), (3, 0)), "sympy": ((1, 13), (1, 15)), "mpmath": ((1, 3), (1, 4))}
-    versions, missing, incompatible = {}, [], []
+    versions, missing, incompatible, sources = {}, [], [], {}
     for name in (*PACKAGES, "numpy", "sympy", "mpmath"):
         try:
-            versions[name] = import_module(name).__version__
+            module = import_module(name)
+            versions[name] = module.__version__
             if name in bounds:
+                bundled = Path(module.__file__).resolve().is_relative_to(VENDOR)
+                sources[name] = "bundled" if bundled else "host"
                 low, high = bounds[name]
                 match = re.match(r"(\d+)\.(\d+)", versions[name])
-                if not match or not low <= tuple(map(int, match.groups())) < high:
+                expected = root == SCRIPT.parent / "suite" and name in ("sympy", "mpmath")
+                if expected != bundled or not match or not low <= tuple(map(int, match.groups())) < high:
                     incompatible.append(name)
         except (ImportError, OSError):
             missing.append(name)
     catalog = invoke("physics_catalog", {})
     tools = [spec["name"] for spec in ReportSession().tools_catalog()]
-    finite = "not_configured"
-    if os.environ.get("PHYSICS_FINITE_GROUPS"):
-        try:
-            finite_group_catalog()
-            finite = "verified"
-        except ValueError:
-            finite = "invalid"
+    source = "environment" if os.environ.get("PHYSICS_FINITE_GROUPS") else "bundled"
+    error = None
+    try:
+        count = len(finite_group_catalog())
+        finite = "verified"
+    except ValueError as exc:
+        count, finite, error = 0, "invalid", str(exc)
     status = "needs_dependencies" if missing or incompatible else "invalid_catalog" if finite == "invalid" else "ready"
     print(json.dumps(dict(status=status, environment=environment(), finite_catalog=finite,
-                          incompatible=incompatible,
+                          finite_catalog_source=source, finite_group_count=count, finite_catalog_error=error,
+                          dependency_sources=sources, incompatible=incompatible,
                           python=sys.version.split()[0], suite=str(root), versions=versions,
                           missing=missing, tasks=len(catalog["tasks"]), examples=len(catalog["examples"]),
                           report_tools=tools), ensure_ascii=False, indent=2))
@@ -66,6 +75,11 @@ def main(args):
     if sys.version_info < (3, 10):
         raise ValueError("Physics Research needs Python 3.10 or later.")
     root = suite_root()
+    if root == SCRIPT.parent / "suite":
+        for name in ("sympy", "mpmath"):
+            if not (VENDOR / name / "__init__.py").is_file():
+                raise ValueError(f"Missing bundled {name}. Extract the complete skill ZIP into a new folder.")
+        sys.path.insert(0, str(VENDOR))
     sys.path.insert(0, str(root))
     if args == ["doctor"]:
         return doctor(root)

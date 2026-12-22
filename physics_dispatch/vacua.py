@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """One canonical action, separate tree and fixed-order vacuum evidence."""
 from functools import lru_cache
 import json

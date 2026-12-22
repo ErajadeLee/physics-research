@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Identity and transport of ordered polynomial constraints in a named real basis."""
 from .model import source_digest
 from .schema import check_keys

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact representation branching and field-content matching of independent models.
 
 Continuous restrictions use certified Cartan embeddings. The characters of

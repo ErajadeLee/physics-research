@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """One-loop, fixed-background Coleman-Weinberg potential in MS-bar, Landau gauge."""
 from __future__ import annotations
 
@@ -179,9 +182,9 @@ def analyze_cw(config):
 
 
 def cw_markdown(report):
-    lines = ["# 零温 Coleman–Weinberg 有效势","",
-             f"固定尺度 μ = {report['mu']:.10g}，Landau 规范，MS-bar 方案。","",
-             "| 点 | h | η 实部 | η 虚部 | 树势 | 一圈实部 | 总势实部 | 负曲率数 |",
+    lines = ["# Zero-temperature Coleman–Weinberg potential", "",
+             f"The calculation uses a fixed scale μ = {report['mu']:.10g}, Landau gauge and the MS-bar scheme.", "",
+             "| Point | h | Re η | Im η | Tree potential | Re one-loop correction | Re total potential | Negative modes |",
              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for i,p in enumerate(report["points"]):
         bg = p["background"] or {}
@@ -190,9 +193,14 @@ def cw_markdown(report):
                      f"| {p['total_real']:.10g} | {len(p['tachyonic'])} |")
     for row in report["comparison"]:
         value = row["delta_total_real"]
-        delta = f"{value:.10g}" if value is not None else "存在负曲率，跳过比较"
-        lines.extend(["", f"点 {row['point']} 相对点 0 的总势差为 {delta}。"])
-    lines.extend(["", "仅计算指定背景。没有搜索全局最低点，未判定离散对称性和热历史。"])
+        if value is None:
+            lines.extend(["", f"Negative curvature prevents comparing point {row['point']} with point 0."])
+        else:
+            lines.extend(["", f"The real part of the total potential at point {row['point']} "
+                          f"minus that at point 0 is {value:.10g}."])
+    lines.extend(["", "Only the supplied backgrounds were evaluated. The global minimum, discrete symmetry "
+                  "and thermal history remain undetermined."])
     if not report["complete"]:
-        lines.extend(["","负的标量质量平方会使对数出现虚部。请核查 JSON 中的有符号质量平方及近零模式的舍入误差。"])
+        lines.extend(["", "Negative scalar mass squared gives the logarithm an imaginary part. "
+                      "Check the signed squared masses in the JSON report and possible rounding errors in near-zero modes."])
     return "\n".join(lines)+"\n"

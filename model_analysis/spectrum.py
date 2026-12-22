@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Tree-level tadpoles, canonical mass matrices and the full rotated action."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """A factorized, executable classical action in rotated mass coordinates.
 
 The output is a small expression DAG. All products of fermionic linear forms

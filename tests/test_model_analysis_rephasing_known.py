@@ -1,8 +1,10 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Checks for the represented declared phases in the rephasing quotient."""
 
 from fractions import Fraction
 from itertools import product
-import os
 import unittest
 
 from model_analysis.analysis import normalize_model
@@ -71,7 +73,6 @@ class KnownRephasingsTests(unittest.TestCase):
         self.assertIn(direction, [[0, 1, -1], [0, -1, 1]])
         self.assertFalse(report['finite'])
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_finite_character_image_is_sensitive_to_a_nonfaithful_kernel(self):
         # A4 has trivial center, yet its nontrivial singlets act by Z3.
         groups = [{'id': 'A', 'kind': 'finite', 'order': 12, 'catalog_id': 3}]

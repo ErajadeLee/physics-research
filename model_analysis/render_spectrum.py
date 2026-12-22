@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Standalone TeX view of the tree-level spectrum and rotated action.
 
 Large matrices/actions are explicitly abbreviated in the human-readable

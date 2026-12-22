@@ -1,8 +1,10 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent four-dimensional anomaly identities and negative controls."""
 
 import json
 from pathlib import Path
-import os
 import unittest
 
 from model_analysis.analysis import read_model_document
@@ -90,7 +92,6 @@ class GaugeAnomalyTests(unittest.TestCase):
                 if index == '1/2':
                     self.assertEqual(check(result, 'Sp_Witten', 'G')['value'], '1')
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_spectators_and_mixed_u1s(self):
         model = {'groups': [{'id': 'A', 'kind': 'u1'}, {'id': 'B', 'kind': 'u1'},
                             {'id': 'F', 'kind': 'finite', 'order': 12, 'catalog_id': 3},

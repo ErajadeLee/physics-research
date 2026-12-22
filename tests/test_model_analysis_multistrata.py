@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Model-specific rank conditions over the exact Physics Core algebra."""
 from copy import deepcopy
 import json

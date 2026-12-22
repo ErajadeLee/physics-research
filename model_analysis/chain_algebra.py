@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Identify regular compact stabilizers by their exact embedded root systems.
 
 Classification requires an actual root-space decomposition in the parent's

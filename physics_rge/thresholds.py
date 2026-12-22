@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Run fixed-scale EFT intervals with explicitly supplied, directed matching maps."""
 from __future__ import annotations
 

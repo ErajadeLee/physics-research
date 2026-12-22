@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact simultaneous unitary intertwiners. No action or CP semantics here."""
 from __future__ import annotations
 

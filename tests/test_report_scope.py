@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Enforce the local researcher's contract independently of model instructions."""
 from io import BytesIO
 import json

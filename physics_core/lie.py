@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact simple-Lie-algebra representations in UVBuilder's Dynkin conventions.
 
 The Cartan convention is C[i,j] = 2 (alpha_i, alpha_j)/(alpha_j, alpha_j).

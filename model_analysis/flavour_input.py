@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Kinetic flavour generators and exact coordinates for the continuous stabilizer."""
 import sympy as sp
 

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Optional SymPy extension. Shared exact input language and block transformations."""
 from __future__ import annotations
 

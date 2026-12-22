@@ -2,6 +2,8 @@
 
 ## Physics Suite project instructions
 
+Use English by default for new studies. Follow the user's explicit language preference. HTML and Markdown research reports support `--language en`, `--language zh` and `--language both`. Preserve user-supplied text and the bilingual evidence fields.
+
 For physics calculations requested here, treat “$Model Analysis”, “$Quantum Analysis”, “$Physics RGE”, “$Physics Core”, “$Physics Suite” and equivalent natural-language requests as entry points to the appropriate local computations. Use the current conversation to choose tasks and parameters. Leave unrelated work unaffected.
 
 1. Prefer the local physics MCP tools if configured. Otherwise run the Python entry point from this directory. On Windows in this workspace use `& .\run_physics.ps1 catalog`. On other systems with the packages available use `python -B -m physics_dispatch catalog`. The CLI subcommands `catalog`, `example NAME`, `plan TASK`, `run TASK` correspond to `physics_catalog`, `physics_example`, `physics_plan`, `physics_run`. Pass `--inputs PATH` with a JSON object of task inputs, or submit `{"name":"physics_run","arguments":{"task":"...","inputs":{...}}}` using the `call` command on UTF-8 stdin.

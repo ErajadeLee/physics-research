@@ -1,7 +1,9 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact CP obstruction certificates, gauge orbits and qualified vacuum conclusions."""
 from pathlib import Path
 import json
-import os
 import unittest
 
 from physics_core import Model, ParameterPoint, read_model_document
@@ -110,7 +112,6 @@ class CPClassificationTests(unittest.TestCase):
             self.assertEqual(result["verdict"], "undetermined")
             self.assertTrue(result["diagnostics"])
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_no_false_exclusion_for_a4(self):
         result = classify_cp(example("a4_triplet"), {})
         self.assertIsNone(result["action_cp_invariant"])

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Legacy anomaly API. Actual calculations live in the optional quantum-analysis package."""
 
 from importlib import import_module

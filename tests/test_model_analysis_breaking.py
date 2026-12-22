@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """End-to-end checks of exact breaking and the resulting classical action."""
 
 from fractions import Fraction

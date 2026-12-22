@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Expanded exact tests for the portable Python/C release."""
 
 from concurrent.futures import ThreadPoolExecutor
@@ -9,7 +12,6 @@ import random
 import subprocess
 import sys
 import tempfile
-import os
 import unittest
 from unittest import mock
 
@@ -173,7 +175,6 @@ class RepresentationProducts(unittest.TestCase):
 
 
 class FiniteRepresentations(unittest.TestCase):
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_entire_portable_catalog(self):
         catalog = finite_group_catalog()
         self.assertEqual(len(catalog), 312)
@@ -188,7 +189,6 @@ class FiniteRepresentations(unittest.TestCase):
                     self.assertEqual(result.get(group.trivial_irrep), 1)
                     self.assertEqual(sum(group.dimensions[key-1]*value for key, value in result.items()), dimension**2)
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_nonabelian_matrices_and_schur_powers(self):
         for order, identifier in ((6, 1), (12, 3), (24, 12), (60, 5)):
             group = FiniteGroup(order, identifier)
@@ -265,7 +265,6 @@ class FieldsAndInteractions(unittest.TestCase):
                              [{'id': 'g', 'kind': 'lie', 'family': 'A', 'rank': 2}])
         self.assertEqual(validate_monomial(adjoint, ['s', 's', 's'])['invariant_count'], 1)
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_no_wolfram_in_main_report_and_partial_coverage(self):
         document = {'name': 'Portable S3', 'groups': [{'id': 'flavor', 'kind': 'finite', 'order': 6, 'catalog_id': 1}],
                     'fields': [{'id': 's', 'spin': 'scalar', 'reality': 'real', 'representations': {'flavor': 3}}]}

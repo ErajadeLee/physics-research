@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Derivative-free invariant counts with full field-slot Bose/Fermi statistics.
 
 Cycle-index projection acts on Lorentz, internal and flavor indices together.

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent compact flavour-Lie-algebra and quotient checks."""
 import json
 import unittest

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Bounded, certified scalar-VEV chains between independently specified models.
 
 The endpoint certificate concerns the embedded residual symmetry and matter

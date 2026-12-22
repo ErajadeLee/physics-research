@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent UV/IR model tests for verified scalar-VEV breaking chains.
 
 The expected restrictions are specified as independent field tables, rather
@@ -8,7 +11,6 @@ matching is never inferred from a representation-level match.
 from copy import deepcopy
 import json
 from pathlib import Path
-import os
 import unittest
 
 from model_analysis.chains import find_breaking_chains
@@ -126,7 +128,6 @@ class ChainIntegrationTests(unittest.TestCase):
         self.assertFalse(result['chains'])
         self.assertIn('continuous_finite_compensation_unresolved', result['candidates'][0]['candidate_results'])
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_a4_real_triplet_matches_one_real_and_one_complex_z3_field(self):
         result = find_breaking_chains(fixture('a4_triplet'), fixture('chain_a4_ir'))
         self.assertEqual(result['status'], 'found')
@@ -135,7 +136,6 @@ class ChainIntegrationTests(unittest.TestCase):
         self.assertEqual(sum(row['dimension']*row['multiplicity']
                              for row in result['endpoint_match']['ir_inventory']), 3)
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_a4_order_two_subgroup_retains_two_real_odd_components(self):
         ir = {'groups': [{'id': 'parity', 'kind': 'cyclic', 'order': 2}],
               'fields': [{'id': 'even', 'spin': 'scalar', 'reality': 'real',

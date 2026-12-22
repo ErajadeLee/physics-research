@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Classical local candidates in a canonical real scalar basis."""
 from copy import deepcopy
 import math

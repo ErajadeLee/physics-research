@@ -1,10 +1,13 @@
 # Development and scientific review
 
-This candidate is local. External contributions and distribution are pending the [licensing decision](LICENSING.md). Do not attach private field tables, research records, authorization tokens or third-party catalogs to example cases.
+Submit only work you have the right to contribute. Section 5 of the [Apache License, Version 2.0](LICENSE) applies to contributions intentionally submitted for inclusion in Physics Research. Identify any third-party material and its terms. Do not attach private field tables, research records, authorization tokens or third-party catalogs to example cases.
 
 Use a virtual environment with Python 3.10+ and `python -m pip install .` from the root. For an existing offline environment with dependencies installed, run the CLI directly from the checkout. GCC or Clang is required for the native test class. On Windows use a compatible MinGW-w64 compiler. The default runtime falls back to Python if compilation is unavailable.
 
+The full tests build the Codex ZIP and check the exact upstream library files. Install the [pinned build inputs](tools/skill-requirements.txt) in your development environment first. Users of the finished ZIP can skip this.
+
 ```sh
+python -m pip install --only-binary=:all: --require-hashes --no-deps -r tools/skill-requirements.txt
 python -B -m unittest discover -s tests
 python -B benchmarks/check.py
 python -B tools/package_physics_skill.py

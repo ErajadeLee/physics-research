@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Compile a symmetry-defined field table to a classical renormalizable action."""
 
 from __future__ import annotations

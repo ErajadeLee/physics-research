@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Numerical local searches for V_tree + Re V_CW on canonical backgrounds."""
 from __future__ import annotations
 

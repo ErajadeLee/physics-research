@@ -1,7 +1,9 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent fixed-X tests in component, matrix and background coordinates."""
 from pathlib import Path
 import json
-import os
 import unittest
 
 from model_analysis import AnalysisSession
@@ -149,7 +151,6 @@ class CPTests(unittest.TestCase):
                 self.assertIsNone(report["canonical_cp_invariant"])
                 self.assertTrue(report["diagnostics"])
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_a4_cp_unknown(self):
         report = analyze_cp(example("a4_triplet"))
         self.assertEqual(report["status"], "partial")

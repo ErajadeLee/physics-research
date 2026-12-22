@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Sparse Einstein contractions with explicit output and exact commutative coefficients."""
 from __future__ import annotations
 

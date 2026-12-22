@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Checks against exact finite grids and continuous symmetry examples."""
 
 from fractions import Fraction

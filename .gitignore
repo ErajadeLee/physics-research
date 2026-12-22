@@ -7,6 +7,7 @@
 venv/
 dependencies/
 BundledFiniteGroups.json
+!/physics_core/data/BundledFiniteGroups.json
 UVBuilder-main/
 research/
 runs/

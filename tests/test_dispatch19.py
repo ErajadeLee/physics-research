@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Integration of the public dispatch layer and exact complex-matrix beta functions."""
 import json
 import unittest

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact univariate flavour rank certificates and their failure boundaries."""
 from copy import deepcopy
 import json

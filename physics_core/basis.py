@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Stable, model-bound labels for kinetic spaces, parameters and tensor components."""
 from __future__ import annotations
 

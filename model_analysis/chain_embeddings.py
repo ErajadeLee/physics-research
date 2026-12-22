@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Verified regular Lie-algebra embeddings for bounded UV-to-IR searches.
 
 Automatic candidates use induced Dynkin subdiagrams. Explicit regular root

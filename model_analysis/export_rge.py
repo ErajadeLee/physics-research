@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Canonical, unshifted classical component tensors for standalone consumers."""
 from copy import deepcopy
 from itertools import product

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact tree-level scalar potential and vacuum certificates in a fixed model."""
 from __future__ import annotations
 

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Cross-package cases keep mathematical, classical and supplied-RG claims separate."""
 from copy import deepcopy
 from importlib.resources import files

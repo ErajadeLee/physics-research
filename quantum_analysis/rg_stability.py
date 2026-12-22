@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Compatibility bridge. Polynomial RG tests live in the independent engine."""
 from . import __version__
 

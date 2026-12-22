@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Certify pure-U(1) remnants inside the connected target Cartan torus.
 
 The test uses exact integer column-lattice indices, not the projection of a

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Export a single cyclic generator from a certified finite breaking-chain endpoint."""
 from physics_core import Model, CyclicEmbedding
 from .chain_finite import finite_embedding_candidates

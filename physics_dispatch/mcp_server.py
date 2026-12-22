@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Read-only MCP stdio transport for the same tools exposed by physics_dispatch.api."""
 from concurrent.futures import ThreadPoolExecutor
 import json

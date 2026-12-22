@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent checks of scalar stationary points and gauge-orbit witnesses."""
 from copy import deepcopy
 from importlib.resources import files

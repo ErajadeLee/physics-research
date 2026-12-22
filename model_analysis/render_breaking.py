@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Render the affine field expansion in the parent component basis."""
 
 from fractions import Fraction

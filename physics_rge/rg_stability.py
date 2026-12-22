@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """RG invariance of polynomial parameter relations for a supplied beta vector.
 
 The symbolic layer is imported only for this task. Ordinary anomaly checks
@@ -98,41 +101,43 @@ def rg_markdown(report):
     from .render import _safe
 
     verdict = {
-        "invariant_ideal": "已确认给定 RG 流保持全部关系。",
-        "nonzero_derivative_on_real_locus": "已找到满足全部关系且至少一项方向导数非零的实点。",
-        "no_real_parameters": "这些关系没有共同实解，稳定性不适用。",
-        "real_existence_unknown": "实解存在性未确定，暂不作物理稳定性判断。",
-        "no_real_counterexample_certified": "普通理想未封闭，尚无实点反例。关系是否保持仍未确定。",
-        "missing_beta": "缺少所需的 β 函数，未将其设为零。",
-        "calculation_incomplete": "计算未完成，无法判定关系是否保持。",
+        "invariant_ideal": "The supplied RG flow preserves all relations.",
+        "nonzero_derivative_on_real_locus": "A real point satisfies all relations but has a nonzero directional derivative.",
+        "no_real_parameters": "The relations have no common real solution, so stability does not apply.",
+        "real_existence_unknown": "The existence of a real solution is unresolved. Physical stability remains open.",
+        "no_real_counterexample_certified": "The ordinary ideal fails the closure test. No real counterexample has been established, so invariance remains open.",
+        "missing_beta": "Required beta functions are missing and were not set to zero.",
+        "calculation_incomplete": "The calculation is incomplete. Invariance remains open.",
     }[report["reason"]]
-    lines = ["# 参数关系的 RG 稳定性", "", f"**{verdict}**", "",
-             f"输入将 β 函数标为 {report['loop_order']} 圈。"
-             "检验固定基底和有效理论，只覆盖给定的多项式流。未检验更高阶修正或阈值匹配。", ""]
+    lines = ["# RG stability of parameter relations", "", f"**{verdict}**", "",
+             f"The input specifies loop order {report['loop_order']} for the beta functions. "
+             "The test holds the basis and effective theory fixed and covers only the supplied polynomial flow. "
+             "It excludes higher-order corrections and threshold matching.", ""]
     if report["configuration"].get("reference"):
-        lines += ["输入方程的来源为 " + _safe(report["configuration"]["reference"]) + "。", ""]
-    for field, label in (("scheme", "重整化方案"), ("normalization", "归一化"),
-                         ("model_id", "模型标识"), ("family_id", "参数族标识"),
-                         ("relations_id", "参数关系标识")):
+        lines += ["The input equations come from " + _safe(report["configuration"]["reference"]) + ".", ""]
+    for field, label in (("scheme", "Renormalization scheme"), ("normalization", "Normalization"),
+                         ("model_id", "Model ID"), ("family_id", "Parameter family ID"),
+                         ("relations_id", "Parameter relations ID")):
         if report.get(field):
-            lines += [f"{label}为 {_safe(report[field])}。", ""]
+            lines += [f"**{label}** {_safe(report[field])}", ""]
     if report["missing_beta"]:
-        lines += ["需要补充 β 函数的参数为 " + "、".join(map(_safe, report["missing_beta"])) + "。", ""]
+        lines += ["Supply beta functions for " + ", ".join(map(_safe, report["missing_beta"])) + ".", ""]
     if report["checks"]:
-        lines += ["| 置零的多项式 | RG 方向导数 | 正规余式 | 属于理想 |",
+        lines += ["| Polynomial set to zero | RG directional derivative | Normal remainder | In the ideal |",
                   "| --- | --- | --- | --- |"]
         for check in report["checks"]:
             values = [_safe(check[k]) for k in ("relation", "derivative", "remainder")]
-            values.append({True: "是", False: "否", None: "未定"}[check["member"]])
+            values.append({True: "Yes", False: "No", None: "Unknown"}[check["member"]])
             lines.append("| " + " | ".join(values) + " |")
         lines.append("")
     counter = report["counterexample"]
     point = counter["point"] if counter else report["witness"]
     if point:
-        coordinates = "，".join(f"{_safe(k)} = {_safe(v)}" for k, v in point.items())
-        lines += [("反例点为 " if counter else "一个实解为 ") + coordinates + "。", ""]
+        coordinates = ", ".join(f"{_safe(k)} = {_safe(v)}" for k, v in point.items())
+        lines += [("The counterexample has coordinates " if counter else "One real solution is ") + coordinates + ".", ""]
     if counter:
-        lines += ["依照上表顺序，该点的方向导数为 " + "，".join(map(_safe, counter["values"])) + "。", ""]
+        lines += ["In table order, the directional derivatives at this point are "
+                  + ", ".join(map(_safe, counter["values"])) + ".", ""]
     if report["diagnostics"]:
-        lines += ["## 诊断", ""] + ["- " + _safe(d) for d in report["diagnostics"]] + [""]
+        lines += ["## Diagnostics", ""] + ["- " + _safe(d) for d in report["diagnostics"]] + [""]
     return "\n".join(lines)

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent checks of the real-locus and orthant certificates."""
 import json
 from itertools import product

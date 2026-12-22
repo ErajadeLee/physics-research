@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """End-to-end checks on precisely specified couplings, backgrounds and basis changes."""
 import json
 from pathlib import Path
@@ -165,5 +168,5 @@ class FlavourTests(unittest.TestCase):
                       analyze_flavour(pair(), max_operations=1)):
                 file = write_flavour_markdown(r, Path(work)/"report.md")
                 text = file.read_text(encoding="utf-8")
-                self.assertIn("su(2)" if r["status"] == "complete" else "未完成",text)
+                self.assertIn("su(2)" if r["status"] == "complete" else "Calculation incomplete",text)
                 self.assertIn(r["version"], text)

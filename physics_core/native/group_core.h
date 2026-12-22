@@ -1,3 +1,6 @@
+// Copyright 2026 Shi-Yu Li
+// SPDX-License-Identifier: Apache-2.0
+
 #ifndef MODEL_ANALYSIS_GROUP_CORE_H
 #define MODEL_ANALYSIS_GROUP_CORE_H
 

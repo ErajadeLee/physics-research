@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Render the compiled action in LaTeX, using JSON for exact basis metadata."""
 
 from fractions import Fraction

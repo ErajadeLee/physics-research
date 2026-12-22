@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Tadpoles and scalar curvature on independent real field coordinates."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Numerical RG checks against analytic flows and independent edge conditions."""
 from copy import deepcopy
 from importlib.resources import files

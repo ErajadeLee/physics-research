@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Inhomogeneous rational phase equations on a compact torus, in turns."""
 from fractions import Fraction
 from math import gcd, lcm

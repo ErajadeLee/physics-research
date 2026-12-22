@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Mass-basis reconstruction, degeneracy and invalid-input regression checks."""
 
 import json

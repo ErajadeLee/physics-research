@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Allow-listed assistant tools. Operate on JSON values, never agent-supplied paths."""
 from copy import deepcopy
 from importlib.resources import files

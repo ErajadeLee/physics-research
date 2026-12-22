@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Translate conventional flavour matrices into the compiler's coefficient basis."""
 
 from itertools import product

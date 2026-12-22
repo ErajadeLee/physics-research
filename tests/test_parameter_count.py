@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Generic quotient dimensions, affine slices and incomplete evidence."""
 import json
 from pathlib import Path

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Transport a generated flow without importing the classical compiler."""
 from copy import deepcopy
 from physics_core.model import source_digest

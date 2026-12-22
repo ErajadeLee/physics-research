@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Physics-facing interpretation of differential ideal checks."""
 from importlib.resources import files
 import json
@@ -38,7 +41,7 @@ class RGStabilityTests(unittest.TestCase):
         self.assertEqual(point["lambda4"], "0")
         self.assertEqual(violated["counterexample"]["values"], ["3"])
         self.assertEqual(violated["checks"][0]["remainder"], "4*Tnue + 3*g1**2*g2**2 + 8*lambda5**2")
-        self.assertIn("反例", rg_markdown(violated))
+        self.assertIn("counterexample", rg_markdown(violated))
         self.assertFalse(violated["scope"]["higher_orders_checked"])
 
     def test_ma_without_manual_point_and_spectator_betas(self):

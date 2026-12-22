@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact changes of connected classical flavour symmetry on a real affine line."""
 from __future__ import annotations
 

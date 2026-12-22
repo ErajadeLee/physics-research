@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Scope regression tests. Never run a process-specific backend."""
 import contextlib
 import io
@@ -95,4 +98,6 @@ class AnalysisOnlyTests(unittest.TestCase):
             self.assertEqual(report["structured_input"]["schema"], 2)
             self.assertTrue(report["interactions"]["operators"])
             self.assertNotIn("field_majorana", report)
-            self.assertIn("仅分析模型结构", Path(files["report_html"]).read_text(encoding="utf-8"))
+            html = Path(files["report_html"]).read_text(encoding="utf-8")
+            self.assertIn('<html lang="en">', html)
+            self.assertIn("This report covers model structure only.", html)

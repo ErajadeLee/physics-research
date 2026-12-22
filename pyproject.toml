@@ -1,11 +1,14 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "physics-research-suite"
 dynamic = ["version", "dependencies"]
-description = "Local model calculations and verifiable research reports for particle physics"
+description = "Local calculation modules for particle physics model analysis with Codex or directly from Python and the command line"
+authors = [{name = "Shi-Yu Li"}]
+license = "Apache-2.0 AND LicenseRef-UVBuilder-Snapshot"
+license-files = ["LICENSE", "NOTICE", "LICENSING.md", "THIRD_PARTY.md", "LicenseRef-UVBuilder-Snapshot.txt"]
 readme = "README.md"
 requires-python = ">=3.10"
 classifiers = ["Private :: Do Not Upload", "Programming Language :: Python :: 3"]
@@ -31,8 +34,9 @@ dependencies = {file = ["requirements.txt"]}
 
 [tool.setuptools.package-data]
 "*" = ["*.md", "examples/*.json"]
-physics_core = ["data/StandardModel.json", "data/PROVENANCE.md", "native/*.c", "native/*.h"]
+physics_core = ["data/StandardModel.json", "data/BundledFiniteGroups.json", "data/PROVENANCE.md", "native/*.c", "native/*.h"]
 model_analysis = ["requirements-spectrum.txt"]
 
 [tool.setuptools.data-files]
-"share/physics-research" = ["LICENSING.md", "THIRD_PARTY.md"]
+"share/physics-research" = ["CITATION.cff"]
+"share/physics-research/examples" = ["examples/sm-check.json", "examples/eta-study.json", "examples/eta-report.md"]

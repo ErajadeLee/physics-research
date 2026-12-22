@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Four-dimensional chiral anomaly coefficients for the portable field schema.
 
 Coefficients are rational, without universal factors of the gauge couplings,
@@ -98,8 +101,9 @@ def _analyze(document, charges, max_weights):
     discrete = [g['id'] for g in gauged if g['kind'] in ('cyclic', 'finite')]
     checks, diagnostics = [], []
     if discrete:
-        diagnostics.append('Discrete gauge anomalies were not tested for: ' + ', '.join(discrete)
-                           + '. Use discrete --factor ID separately for an independent cyclic factor.')
+        diagnostics.append('The continuous anomaly check excludes discrete gauge factors: '
+                           + ', '.join(discrete) + '. Independent cyclic checks are separate '
+                           '(discrete --factor ID or the discrete results in evidence).')
     for field in fermions:
         if field['sign'] is None:
             diagnostics.append(f"Field {field['id']} has unsupported non-Weyl Lorentz spin.")

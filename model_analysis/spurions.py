@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Classical Abelian spurion power counting for a generic local action."""
 
 from __future__ import annotations

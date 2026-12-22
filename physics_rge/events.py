@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Locate sampled polynomial zeros on a fixed-theory RG trajectory."""
 from __future__ import annotations
 
@@ -213,18 +216,20 @@ def locate_events(config):
 
 
 def events_markdown(report):
-    lines = ["# 重整化群轨迹上的多项式零点", "",
-             f"任务状态为 **{report['status']}**，原因是 {report['reason']}。",
-             f"原始演化状态为 {report['evolution']['status']}，记录了 {len(report['events'])} 个事件。", "",
-             "检验覆盖采样零值和相邻采样点之间的变号。切触零点和同一区间内的多次过零可能遗漏。"
-             "这些事件仅描述数值轨迹，不直接判定真空破缺。", ""]
+    lines = ["# Polynomial zeros along the RG trajectory", "",
+             f"Event search **{report['status']}** ({report['reason']}).",
+             f"The underlying evolution has status {report['evolution']['status']}. "
+             f"The search recorded {len(report['events'])} events.", "",
+             "The search detects zeros at sample points and sign changes between adjacent samples. "
+             "It can miss tangential zeros or multiple crossings in a single interval. "
+             "These events describe the numerical trajectory alone and do not establish vacuum symmetry breaking.", ""]
     if report["events"]:
-        lines += ["| 监测量 | 类型 | 状态 | 尺度 | 区间 | 残差 |",
+        lines += ["| Monitor | Type | Status | Scale | Bracket | Residual |",
                   "| --- | --- | --- | ---: | --- | ---: |"]
         for ev in report["events"]:
             a,b = ev["bracket"]
             lines.append(f"| {_safe(ev['name'])} | {ev['kind']} | {ev['status']} | "
                          f"{ev['mu']:.12g} | [{a:.12g}, {b:.12g}] | {ev['residual']:.5g} |")
     if report["diagnostics"]:
-        lines += ["", "## 诊断", ""] + ["- "+_safe(x) for x in report["diagnostics"]]
+        lines += ["", "## Diagnostics", ""] + ["- "+_safe(x) for x in report["diagnostics"]]
     return "\n".join(lines)+"\n"

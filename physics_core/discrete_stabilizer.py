@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact finite stabilizer of scalar backgrounds in the original group basis."""
 
 from collections import defaultdict

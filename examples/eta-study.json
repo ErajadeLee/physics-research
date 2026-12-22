@@ -1,0 +1,21 @@
+{
+  "model": {
+    "include_sm": true,
+    "fields": [
+      {
+        "id": "eta",
+        "spin": "scalar",
+        "reality": "complex",
+        "flavours": 1,
+        "color": 1,
+        "su2": 2,
+        "y": "1/2",
+        "z2": 1
+      }
+    ]
+  },
+  "scope_mode": "strict",
+  "objective": "Derive only the one-loop gauge coefficients of the Standard Model with one extra complex scalar doublet eta (Y = +1/2, odd under global Z2).",
+  "tasks": ["gauge"],
+  "actions": [{"task": "gauge"}]
+}

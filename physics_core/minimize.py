@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Numerical box searches and rational certificates for box quadratics."""
 from fractions import Fraction
 from math import isfinite

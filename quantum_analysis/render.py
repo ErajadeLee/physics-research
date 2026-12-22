@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Lightweight Markdown reporting, with channel-level and per-field evidence."""
 from html import escape
 from pathlib import Path
@@ -11,179 +14,199 @@ def _safe(text):
 
 
 def _charges(entries):
-    return "，".join(f"{_safe(f)} = {_safe(q)}" for f, q in entries.items()) or "全部为零"
+    return ", ".join(f"{_safe(f)} = {_safe(q)}" for f, q in entries.items()) or "all zero"
+
+
+def _contributions(item):
+    return ", ".join(f"{_safe(e['field'])} = {e['value'] if e['value'] is not None else 'unknown'}"
+                     for e in item["contributions"]) or "No chiral fermions"
+
+
+def _phase_values(item):
+    return " | ".join("unknown" if item[k] is None else str(item[k])
+                      for k in ("numerator", "modulus", "value", "phase_turns"))
 
 
 def _checks(lines, report):
-    states = {"passed": "已检验项均为零", "failed": "发现非零系数", "partial": "未完整检验"}
+    states = {"passed": "All tested coefficients vanish.", "failed": "At least one coefficient is nonzero.",
+              "partial": "Some checks are incomplete."}
     lines.extend([f"**{states[report['status']]}**", ""])
     if "charges" in report:
-        lines.extend(["各多重态的电荷为 " + _charges(report["charges"]) + "。", ""])
+        lines.extend(["The multiplets have charges " + _charges(report["charges"]) + ".", ""])
     if report["checks"]:
-        lines.extend(["| 通道 | 群因子 | 总系数 | 逐场贡献 |",
+        lines.extend(["| Channel | Group factors | Total coefficient | Contributions by field |",
                       "| --- | --- | ---: | --- |"])
     for item in report["checks"]:
-        channels = " × ".join(_safe(f) for f in item["factors"]) or "引力"
-        total = "未确定" if item["value"] is None else item["value"]
-        parts = "，".join(f"{_safe(e['field'])} = {e['value'] if e['value'] is not None else '未确定'}"
-                           for e in item["contributions"]) or "无手征费米子"
-        lines.append(f"| {_safe(item['kind'])} | {channels} | {total} | {parts} |")
+        channels = " × ".join(_safe(f) for f in item["factors"]) or "Gravity"
+        total = "unknown" if item["value"] is None else item["value"]
+        lines.append(f"| {_safe(item['kind'])} | {channels} | {total} | {_contributions(item)} |")
     if not report["checks"]:
-        lines.append("模型没有本版支持的规范检验通道。")
+        lines.append("This model has no gauge channels supported by this version.")
     lines.append("")
     if report["diagnostics"]:
-        lines.extend(["未覆盖内容与诊断", ""])
+        lines.extend(["Coverage gaps and diagnostics", ""])
         lines.extend("- "+_safe(d) for d in report["diagnostics"])
         lines.append("")
 
 
 def _discrete(lines, report):
-    states = {"passed": "所列检验的余数均为零", "failed": "发现非零余数", "partial": "未完整检验"}
-    role = "规范" if report["role"] == "gauge" else "全局"
-    lines.extend([f"因子 {_safe(report['factor'])} 的阶为 {report['order']}，角色为{role}对称性。", "",
+    states = {"passed": "All listed residues vanish.", "failed": "At least one residue is nonzero.",
+              "partial": "Some checks are incomplete."}
+    role = "gauge" if report["role"] == "gauge" else "global"
+    lines.extend([f"The {role} symmetry factor {_safe(report['factor'])} has order {report['order']}.", "",
                   f"**{states[report['status']]}**", ""])
     if report["checks"]:
-        lines.extend(["| 通道 | 因子 | 分子 | 模数 | 余数 | 相位（圈） | 逐场分子 |",
+        lines.extend(["| Channel | Factors | Numerator | Modulus | Residue | Phase (turns) | Numerators by field |",
                       "| --- | --- | ---: | ---: | ---: | ---: | --- |"])
     for item in report["checks"]:
         factors = " × ".join(_safe(f) for f in item["factors"])
-        parts = "，".join(f"{_safe(e['field'])} = {e['value'] if e['value'] is not None else '未确定'}"
-                          for e in item["contributions"]) or "无手征费米子"
-        values = " | ".join("未确定" if item[k] is None else str(item[k])
-                            for k in ("numerator", "modulus", "value", "phase_turns"))
-        lines.append(f"| {_safe(item['kind'])} | {factors} | {values} | {parts} |")
+        lines.append(f"| {_safe(item['kind'])} | {factors} | {_phase_values(item)} | {_contributions(item)} |")
     if report["fermions"]:
-        lines.extend(["", "## 费米子电荷与重数", "",
-                      "| 场 | 手征 | 离散电荷 | 整数化 U(1) 电荷 | 总重数 |",
+        lines.extend(["", "## Fermion charges and multiplicities", "",
+                      "| Field | Chirality | Discrete charge | Integer U(1) charges | Total multiplicity |",
                       "| --- | --- | ---: | --- | ---: |"])
         for f in report["fermions"]:
-            chirality = {1: "左", -1: "右", None: "不支持"}[f["sign"]]
-            charges = _charges(f["Q"]) if f["Q"] else "无"
+            chirality = {1: "Left", -1: "Right", None: "Unsupported"}[f["sign"]]
+            charges = _charges(f["Q"]) if f["Q"] else "None"
             lines.append(f"| {_safe(f['field'])} | {chirality} | {f['s']} | {charges} | {f['copies']} |")
     if report["diagnostics"]:
-        lines.extend(["", "**覆盖不完整**", ""])
+        lines.extend(["", "**Incomplete coverage**", ""])
         lines.extend("- " + _safe(d) for d in report["diagnostics"])
-    lines.extend(["", "## 适用范围", "",
-                  "假定普通四维自旋流形，所选循环群独立于费米子宇称。左手 Weyl 取正号，右手取负号。"
-                  "计入味重数和旁观群维数。Dirac 场按两个左手载体计。", "",
-                  "两个自旋与循环群指标分别检验三次项和引力混合项。连续规范群的混合项只检验"
-                  "单连通覆盖群的单位瞬子、整数磁通和三维透镜空间等指定直积背景。"
-                  "这些是必要条件，未覆盖所有可能的背景或群商。"])
+    lines.extend(["", "## Scope", "",
+                  "The calculation assumes an ordinary four-dimensional spin manifold with a cyclic group "
+                  "independent of fermion parity. Left-handed Weyl fermions enter with a positive sign and "
+                  "right-handed ones with a negative sign. Counts include flavor multiplicities and spectator "
+                  "representation dimensions. Each Dirac field counts as two left-handed Weyl fields.", "",
+                  "The two spin and cyclic symmetry indices test the cubic and mixed gravitational terms. "
+                  "Mixed anomalies with continuous gauge groups are tested only on selected product backgrounds "
+                  "with unit instantons on the simply connected cover, integer fluxes or three-dimensional lens spaces. "
+                  "These necessary conditions do not cover all backgrounds or group quotients."])
     units = report["scope"]["u1_charge_units"]
     if units:
-        lines.extend(["", "各 U(1) 的电荷单位为 " + _charges(units) + "。"
-                      "若未显式给出，Physics Core 会从场谱推断单位。结果以此电荷格为前提。"])
-    if role == "全局":
-        lines.extend(["", "全局对称性的非零指标可能限制其规范化，不能据此判定现有规范理论不自洽。"])
-    lines.extend(["", "本报告只计所给费米子的贡献。未纳入额外抵消机制，"
-                  "未检验连续规范群自身的一致性、其他离散混合项或自旋与内部对称性的对角商。", "",
-                  "公式依据见 [Hsieh 式 2.31–2.32](https://arxiv.org/abs/1808.02881)"
-                  " 和 [García-Etxebarria 与 Montero 式 4.2、4.5、4.19](https://arxiv.org/abs/1808.00009)。"])
-
+        lines.extend(["", "The U(1) charge units are " + _charges(units) + ". "
+                      "Physics Core infers unspecified units from the field spectrum. "
+                      "The results assume this charge lattice."])
+    if role == "global":
+        lines.extend(["", "A nonzero index may obstruct gauging this global symmetry. "
+                      "It does not by itself invalidate the existing gauge theory."])
+    lines.extend(["", "Only the supplied fermions contribute. The calculation excludes additional cancellation "
+                  "mechanisms. It does not test the continuous gauge group itself, other mixed discrete anomalies "
+                  "or diagonal quotients of spin and internal symmetries.", "",
+                  "See [Hsieh, Eqs. 2.31–2.32](https://arxiv.org/abs/1808.02881)"
+                  " and [García-Etxebarria and Montero, Eqs. 4.2, 4.5 and 4.19](https://arxiv.org/abs/1808.00009)."])
 
 
 def _restrictions(lines, report):
-    labels = {"passed": "已列通道均为零", "failed": "发现非零通道", "partial": "未完整检验",
-              "matched": "所列相位匹配", "mismatched": "存在不匹配相位"}
+    labels = {"passed": "All listed channels vanish.", "failed": "At least one channel is nonzero.",
+              "partial": "Some checks are incomplete.", "matched": "All listed phases match.",
+              "mismatched": "At least one phase differs."}
     lines.extend(["**"+labels[report["status"]]+"**", ""])
     if report["task"] == "joint":
-        lines.extend(["所选因子为 " + "、".join(map(_safe, report["factors"])) + "。"
-                      f"已检验 {report['subgroups_tested']} 个非平凡循环子群，其中 "
-                      f"{report['failed_subgroups']} 个存在非零通道。", "",
-                      "| 生成元 | 子群阶 | 子群类型 | 结论 | 非零相位（圈） |",
+        lines.extend(["The selected factors are " + ", ".join(map(_safe, report["factors"])) + ". "
+                      f"Of the {report['subgroups_tested']} nontrivial cyclic subgroups tested, "
+                      f"{report['failed_subgroups']} have at least one nonzero channel.", "",
+                      "| Generator | Subgroup order | Subgroup type | Result | Nonzero phases (turns) |",
                       "| --- | ---: | --- | --- | --- |"])
         for item in report["subgroups"]:
-            nonzero = "，".join(_safe(c["kind"])+
+            nonzero = ", ".join(_safe(c["kind"])+
                                ("("+",".join(_safe(k) for k in c["factors"][:-1])+")" if len(c["factors"]) > 1 else "")+
                                " = "+c["phase_turns"] for c in item["checks"] if c["status"] == "failed")
-            kind = "对角" if item["diagonal"] else "单因子"
+            kind = "Diagonal" if item["diagonal"] else "Single factor"
             lines.append(f"| {_charges(item['generator'])} | {item['order']} | {kind} | "
                          f"{labels[item['status']]} | {nonzero or '—'} |")
-        lines.extend(["", "每个循环子群检查一个生成元，包含指定的连续规范混合背景。"
-                      "通过这些必要条件仍可能存在一般直积群背景下的反常。"])
+        lines.extend(["", "The test uses one generator per cyclic subgroup and includes the specified mixed "
+                      "continuous gauge backgrounds. Anomalies on more general product-group backgrounds "
+                      "may remain even if all these checks pass."])
     elif report["task"] == "twisted":
-        lines.extend([f"内部因子 {_safe(report['factor'])} 的阶为 {report['order']}，"
-                      f"m = {report['m']}。中心的二阶元素等于费米子宇称，已检查全体场的奇偶电荷。", "",
-                      "| 自旋指标 | 分子 | 模数 | 余数 | 相位（圈） |",
+        lines.extend([f"The internal factor {_safe(report['factor'])} has order {report['order']} with "
+                      f"m = {report['m']}. The central element of order two equals fermion parity. "
+                      "The test checks charge parity for every field.", "",
+                      "| Spin index | Numerator | Modulus | Residue | Phase (turns) |",
                       "| --- | ---: | ---: | ---: | ---: |"])
         for item in report["checks"]:
-            values = " | ".join("未确定" if item[k] is None else str(item[k])
-                                for k in ("numerator", "modulus", "value", "phase_turns"))
-            lines.append(f"| {_safe(item['kind'])} | {values} |")
-        lines.extend(["", "两个指标均须为零，它们可能相互关联。其余群仅计入表示维数。未检验其混合反常。",
-                      "", "见 [Hsieh 式 2.49–2.50](https://arxiv.org/abs/1808.02881)。"])
+            lines.append(f"| {_safe(item['kind'])} | {_phase_values(item)} |")
+        lines.extend(["", "Both indices must vanish, though they may be related. Other groups enter only "
+                      "through representation dimensions. Their mixed anomalies remain untested.",
+                      "", "See [Hsieh, Eqs. 2.49–2.50](https://arxiv.org/abs/1808.02881)."])
     else:
-        lines.extend(["IR 模型标识为 " + _safe(report["ir_model_id"]) + "。", "",
-                      "残余生成元 " + _safe(report["embedding"]["ir_factor"]) + " 映至 "
-                      + _charges(report["embedding"]["uv_generator"]) + "。"
-                      + f"其阶为 {report['order']}，所用结构为 {_safe(report['scope']['structure'])}。", "",
-                      "| 通道 | 因子 | UV 限制相位 | IR 相位 | 差（模 1） | 结论 |",
+        lines.extend(["The IR model ID is " + _safe(report["ir_model_id"]) + ".", "",
+                      "The residual generator " + _safe(report["embedding"]["ir_factor"]) + " maps to "
+                      + _charges(report["embedding"]["uv_generator"]) + ". "
+                      + f"It has order {report['order']} and uses the structure {_safe(report['scope']['structure'])}.", "",
+                      "| Channel | Factors | Restricted UV phase | IR phase | Difference (mod 1) | Result |",
                       "| --- | --- | ---: | ---: | ---: | --- |"])
         for item in report["checks"]:
-            values = " | ".join(item[k] or "未确定" for k in ("uv_phase_turns", "ir_phase_turns", "difference_turns"))
+            values = " | ".join(item[k] or "unknown" for k in ("uv_phase_turns", "ir_phase_turns", "difference_turns"))
             lines.append("| "+_safe(item["kind"])+" | "+" × ".join(map(_safe, item["factors"]))+
                          " | "+values+" | "+labels[item["status"]]+" |")
-        lines.extend(["", "匹配仅表示指定背景下两份费米子谱的相位相同，双方都可能非零。"
-                      "未推导实际破缺真空或低能谱，未计入 Wess–Zumino 项和拓扑扇区。"])
+        lines.extend(["", "Matching means that the two fermion spectra have equal phases on the specified "
+                      "backgrounds. Both phases can be nonzero. The calculation does not derive a symmetry-breaking "
+                      "vacuum or a low-energy spectrum. It omits Wess–Zumino terms and topological sectors."])
     if report["diagnostics"]:
-        lines.extend(["", "**覆盖不完整**", ""])
+        lines.extend(["", "**Incomplete coverage**", ""])
         lines.extend("- "+_safe(message) for message in report["diagnostics"])
-    lines.extend(["", "相位单位为一整圈。完整 JSON 包含逐场分子、角色、假设和适用范围。"
-                  "全局对称性有非零指标不能直接推出当前规范理论不自洽。"])
+    lines.extend(["", "Phases are measured in turns. The JSON report includes numerators by field, symmetry roles, "
+                  "assumptions and scope. A nonzero index for a global symmetry does not by itself invalidate "
+                  "the gauge theory."])
 
 
 def write_markdown(report, path):
     gauge = report["task"] == "anomalies"
-    topic = {"anomalies": "规范反常", "discrete": "独立循环群反常",
-             "joint": "多循环群反常限制", "twisted": "扭曲自旋结构反常", "match": "残余循环子群反常匹配"}.get(report["task"], "候选全局流的混合反常")
+    topic = {"anomalies": "Gauge anomalies", "discrete": "Anomalies of an independent cyclic group",
+             "joint": "Anomaly restrictions for products of cyclic groups", "twisted": "Anomalies of a twisted spin structure",
+             "match": "Anomaly matching for a residual cyclic subgroup"}.get(report["task"], "Mixed anomalies of candidate global currents")
     lines = [f"# Quantum Analysis {report['version']} · {topic}", "",
-             f"模型标识 {_safe(report['model_id'])}", ""]
+             f"Model ID {_safe(report['model_id'])}", ""]
     if "input_report" in report:
-        lines.extend(["本次检验使用上游报告中记录的输入场表。破缺后场谱需另行指定。", ""])
+        lines.extend(["This test uses the input field table from the upstream report. "
+                      "Supply the broken-phase spectrum separately.", ""])
         if not report["input_report"]["model_id_verified"]:
-            lines.extend(["**上游报告缺少模型标识，已按显式选项重新校验输入场表。**", ""])
+            lines.extend(["**The upstream report lacks a model ID. The input field table was revalidated as requested.**", ""])
     if report["task"] in ("discrete", "joint", "match", "twisted"):
         (_discrete if report["task"] == "discrete" else _restrictions)(lines, report)
         path = Path(path)
         path.write_text("\n".join(lines)+"\n", encoding="utf-8")
         return path
     if report["task"] == "currents":
-        lines.extend(["## 目标与选取结果", "",
-                      "目标场乘积为 " + " ".join(map(_safe, report["target"])) + "。", ""])
+        lines.extend(["## Target and selected current", "",
+                      "The target field product is " + " ".join(map(_safe, report["target"])) + ".", ""])
         choice = report["selected"]
         if choice is None:
-            lines.append("在给定张成空间中目标恒为中性。" if report["complete"]
-                         else "检验未完成，未给出所选方向。")
+            lines.append("The target is neutral throughout the supplied span." if report["complete"]
+                         else "The test is incomplete and selects no direction.")
         else:
             summary = {
-                "all_tested": "此方向的已检验规范混合项和引力混合项均为零。",
-                "gauge_only": "此方向的已检验规范混合项为零，引力混合项非零。",
-                "charged_only": "目标带电，但发现非零的规范混合项。",
-                "partial": "仅有部分检验结果，不能判定所有相关混合项均为零。",
+                "all_tested": "All tested mixed gauge and mixed gravitational terms vanish for this direction.",
+                "gauge_only": "The tested mixed gauge terms vanish for this direction. The mixed gravitational term is nonzero.",
+                "charged_only": "The target carries charge and at least one mixed gauge term is nonzero.",
+                "partial": "The available results do not establish that all relevant mixed terms vanish.",
             }
             lines.extend([summary[choice["kind"]], "",
-                          "候选流组合系数为 " + _charges(choice["coefficients"]) + "。",
-                          f"目标电荷为 {choice['target_charge']}。", ""])
+                          "The coefficients of the candidate currents are " + _charges(choice["coefficients"]) + ".",
+                          f"The target charge is {choice['target_charge']}.", ""])
             _checks(lines, choice)
         if not report["complete"]:
-            lines.extend(["", "**搜索或覆盖不完整**", ""])
+            lines.extend(["", "**Incomplete search or coverage**", ""])
             lines.extend("- "+_safe(d) for d in report["diagnostics"])
         for key, current in report["candidates"].items():
-            lines.extend(["", f"## 候选流 {_safe(key)}", ""])
+            lines.extend(["", f"## Candidate current {_safe(key)}", ""])
             _checks(lines, current)
     else:
         _checks(lines, report)
-    lines.extend(["", "## 适用范围", "",
-                  "按四维手征费米子计算，左手 Weyl 取正号，右手取负号，Dirac 展开为两个左手载体。"
-                  "计入味重数和旁观表示维数。SU(N) 基本表示的二次指标为 1/2，N ≥ 3 时三次指标为 1。"])
+    lines.extend(["", "## Scope", "",
+                  "In four dimensions, left-handed Weyl fermions enter with a positive sign and right-handed ones "
+                  "with a negative sign. A Dirac field contributes as two left-handed Weyl fields. Counts include "
+                  "flavor multiplicities and spectator representation dimensions. The SU(N) fundamental has "
+                  "quadratic index 1/2 and, for N ≥ 3, cubic index 1."])
     if gauge:
-        lines.append("包括适用的连续规范、引力混合系数及普通 SU(2) 和 Sp 的 Witten 模二检验。"
-                     "未加入其他抵消扇区。")
+        lines.append("Checks include the applicable continuous gauge and mixed gravitational anomaly coefficients "
+                     "and the ordinary mod-two Witten tests for SU(2) and Sp. No other cancellation sectors enter.")
     else:
-        lines.append("只检查一次全局流插入与两个连续规范流或引力的混合项。"
-                     "全局流的非零混合系数不能直接判为规范理论自相矛盾。"
-                     "未检验经典作用量和真空是否保持该流，未判断全阶保护或该流能否规范化。")
-    lines.append("未完整检验任意离散规范群的反常、整体群商或非自旋流形。")
+        lines.append("The test covers one global current insertion with two continuous gauge currents or gravity. "
+                     "A nonzero mixed coefficient for a global current does not by itself invalidate the gauge theory. "
+                     "The test leaves open whether the classical action and vacuum preserve the current, "
+                     "whether protection holds to all orders and whether the current can be gauged.")
+    lines.append("The checks do not cover all discrete gauge anomalies, global group quotients or non-spin manifolds.")
     path = Path(path)
     path.write_text("\n".join(lines)+"\n", encoding="utf-8")
     return path

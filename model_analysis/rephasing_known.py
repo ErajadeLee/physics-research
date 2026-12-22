@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Declared uniform field phases, including the centers of represented groups.
 
 All angles are in turns.  A continuous row q means t*q for any t mod 1.

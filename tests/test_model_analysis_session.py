@@ -1,10 +1,12 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Public session contract and cross-stage cache isolation."""
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import os
 import unittest
 from unittest.mock import patch
 
@@ -141,10 +143,9 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(report["solutions"][0]["dynamics"][0]["result"]["status"], "complete")
         self.assertEqual(session.cache_info()["lagrangian"], dict(hits=1, misses=1, entries=1))
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_external_finite_group_data_checked_before_cache_hit(self):
         with TemporaryDirectory() as root:
-            source = Path(os.environ["PHYSICS_FINITE_GROUPS"])
+            source = Path(__file__).resolve().parents[1] / "physics_core" / "data" / "BundledFiniteGroups.json"
             path = Path(root) / "groups.json"
             path.write_bytes(source.read_bytes())
             document = example("a4_triplet")

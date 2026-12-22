@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Adaptive, fixed-family Ma diagnostics. No identification of RG scale with T."""
 import math
 

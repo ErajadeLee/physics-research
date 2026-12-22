@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Scientific verdicts must be grounded in the corresponding full receipt."""
 from copy import deepcopy
 import unittest

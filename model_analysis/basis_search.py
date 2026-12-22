@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared witness search for continuous flavour equivalence and generalized CP.
 
 Model Analysis constructs covariants and checks the entire action. Exact

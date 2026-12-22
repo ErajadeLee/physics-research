@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent checks of cyclic restriction, spin-charge parity and UV-to-IR matching."""
 import json
 from contextlib import redirect_stderr, redirect_stdout

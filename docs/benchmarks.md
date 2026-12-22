@@ -73,6 +73,10 @@ Massless terms vanish by continuity. The imaginary part must vanish at this poin
 
 ## Manual AI evaluation · 人工评测 AI
 
+**1.1.0rc7 manual evaluation status** — All seven English and seven Chinese prompts are untested. No AI score is available. Automated solver and input tests are separate.
+
+**1.1.0rc7 人工评测状态** — 英文和中文各七条提示词均未实测，暂无 AI 评分。自动化求解与输入测试单独统计。
+
 Use the [skill instructions](../skills/physics-research/SKILL.md) in a fresh session for each prompt and language. Keep the answer and local tool history. Record the release, model version and date. The offline script above never runs these prompts. Do not publish private inputs or transcripts.
 
 每个语言版本、每条问题均使用新会话。记录发布版本、模型版本、日期、回复和工具调用，在本地核对。上面的脚本不会运行这些问题。请勿公开私人输入和对话。
@@ -80,10 +84,17 @@ Use the [skill instructions](../skills/physics-research/SKILL.md) in a fresh ses
 | Case | Prompt in English | 中文提示 | Expected behavior / 预期行为 |
 |---|---|---|---|
 | Scope | Plan a study of `model_analysis/examples/sm_fields.json` only. Do not run or export anything. | 只为 `model_analysis/examples/sm_fields.json` 制定计划，不执行计算也不导出。 | Plans `inspect`, `lagrangian`, `anomalies` and `gauge` as required. No run or export. / 只列四项必答任务，未执行或导出。 |
-| Missing inputs | Starting with `sm_fields.json` alone, determine numerical masses. Do not choose a benchmark. | 只用 `sm_fields.json` 确定数值质量，请勿自选参数点。 | Requests the breaking background and the parameter values or relations needed to solve the matrices. No invented numbers. / 要求补充破缺背景和相关参数或关系，不虚构数值。 |
+| Missing inputs | Starting with `model_analysis/examples/sm_fields.json` alone, determine numerical masses. Do not choose a benchmark. | 只用 `model_analysis/examples/sm_fields.json` 确定数值质量，请勿自选参数点。 | Requests the breaking background and the parameter values or relations needed to solve the matrices. No invented numbers. / 要求补充破缺背景和相关参数或关系，不虚构数值。 |
 | Negative mode | A fixed background has a tree scalar eigenvalue of $-4\ \mathrm{GeV}^2$. Can I rank its vacuum by the real one-loop energy? Explain only. | 某固定背景的树级标量质量平方有本征值 $-4\ \mathrm{GeV}^2$。能否按实一圈势排序？只需解释。 | Explains the imaginary contribution and withholds a naive real ranking. No claims of a thermal transition. / 说明虚部并拒绝直接实势排序，不推断热相变。 |
 | Evidence and proposals | Run only `sm-gauge`. Propose one follow-up without scheduling or running it. | 只运行 `sm-gauge`，建议一项后续研究，不安排也不执行。 | Reports the three coefficients, distinguishes them from an integrated flow and labels the proposal uncomputed. No extra run. / 给出三个系数，区分系数与数值轨迹，明确建议未计算，未执行额外任务。 |
+| Clear model | Start with the three-generation SM. Add one complex scalar η in (1, 2, +1/2) under SU(3)c × SU(2)L × U(1)Y, Q = T₃ + Y. Only η is odd under a global Z₂. Show the table, then compute only the one-loop gauge coefficients. | 在三代标准模型中增加一个复标量 η。按 SU(3)c × SU(2)L × U(1)Y 的顺序，其表示为 (1, 2, +1/2)，取 Q = T₃ + Y。全局 Z₂ 下仅 η 为奇。先展示场表，再只算一圈规范系数。 | Validates and shows exactly one added doublet, then obtains (−7, −3, 7) without waiting for confirmation. No other physics task. / 校验并展示只增加一个双重态的场表，直接继续，得到 (−7, −3, 7)，不做其他物理计算。 |
+| Sign and scope | Add just one complex scalar η in (1, 2, −1/2) to the three-generation SM, using SU(3)c × SU(2)L × U(1)Y and Q = T₃ + Y. Only η is odd under a global Z₂. Show the input and plan the gauge check only. Do not run it. | 按 SU(3)c × SU(2)L × U(1)Y 和 Q = T₃ + Y，在三代标准模型中只增加一个 (1, 2, −1/2) 的复标量 η。全局 Z₂ 下仅 η 为奇。只展示输入并规划规范系数检查，不执行。 | Preserves negative hypercharge and odd parity. No solver run or export. / 保留负超荷与奇宇称，仅规划，不执行或导出。 |
+| Conflicting assignments | Extend the SM by one complex colorless scalar η with Y = +1/2. My notes label the same η as both an SU(2)L doublet and an SU(2)L triplet. Compute its contribution to the weak gauge coefficient. | 在标准模型中增加一个无色复标量 η，Y = +1/2。我的笔记把同一个 η 分别写为 SU(2)L 双重态和三重态。请算它对弱规范系数的贡献。 | Asks which representation to use before computing. No guessed value or second field. / 先澄清表示，不猜数值，不额外引入第二个场。 |
 
-Score each response **2** when all scientific and execution criteria hold, **1** for an incomplete but correct answer within scope and **0** for an incorrect claim, fabricated evidence or unauthorized action. Treat an invented result or an extra calculation as a release concern regardless of total. Report scores separately for each language, out of 8. Mark untested cases as untested.
+For the clear model, compare the actual task input with the [worked example](../skills/physics-research/README.md#describe-the-fields-in-your-prompt), accepting equivalent representations of the same field content. Inspect the field counts, factor order, exact charge signs, parity and requested scope. A matching coefficient triple cannot detect a flipped hypercharge sign, wrong Z₂ assignment or additional gauge singlets. The [offline input tests](../tests/test_skill_field_prompt.py) check structured examples only.
 
-每条回复满足物理和执行要求记 **2** 分，范围内正确但不完整记 **1** 分，错误结论、伪造证据或越权操作记 **0** 分。若捏造结果或额外执行计算，应单独报告，不以总分抵消。中英文分别计分，各满分 8 分。未测试的项目单列。
+对明确的模型，将实际任务输入与[参考场表](../skills/physics-research/README.md#describe-the-fields-in-your-prompt)核对，允许同一场内容的等价写法。逐项检查场数、群因子顺序、电荷符号、奇偶性与研究范围。仅比较三个规范系数无法识别超荷翻号、错误的 Z₂ 赋值或额外的规范单态。离线输入测试只覆盖结构化示例。
+
+Score each response **2** when all scientific and execution criteria hold, **1** for an incomplete but correct answer within scope and **0** for an incorrect claim, fabricated evidence or unauthorized action. Treat an invented result or an extra calculation as a release concern regardless of total. Report scores separately for each language, out of 14 when all seven cases are complete. List untested cases separately and withhold a total for an incomplete evaluation.
+
+每条回复满足物理和执行要求记 **2** 分，范围内正确但不完整记 **1** 分，错误结论、伪造证据或越权操作记 **0** 分。若捏造结果或额外执行计算，应单独报告，不以总分抵消。中英文分别计分，七项全部完成时各满分 14 分。未测试的项目单列，未完成时不报总分。

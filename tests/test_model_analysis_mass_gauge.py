@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent normalization checks for vector bilinears after symmetry breaking."""
 
 import json

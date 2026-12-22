@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Boundary tests for model-bound generator maps and the three public clients."""
 from copy import deepcopy
 from fractions import Fraction
@@ -156,7 +159,7 @@ class CrossModuleTests(unittest.TestCase):
                                   "--multistrata-config", EX/"multistrata_inconsistent.json", "--output-dir", tmp])
             self.assertEqual(data["domain_status"], "empty")
             self.assertEqual(data["witnessed_dimensions"], [])
-            self.assertIn("已证明为空集", Path(data["report_markdown"]).read_text("utf8"))
+            self.assertIn("Proven empty", Path(data["report_markdown"]).read_text("utf8"))
 
 
 if __name__ == "__main__":

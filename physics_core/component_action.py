@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared identity of real canonical scalar and left-Weyl component data."""
 from .model import Model, source_digest
 

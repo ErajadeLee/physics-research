@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact model comparisons. Structural-only tests need no symbolic backend."""
 from copy import deepcopy
 import json

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact flavour stabilizers of specified scalar backgrounds, modulo gauge motion."""
 
 from collections import defaultdict

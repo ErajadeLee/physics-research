@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """An opt-in UVBuilder reference interface, loaded only by an explicit caller."""
 
 from __future__ import annotations

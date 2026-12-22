@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact classical flavour rotations and connected stabilizers."""
 from collections import defaultdict
 from hashlib import sha256

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact embeddings of a single cyclic factor into a product of cyclic groups.
 
 This module only handles the group map. Roles, conditions on states, selected

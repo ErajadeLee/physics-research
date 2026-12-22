@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exercise the optional Responses transport with no SDK or outbound requests."""
 import json
 from types import SimpleNamespace

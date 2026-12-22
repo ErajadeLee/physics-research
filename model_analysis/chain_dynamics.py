@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Check candidate chain backgrounds at one common tree-level parameter point.
 
 This module does not infer a thermal history from a stabilizer-inclusion graph.

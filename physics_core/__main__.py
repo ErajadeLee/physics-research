@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Inspect shared model identity, exact representations and backend capabilities."""
 import argparse
 import json

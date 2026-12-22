@@ -1,8 +1,10 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent checks against false vacua, aliasing and overclaimed bases."""
 
 import json
 from pathlib import Path
-import os
 import unittest
 
 import sympy as sp
@@ -81,7 +83,6 @@ class SpectrumEdgeCases(unittest.TestCase):
                                  'solve_tadpoles': ['c_V_1']})
         self.assertEqual(report['goldstones']['rank'], 1)
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_partial_symbolic_basis_never_gets_verified_label(self):
         examples = Path(__file__).resolve().parents[1] / 'model_analysis' / 'examples'
         model = json.loads((examples / 'a4_triplet.json').read_text(encoding='utf-8'))
@@ -99,7 +100,6 @@ class SpectrumEdgeCases(unittest.TestCase):
         self.assertEqual(report['mass_basis']['scalar'].get('representation'), 'implicit_symbolic_basis')
         self.assertNotEqual(report['mass_basis']['scalar']['rotation'][0][0], 'R_s_0_0')
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_partial_exact_basis_retains_its_domain_conditions(self):
         examples = Path(__file__).resolve().parents[1] / 'model_analysis' / 'examples'
         model = json.loads((examples / 'a4_triplet.json').read_text(encoding='utf-8'))

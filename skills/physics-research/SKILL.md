@@ -1,17 +1,35 @@
 ---
 name: physics-research
-description: "Use local Physics Suite to study particle physics models from field tables, check symmetries and anomalies, investigate requested RG or vacuum questions, and produce verifiable research reports with separate proposals for future work."
+license: Apache-2.0
+description: "Use Physics Research for particle physics models described in natural language or supplied as field tables. Translate prompts into verifiable field tables, check symmetries and anomalies, study requested RG or vacuum questions, and produce local research reports with separate proposals for future work."
 ---
 
 # Physics Research
 
-Use local Physics Suite for calculations. Exercise scientific judgment in interpreting results and proposing research initiatives. Keep calculations within the scope established below. Use the user's language for discussion. A report request does not authorize external API calls.
+Use local Physics Suite for calculations. Exercise scientific judgment in interpreting results and proposing research initiatives. Keep calculations within the scope established below. Use English by default for discussion and report views. Honor an explicit language preference. A report request does not authorize external API calls.
 
 ## Locate the suite
 
-Prefer connected local physics MCP tools when suitable. In a Physics Suite source checkout on Windows use `& .\run_physics.ps1`. Otherwise use the absolute path to this skill's `scripts/physics.ps1` on Windows or `python3 -I -B -X utf8 /absolute/path/to/scripts/physics.py` elsewhere. Keep the working directory in the user's project. The launcher accepts Physics Dispatch commands and provides `doctor` for versions, dependencies and the suite root. The installed suite is under `scripts/suite`. Use the project's Python environment with the packages listed in `requirements.txt`. On Windows set `PHYSICS_PYTHON` to that environment's executable when necessary. Run `doctor` before diagnosing dependency problems. Catalog-based finite groups require an optional local file (see `physics_core/data/PROVENANCE.md`). Never download it or replace it with inferred group data.
+Prefer connected local physics MCP tools when suitable. For an installed skill, keep the working directory in the user's project and call this skill's launcher by absolute path. Use `& "C:\path\to\physics-research\scripts\physics.ps1" doctor` in PowerShell or `sh "/path/to/physics-research/scripts/physics.sh" doctor` on macOS and Linux. Replace `doctor` with the desired Physics Dispatch command. In a source checkout, use an existing environment with all dependencies from `requirements.txt`. Use `PHYSICS_PYTHON` to select its interpreter explicitly. Source mode needs host NumPy, SymPy and mpmath.
+
+The extracted ZIP includes the suite in `scripts/suite` and SymPy and mpmath in `scripts/vendor`. An explicit `PHYSICS_PYTHON` selects only that interpreter. Otherwise, the ZIP launchers try the Codex runtime, the active virtual environment and then PATH. Start with `doctor` on first use. If it reports `ready`, proceed without installing anything. For the ZIP, check `dependency_sources` for bundled SymPy and mpmath and host NumPy. If automatic selection fails, look for an available Python 3.10+ with NumPy `>=1.24,<3`. Avoid installing packages or changing user settings automatically.
+
+If PowerShell blocks local scripts, leave execution policies intact. Use the selected Python executable directly with `-I -B -X utf8` and the absolute path to this skill's `scripts/physics.py` for all commands. The standard Windows Codex interpreter is at `$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`. Keep inputs and outputs outside the skill.
+
+Use the bundled UVBuilder 0.23.0 catalog for finite groups by default. Check `finite_catalog=verified` and `finite_group_count=312` in `doctor`. A nonempty `PHYSICS_FINITE_GROUPS` points to a copy of the same snapshot. Report any path or digest error without silently changing the source. An explicit `data_file` in a local model takes precedence where supported. Report contracts reject external file paths. See `physics_core/data/PROVENANCE.md` for details. Never download or infer replacement data.
 
 Use `catalog` or `physics_catalog` to check available capabilities and required inputs. Keep input files and outputs outside the installed skill.
+
+## Turn a description into a field table
+
+Accept a natural-language prompt, a structured field table or both. When the user describes the fields, construct the table for them. Preserve the original text or file and use a separate working copy. Never require a JSON file before starting.
+
+1. Identify the base theory, gauge and global factors in order, charge normalization and discrete symmetries. Map every representation to its factor. Check the number of new multiplets, their names, spin, reality, flavour multiplicities, chirality and all charge signs against the prompt. Account for conjugation when translating right-handed fields to left-handed carriers.
+2. For an unchanged three-generation Standard Model in the legacy format, use `"include_sm": true` with only the additional multiplets in `fields`. The legacy field format uses SU(2) dimensions, exact fractional strings for hypercharge in $Q=T_3+Y$, and `z2=1` for odd or `z2=0` for even. In schema 2, specify the factors explicitly and use Dynkin labels for Lie representations. See the [worked example](README.md#describe-the-fields-in-your-prompt).
+3. If a genuine ambiguity changes the model or the requested result, identify the conflicting or missing assignment and ask before using it. Never fill gaps from a similarly named preset. If assignments are clear, show the inferred fields and conventions and continue within scope without a confirmation step. For a request to review the table only, stop there.
+4. Before a calculation, check the actual input with `physics_core.Model(...).to_document()`, a scoped `report --inputs CONTRACT.json --plan-only`, or `inspect` when authorized. Compare the resulting table or the exact validated input with the prompt, including all unchanged fields. A planning-only request permits model validation and planning only. Do not call `run` or export a report in that mode. A `ready` task plan checks prerequisites and cannot establish that the table matches the prompt. Matching one-loop gauge coefficients can miss a reversed hypercharge sign, wrong parity or extra neutral singlets.
+
+Keep the field table and task inputs distinct. `report --model FIELD_TABLE.json --plan-only` reads the raw table. `plan gauge --inputs GAUGE.json` and `run gauge --inputs GAUGE.json` take an object with that table under `model`. For a gauge-only contract, include `"tasks": ["gauge"]` alongside `model` and pass it to `report --inputs`. Use the same validated model for planning and execution.
 
 ## Define the calculation scope
 
@@ -46,6 +64,8 @@ Distinguish operator closure, invariance of parameter relations, running mass si
 Use bilingual `next_step` notes after the interpretations. Label proposals as uncomputed in both languages. In CLI `actions`, include each proposal as a `{"note": ...}` entry only. Never schedule its proposed calculation. Evidence references support the motivating observation only. Keep proposals separate from findings and completion counts. Do not perform the proposed tests, derive additional formulas or claim uncomputed loop orders, rates or numerical predictions.
 
 ## Export and verify
+
+HTML and Markdown default to English. For a requested Chinese or bilingual report, pass `--language zh` or `--language both` to `report`, or set `language="zh"` or `language="both"` on `ReportSession.export`. Keep both language fields in evidence notes and preserve the researcher's input verbatim.
 
 Use a local `ReportSession` and its `export` method, or replay the scoped calculations and notes with `report --inputs CONTRACT.json --out NEW_DIR`. The CLI runs declared actions or baseline tasks. Supply the scientific interpretation yourself. When transferring an MCP study, replay the actual calculations and bilingual notes, then compare the findings with the original evidence. Never invent a receipt.
 

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact embeddings, restrictions and fixed spaces for finite symmetry products.
 
 Elements use the same catalogue positions as ``discrete_stabilizer``.  The

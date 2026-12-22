@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Search exact scalar directions for an embedded continuous residual algebra."""
 
 from __future__ import annotations

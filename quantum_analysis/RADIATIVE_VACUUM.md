@@ -1,10 +1,12 @@
-# Quantum Analysis 0.7.0 · 固定尺度一圈有效势再极小化
+# Minimizing the one-loop potential at fixed scale
 
-函数 **radiative_vacuum** 在同一套实标量坐标下，从一个或多个初始背景出发，数值寻找 $V_0+\operatorname{Re}V_1$ 的局部极小候选。每次改变背景均重新计算标量、规范矢量和 Weyl 费米子质量谱。自洽检验覆盖所有涨落模，驻点和一圈曲率检验仅覆盖本次允许变化的坐标。
+[简体中文](RADIATIVE_VACUUM.zh-CN.md) · [Module guide](README.md)
 
-## 调用
+The function `radiative_vacuum` searches for local minima of $V_0+\operatorname{Re}V_1$ from one or more starting backgrounds. It recomputes scalar, vector and Weyl spectra at every point. All fluctuation modes enter the potential. Stationarity and one-loop curvature checks cover only the coordinates allowed to vary.
 
-计算需要 Physics Core、NumPy 和 SymPy。可以直接使用此前保存的、完整的 export-rge 作用量报告。下面的项目内例子额外使用 Model Analysis 生成此报告。演示参数来自单态–三重态模型，质量单位为 GeV。
+## Run the example
+
+Use Physics Core, NumPy and SymPy with a complete `export-rge` action. The following example uses Model Analysis to build the action for an illustrative singlet–triplet model in GeV.
 
 ~~~python
 import json
@@ -19,7 +21,7 @@ def example(stem):
 config = example("st_vacuum")
 model = AnalysisSession(example("st_symmetry_fields"))
 action = model.export_rge(config.pop("binding"))
-config.pop("parity")  # 离散对称性单独交给经典分析
+config.pop("parity")  # Model Analysis handles discrete symmetry separately
 for mu in (90, 180):
     report = radiative_vacuum(action, dict(config, scale=mu, tol=1e-9))
     print(mu, report["status"], report["diagnostics"])
@@ -28,34 +30,33 @@ for mu in (90, 180):
               candidate["curvature_eigenvalues"], candidate["stable"])
 ~~~
 
-| 输入字段 | 含义 |
+For saved inputs, run `python -m quantum_analysis radiative-vacuum --action action.json --config config.json`. Supply the exported action and the numerical configuration separately.
+
+| Input | Meaning |
 | --- | --- |
-| parameters | 必填。逐一指定作用量中 real_symbols 的实数值 |
-| gauge | 必填。按照规范因子 ID 传入耦合，例如 weak、Y、color。无规范场时使用空字典 |
-| starts | 必填。1 到 128 个初始向量，每个向量与 components.fields 等长同序 |
-| bounds | 必填。每个坐标对应一个有限的闭区间。上下限相等会冻结该背景坐标，仍计入其涨落 |
-| scale | 必填。正数，重整化尺度 $\mu$ |
-| field_scale | 可选。数值归一化尺度 $s$，默认取可变坐标的初值绝对值和对应区间宽度十分之一中的最大值 |
-| tol、max_iter | 可选。无量纲投影梯度无穷范数容差与每个起点的迭代上限，默认分别为 $10^{-7}$ 和 400 |
+| `parameters` | One real value per entry in the action's `real_symbols` |
+| `gauge` | Couplings by factor ID, such as `weak`, `Y` and `color`. Use an empty object for an ungauged theory. |
+| `starts` | 1 to 128 vectors in the order of `components.fields` |
+| `bounds` | One finite closed interval per coordinate. Equal endpoints freeze a coordinate while retaining its fluctuations. |
+| `scale` | Positive renormalization scale $\mu$ |
+| `field_scale` | Optional numerical scale $s$. The default is the largest absolute free starting coordinate or one tenth of a free interval width, whichever is larger. |
+| `tol`, `max_iter` | Optional tolerance on the dimensionless projected gradient infinity norm and iteration cap per start. Defaults are $10^{-7}$ and 400. |
 
-至少一个坐标需要可变。树势、耦合、场值与 $\mu$ 必须采用一致的单位。输入点可由经典极小化给出，也可以自行指定。初值本身未被假定为树级真空。
+Leave at least one coordinate free. Use consistent units. A starting point need not already be a tree-level vacuum.
 
-## 计算与判读
+## Diagnostics
 
-零温、Landau 规范、$\overline{\mathrm{MS}}$ 方案。沿用 [固定背景 Coleman–Weinberg 势](COLEMAN_WEINBERG.md) 的公式和复对数主支。每个实标量的有符号自由度为 $+1$，每个 Weyl 模为 $-2$，每个矢量模为 $+3$。零质量按连续极限计入。每个点保留有符号的树级标量曲率和一圈势的虚部。
+The calculation uses the [zero-temperature Coleman–Weinberg formula](COLEMAN_WEINBERG.md) with Landau gauge and the principal complex logarithm. Signed multiplicities are +1 per real scalar, −2 per Weyl mode and +3 per massive vector. The report keeps the signed tree scalar curvatures and the imaginary contribution.
 
-数值优化使用 $q=\phi/s$ 和 $\Delta\operatorname{Re}V/s^4$。逐模减去参考点贡献以抵消相同常数。投影 BFGS 从每个起点独立搜索。可变坐标触及边界时，扩大区间后重新搜索。对内部驻点，在 $q_i$ 方向用 $4\times10^{-4}\max(1,|q_i|)$ 和一半步长分别计算中心差分 Hessian。输出原质量单位平方下的细网格本征值与两套 Hessian 差矩阵的谱范数。两套网格仅为数值稳定性的交叉检查，无法严格估计截断误差。若尺度跨度很大，应调整 field_scale、容差、单位与起点复核。
+Each projected BFGS search uses $q=\phi/s$ and $\Delta\operatorname{Re}V/s^4$. If a free coordinate reaches a boundary, repeat with wider bounds. For interior stationary points the solver compares central-difference Hessians using $4\times10^{-4}\max(1,|q_i|)$ and half that step. The spectral norm of their difference is a numerical cross-check only.
 
-| 输出 | 解释 |
-| --- | --- |
-| starts、candidates | 保留初始点和各搜索终点的树势、质量谱、一圈实部与虚部。potential 为总势实部。通过 start_index 回溯对应初值 |
-| shift_from_start、delta_real_from_start | 相对该起点的场位移与总势实部差。若起点或终点有负模式，势差仅为数学诊断 |
-| stationary、projected_gradient | 内部驻点判据及无量纲投影梯度。边界极小值不视为驻点 |
-| curvature_eigenvalues、curvature_mesh_difference | 所选子空间的一圈总势曲率和网格差，均以质量平方计。不能直接作为极点质量 |
-| real_part_minimum、best_real | 实部驻点中，最小曲率高于网格差与 $10^{-8}s^2$ 两者时符合判据。best_real 取其中实部最低者，允许有虚部，仅供诊断 |
-| stable、best | 进一步排除所有含负树级标量曲率的终点，保留通过限制子空间检验的候选。没有合格候选时 best 为空 |
-| status、diagnostics、probes | 起点或终点有负模式、求解失败、触边、曲率未通过判据时为 partial。迭代中间和差分试探点的负模式单独计数并提示 |
+- `starts` and `candidates` store the spectra and energies. Match each candidate to its start with `start_index`. A real energy shift involving a negative mode serves only as a diagnostic.
+- `stationary` requires an interior point. `curvature_eigenvalues` and `curvature_mesh_difference` have dimensions of mass squared. They provide no direct pole masses.
+- `real_part_minimum` requires the smallest curvature to exceed both the mesh difference and $10^{-8}s^2$. The diagnostic `best_real` can still have an imaginary part.
+- `stable` additionally excludes negative tree scalar curvatures at the endpoint. The field `best` is empty when no candidate qualifies. Inspect `status`, `diagnostics` and `probes` for failures and negative modes.
 
-本例固定参数仅改变 $\mu$，用来检查计算对显式对数项的敏感性。取 $\mu=90$ 时，两条轨迹在中性实背景上收敛到 $(h,\eta,\Omega)\simeq(247.80651,0,2.01647)$。取 $\mu=180$ 时，实部极小候选约为 $(231.65264,0,1.77667)$，有三个负树级标量曲率，best 为空。两次计算没有解重整化群方程，无法用来确定 RG 演化中的对称性变化。
+## Scale comparison
 
-有限阶有效势和场坐标依赖规范与尺度。程序没有做 Goldstone 重求和、阈值匹配或有限温度分析。平坦方向，包括未消去的规范轨道，可能导致严格曲率检验无法通过。切片上的数值候选无法证明全场空间稳定性、全局最低点、物理真空选择或离散对称性破缺。
+At $\mu=90$ GeV, both starts converge near $(h,\eta,\Omega)=(247.80651,0,2.01647)$ GeV on the real neutral slice. At $\mu=180$ GeV the real-part candidate near $(231.65264,0,1.77667)$ GeV has three negative tree scalar curvatures and `best` is empty.
+
+This example varies only the explicit logarithmic scale while keeping input parameters fixed. It performs no RG integration, Goldstone resummation, threshold matching or finite-temperature analysis. Flat directions can fail the strict curvature test. A local minimum on the chosen slice cannot prove full-space stability, global minimality, physical vacuum selection or discrete symmetry breaking.

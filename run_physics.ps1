@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 # Delegate to the same launcher in both the checkout and the extracted skill.
 $ErrorActionPreference = 'Stop'
 $entry = Join-Path $PSScriptRoot 'skills\physics-research\scripts\physics.ps1'

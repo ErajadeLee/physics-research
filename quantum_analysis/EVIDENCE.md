@@ -1,61 +1,40 @@
-# 同一模型的量子证据
+# Quantum evidence for one model
 
-evidence 在同一份物理模型上调度多个已有计算，分别记录规范反常、指定全局流的混合反常、单个循环因子的检查、外部经典保护结论和固定圈阶的重整化群检验。量子程序不依赖经典程序。只有请求 RG 检验时才会尝试载入独立的 Physics RGE 和符号依赖。
+[简体中文](EVIDENCE.zh-CN.md) · [Module guide](README.md)
 
-## 三个算例
+Use `evidence` to collect separate results for gauge anomalies, a global current, cyclic factors, classical protection and RG stability at a specified loop order. The default empty configuration requests continuous gauge anomalies and the supported Witten tests. Only an RG request loads the separate Physics RGE engine and symbolic dependencies.
 
-下列命令从源码根目录运行。第一组只需安装 Physics Core 与 Quantum Analysis。
+## Standard Model examples
+
+From the source root, check the gauge spectrum and a candidate global current.
 
 ~~~powershell
 python -m quantum_analysis evidence --model quantum_analysis/examples/sm_fields.json --config quantum_analysis/examples/evidence_sm.json
 ~~~
 
-SM 的连续规范反常检验通过。示例同时要求从 $B,L$ 的有理线性组合中寻找能给六夸克场乘积 $(u^c d^c d^c)^2$ 非零电荷的流。所选方向与连续规范流的混合反常为零，但仍有混合引力反常。报告保留 anomaly_status=passed 和 current_status=failed。用户没有提供 RG 任务，rg_status 为 not_requested。
+The search selects a rational combination of $B$ and $L$ that charges $(u^c d^c d^c)^2$. The mixed gauge coefficients vanish but the mixed gravitational term survives. Expect `anomaly_status=passed`, `current_status=failed` and `rg_status=not_requested`.
 
-第二组从 SM 场表自动产生规范耦合的方程，再问超荷耦合为零时能否由给定阶的跑动重新生成。
+The following PowerShell commands generate a one-loop gauge system and test whether the flow preserves zero hypercharge coupling.
 
 ~~~powershell
 $g = python -m physics_rge gauge --model physics_rge/examples/gauge_sm.json | ConvertFrom-Json
 python -m quantum_analysis evidence --model physics_rge/examples/gauge_sm.json --config quantum_analysis/examples/evidence_gauge.json --system $g.report_json
 ~~~
 
-超荷耦合的一圈导数正比于 $g_Y^3$。在 $g_Y=0$ 处得到 rg_status=closed。这里只考察规范耦合子系统。
+The derivative is proportional to $g_Y^3$, giving `rg_status=closed` at $g_Y=0$ in this gauge subsystem.
 
-第三组从 Ma 模型的局域作用量先导出实 $\lambda_5=0$ 的经典保护证据，再读取 [Merle 和 Platscher，附录 A](https://arxiv.org/abs/1507.06314) 的一圈方程。
+## Classical protection and RG stability
+
+Use the classical protection report for real $\lambda_5=0$ and the supplied one-loop equations from [Merle and Platscher, Appendix A](https://arxiv.org/abs/1507.06314).
 
 ~~~powershell
 $c = python -m model_analysis protection --model model_analysis/examples/ma_symmetry_fields.json --protection-config model_analysis/examples/protection_ma.json | ConvertFrom-Json
 python -m quantum_analysis evidence --model model_analysis/examples/ma_symmetry_fields.json --config quantum_analysis/examples/evidence_ma.json --classical $c.report_json
 ~~~
 
-得到 classical_status=protected、rg_status=closed。这个算例中用户没有单独指定要检查的全局流。经典保护和给定阶的 RG 保持性不能单独或联合推出全阶辐射保护。
+Expect `classical_status=protected` and `rg_status=closed`. This example requests no separate global current. Neither finding establishes protection to all orders.
 
-## 配置和交接
-
-Python 入口为 quantum_analysis.analyze_evidence(model, config, classical=None, system=None)。默认空对象只检查连续规范反常和该入口覆盖的 Witten 条件。以下选项可以独立组合。
-
-| 字段 | 用途 |
-| --- | --- |
-| currents | 沿用原有 currents 输入，指定一个流或指定候选空间及目标场乘积 |
-| discrete | 要逐个检验的循环因子 ID 列表。联合反常需要另用 joint |
-| rg | 直接给出已有的 rg-stability 配置，也可仅给关系与测试点并另附完整方程报告 |
-| max_weights、max_operations | 控制规范表示和流搜索预算。RG 检验预算在 rg 内单独给出 |
-
-可选的 classical 须为有关系记录的完整 protection 报告。程序复核原始模型表、输入配置摘要、基底标识、参数族标识、逐项约束和关系标识。计算结论来自上游，程序不重新构造作用量，也无法认证报告作者。对于内嵌的方程，用户仍需保证变量、归一化和模型解释正确。
-
-可选的 system 须为绑定同一模型的完整生成报告，同时需要指定待查关系。引擎复核方程和系统标识。若联合提供 classical 与 system，生成的方程还须与经典参数族标识一致。没有模型标识的抽象方程可单独用 Physics RGE 检验。
-
-## 如何解读
-
-- status=complete 表示所请求的计算完成，可同时包含反例。status=partial 表示存在未判定或未完成项目。后端缺失时保留其他已完成结果。
-- anomaly_status 只对应原有连续规范反常入口。current_status 记录显式或选出的流。若候选空间内找不到带电方向则返回 no_direction。
-- 经典保护生成元与所测试流未自动配对。即使场表相同，用户仍需单独检查二者的对应。
-- rg_status 区分 closed、violated、undetermined、empty、incomplete、unavailable 和 not_requested。完整方程或反例见 rg。
-- radiative_stability 只保留给定圈阶的结论。all_orders 为 not_established。程序没有计算阈值匹配、有限修正或更高圈效应。
-
-## 同一参数族上的自动生成与经典保护
-
-从源码根目录执行以下命令。选取 Ma 模型一个非零中性 Yukawa 与对应 Majorana 质量，保留顶夸克 Yukawa。所有关闭的项均纳入作用量回代。经典报告与分量作用量使用同一个参数族。
+For an end-to-end check with a generated action, the next example retains the top Yukawa and one active neutral Yukawa with its Majorana mass. Both the classical report and the component action describe the same parameter family.
 
 ~~~powershell
 $m = "model_analysis/examples/ma_symmetry_fields.json"
@@ -65,4 +44,21 @@ $c = python -m model_analysis protection --model $m --protection-config model_an
 python -m quantum_analysis evidence --model $m --config quantum_analysis/examples/evidence_ma_one.json --system $b.report_json --classical $c.report_json
 ~~~
 
-预期 anomaly_status、classical_status、rg_status 分别为 passed、protected、closed。
+Expect `anomaly_status=passed`, `classical_status=protected` and `rg_status=closed`.
+
+## Configuration and interpretation
+
+Call `quantum_analysis.analyze_evidence(model, config, classical=None, system=None)` from Python.
+
+| Field | Purpose |
+| --- | --- |
+| `currents` | One current or a candidate space with a target field product |
+| `discrete` | Cyclic factor IDs to check individually. Use `joint` for subgroup restrictions of a product. |
+| `rg` | A [stability configuration](RG_STABILITY.md) or relations and witnesses with a separate generated system |
+| `max_weights`, `max_operations` | Gauge and current search limits. Set RG budgets inside `rg`. |
+
+Supply a complete `protection` report with its relations record via `--classical`. The optional `--system` must identify the same model and provide a complete generated system. When both are supplied, the parameter family must also agree.
+
+Read `status` for completion and the individual status fields for physical findings. A complete calculation may include counterexamples. A partial result preserves completed checks. A search that finds no charged direction returns `current_status=no_direction`. The classical protecting generator and the tested current require an independent comparison even for identical field tables.
+
+The `rg` record preserves equations and any counterexample. `rg_status` distinguishes `closed`, `violated`, `undetermined`, `empty`, `incomplete`, `unavailable` and `not_requested`. The supplied order does not cover higher loops, finite corrections or threshold matching. The `all_orders` verdict remains `not_established`.

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Optimization checks independent of any physics model."""
 from copy import deepcopy
 from fractions import Fraction

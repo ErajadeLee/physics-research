@@ -1,10 +1,14 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Offline views of a reviewed report. Values are data, never markup."""
 from html import escape
 import json
 import re
 
 
-_SCOPES = {"model": "本模型 / Model", "independent": "独立计算 / Independent"}
+LANGUAGES = ("en", "zh", "both")
+_SCOPES = {"model": ("本模型", "Model"), "independent": ("独立计算", "Independent")}
 _REVIEW = {
     "agent_commentary": ("智能体的研究意见", "Agent commentary"),
     "control_comparison": ("对照能否区分所提机制", "Whether controls distinguish the proposed mechanisms"),
@@ -44,10 +48,26 @@ def _markdown(value):
     return re.sub(r"^(\d{0,9})([-+=.)])(?=\s|[-=]|$)", r"\1\\\2", text)
 
 
+def check_language(language):
+    if language not in LANGUAGES:
+        raise ValueError("Report language must be en, zh or both.")
+
+
 class _Document:
-    def __init__(self, html):
+    def __init__(self, html, language):
+        check_language(language)
+        self.language = language
         self.html = html
         self.blocks = []
+
+    def label(self, zh, en, separator=" / "):
+        """Choose only from known translations. Never parse or translate user text."""
+        if self.language == "both":
+            return separator.join(text for text in (zh, en) if text)
+        return (zh if self.language == "zh" else en) or ""
+
+    def scope(self, name):
+        return self.label(*_SCOPES[name]) if name in _SCOPES else "—"
 
     def heading(self, level, title):
         if self.html:
@@ -57,7 +77,7 @@ class _Document:
 
     def pair(self, zh, en):
         for lang, text in (("zh", zh), ("en", en)):
-            if text:
+            if text and self.language in (lang, "both"):
                 self.blocks.append(f'<p lang="{lang}">{escape(_text(text))}</p>'
                                    if self.html else _markdown(text))
 
@@ -99,42 +119,47 @@ class _Document:
         body = "\n\n".join(self.blocks)
         if not self.html:
             return body + "\n"
-        return ('<!doctype html>\n<html lang="zh"><head><meta charset="utf-8">'
+        # The bilingual view retains the exact layout used by older verified bundles.
+        lang = "en" if self.language == "en" else "zh"
+        title = self.label("物理研究报告", "Physics research report", " · ")
+        style = _STYLE if self.language == "both" else _STYLE.replace("p[lang=en]", "p[lang=zh]+p[lang=en]")
+        return (f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width,initial-scale=1">'
                 '<meta http-equiv="Content-Security-Policy" '
                 'content="default-src \'none\';style-src \'unsafe-inline\';base-uri \'none\'">'
-                '<title>物理研究报告 · Physics research report</title>'
-                f'<style>{_STYLE}</style></head><body><main>{body}</main></body></html>\n')
+                f'<title>{title}</title>'
+                f'<style>{style}</style></head><body><main>{body}</main></body></html>\n')
 
 
 def _finding(doc, finding):
     key = finding["id"]
     title = f"{key} · {finding['task']}"
     if finding.get("scope") in _SCOPES:
-        title += " · " + _SCOPES[finding["scope"]]
+        title += " · " + doc.scope(finding["scope"])
     doc.heading(3, title)
-    doc.table(["计算执行 / Execution", "物理判断 / Verdict", "对照对象 / Control for"],
+    doc.table([doc.label("计算执行", "Execution"), doc.label("物理判断", "Verdict"), doc.label("对照对象", "Control for")],
               [[finding.get(k, "—") for k in ("execution", "verdict", "control_of")]])
-    doc.table(["研究决策 / Research decision", "记录 / Record"],
-              [[label, finding[k]] for k, label in (("reason", "依据 / Motivation"),
-                                                    ("test", "检验 / Test")) if finding.get(k)])
+    doc.table([doc.label("研究决策", "Research decision"), doc.label("记录", "Record")],
+              [[label, finding[k]] for k, label in (("reason", doc.label("依据", "Motivation")),
+                                                    ("test", doc.label("检验", "Test"))) if finding.get(k)])
     if finding.get("input_comparison"):
-        doc.table(["变更字段 / Changed field", "基准 / Baseline", "对照 / Control"],
-                  [[item["path"], item.get("baseline", "—"), item.get("control", "—")]
+        doc.table([doc.label("变更字段", "Changed field"), doc.label("基准", "Baseline"), doc.label("对照", "Control")],
+                  [[item["path"], *[doc.label("详见回执", "See receipt") if value == "详见回执 / See receipt" else value
+                                    for value in (item.get("baseline", "—"), item.get("control", "—"))]]
                    for item in finding["input_comparison"]])
         if len(finding["changes"]) > len(finding["input_comparison"]):
             doc.pair("仅列出前 48 项输入变化，完整列表见 report.json。",
                      "Showing the first 48 input changes. See report.json for the complete list.")
     else:
-        doc.data_table(["变更字段 / Changed fields"], [[p] for p in finding.get("changes", [])], "report.json")
+        doc.data_table([doc.label("变更字段", "Changed fields")], [[p] for p in finding.get("changes", [])], "report.json")
     for limit in finding.get("limits", []):
         doc.pair(limit.get("zh"), limit.get("en"))
-    doc.table(["诊断 / Diagnostics"], [[d] for d in finding.get("diagnostics", [])])
+    doc.table([doc.label("诊断", "Diagnostics")], [[d] for d in finding.get("diagnostics", [])])
     rows = []
     for item in finding.get("observations", []):
-        label = " / ".join(x for x in (item.get("label_zh"), item.get("label_en")) if x)
+        label = doc.label(item.get("label_zh"), item.get("label_en"))
         rows.append([label or "—", item["path"], item.get("unit") or "—", item["value"]])
-    doc.data_table(["观测量 / Quantity", "字段 / Path", "单位 / Unit", "结果 / Value"],
+    doc.data_table([doc.label("观测量", "Quantity"), doc.label("字段", "Path"), doc.label("单位", "Unit"), doc.label("结果", "Value")],
                    rows, f"evidence/{key}.json")
 
 
@@ -167,36 +192,40 @@ def _coverage(doc, questions, contract):
     if contract.get("require_interpretation"):
         doc.pair("每个约定问题都需要双语物理解读。needs_interpretation 表示仍缺对基准和必要对照的引用与解释。",
                  "Each required question needs a bilingual interpretation. A needs_interpretation entry lacks a discussion citing the baseline and any required control together.")
-    for title, group in (("约定问题 · Required questions", required),
-                         ("可选研究 · Optional questions", optional)):
+    for title, group in ((doc.label("约定问题", "Required questions", " · "), required),
+                         (doc.label("可选研究", "Optional questions", " · "), optional)):
         if group:
             doc.heading(3, title)
             if group is required and pending:
                 names = ", ".join(pending)
                 doc.pair(f"待解决的问题包括 {names}。", f"Open questions include {names}.")
-            doc.table(["任务 / Task", "范围 / Scope", "物理问题 / Question", "状态 / Status",
-                       "缺失输入 / Missing inputs", "证据 / Evidence"],
-                      [[q["task"], _SCOPES.get(q.get("scope"), "—"),
-                        " / ".join(x for x in (q.get("zh"), q.get("en")) if x) or "—",
+            doc.table([doc.label("任务", "Task"), doc.label("范围", "Scope"), doc.label("物理问题", "Question"), doc.label("状态", "Status"),
+                       doc.label("缺失输入", "Missing inputs"), doc.label("证据", "Evidence")],
+                      [[q["task"], doc.scope(q.get("scope")),
+                        doc.label(q.get("zh"), q.get("en")) or "—",
                         q.get("status", "—"), ", ".join(q.get("missing", [])) or "—",
                         ", ".join(q.get("evidence", [])) or "—"] for q in group])
 
 
-def _render(report, html):
-    doc = _Document(html)
+def _render(report, html, language):
+    doc = _Document(html, language)
     contract = report["contract"]
     model = report.get("normalized_model") or contract.get("model") or {}
     findings = report.get("findings", [])
     questions = report.get("questions", [])
     independent = {f["id"] for f in findings if f.get("scope") == "independent"}
-    doc.heading(1, "物理研究报告 · Physics research report")
-    doc.table(["计算 / Execution", "研究 / Research", "报告 / Report", "停止原因 / Stop reason"],
+    doc.heading(1, doc.label("物理研究报告", "Physics research report", " · "))
+    doc.table([doc.label("计算", "Execution"), doc.label("研究", "Research"), doc.label("报告", "Report"), doc.label("停止原因", "Stop reason")],
               [[report.get(k, "—") for k in (
                   "execution_status", "research_status", "report_status", "stop_reason")]])
-    doc.table(["待复核的问题 / Validation issues"], [[x] for x in report.get("issues", [])])
+    doc.table([doc.label("待复核的问题", "Validation issues")], [[x] for x in report.get("issues", [])])
     if report.get("review_required"):
         reasons = [_REVIEW.get(reason, (reason, reason)) for reason in report.get("review_reasons", [])]
-        doc.table(["需科学审阅", "Scientific review required"], reasons or [["是", "Yes"]])
+        if language == "both":
+            doc.table(["需科学审阅", "Scientific review required"], reasons or [["是", "Yes"]])
+        else:
+            doc.table([doc.label("需科学审阅", "Scientific review required")],
+                      [[doc.label(*r)] for r in reasons or [("是", "Yes")]])
     doc.pair("报告完整性只反映记录是否齐全。物理判断取决于各项检验及其适用范围。",
              "Report completeness concerns the records. Physical conclusions depend on each test and its limits.")
     if independent or any(q.get("scope") == "independent" for q in questions):
@@ -207,68 +236,68 @@ def _render(report, html):
         names = ", ".join(examples)
         doc.pair(f"研究约定中的预设 {names} 仅用于演示。",
                  f"The contract specifies {names} for illustration only.")
-    doc.heading(2, "研究目标与模型 · Objective and model")
-    doc.table(["项目 / Item", "约定 / Specification"],
-              [["问题 / Objective", contract.get("objective", "—")],
-               ["模型 / Model", model.get("name", "—")],
-               ["预算 / Budget", contract.get("budget", {})],
-               ["实际用量 / Usage", report.get("usage", {})]])
+    doc.heading(2, doc.label("研究目标与模型", "Objective and model", " · "))
+    doc.table([doc.label("项目", "Item"), doc.label("约定", "Specification")],
+              [[doc.label("问题", "Objective"), contract.get("objective", "—")],
+               [doc.label("模型", "Model"), model.get("name", "—")],
+               [doc.label("预算", "Budget"), contract.get("budget", {})],
+               [doc.label("实际用量", "Usage"), report.get("usage", {})]])
     if report.get("normalized_model"):
         doc.pair("下表列出规范化后的模型定义，包含由简写展开的场和群。原始输入保存在 report.json。",
                  "The normalized model below expands shorthand fields and groups. The original input is in report.json.")
     elif model.get("include_sm"):
         doc.pair("模型包含标准模型场。此处仅列出显式指定的附加场。",
                  "The model includes Standard Model fields. Only explicitly supplied additional fields are listed.")
-    doc.data_table(["模型约定 / Model assumptions", "定义 / Definition"],
-                   [[label, model[k]] for k, label in (("symmetries", "对称性 / Symmetries"),
-                                                        ("spacetime", "时空 / Spacetime"),
-                                                        ("interactions", "相互作用 / Interactions"))
+    doc.data_table([doc.label("模型约定", "Model assumptions"), doc.label("定义", "Definition")],
+                   [[label, model[k]] for k, label in (("symmetries", doc.label("对称性", "Symmetries")),
+                                                        ("spacetime", doc.label("时空", "Spacetime")),
+                                                        ("interactions", doc.label("相互作用", "Interactions")))
                     if k in model], "report.json")
-    for name, label in (("groups", "群 / Group"), ("fields", "场 / Field")):
-        doc.data_table([label, "定义 / Definition"],
+    for name, label in (("groups", doc.label("群", "Group")), ("fields", doc.label("场", "Field"))):
+        doc.data_table([label, doc.label("定义", "Definition")],
                        [[x.get("id", "—"), {k: v for k, v in x.items() if k != "id"}]
                         for x in model.get(name, [])], "report.json")
-    doc.heading(2, "研究问题与覆盖范围 · Questions and coverage")
+    doc.heading(2, doc.label("研究问题与覆盖范围", "Questions and coverage", " · "))
     _coverage(doc, questions, contract)
-    doc.heading(2, "计算证据与适用范围 · Evidence and limitations")
+    doc.heading(2, doc.label("计算证据与适用范围", "Evidence and limitations", " · "))
     if not findings:
         doc.pair("尚无计算结果，不能据此作物理判断。",
                  "No calculation results are available to support a physical conclusion.")
     for finding in findings:
         _finding(doc, finding)
     if report.get("notes"):
-        doc.heading(2, "智能体的研究意见 · Agent commentary")
+        doc.heading(2, doc.label("智能体的研究意见", "Agent commentary", " · "))
         doc.pair("以下假设、解释和建议需独立审阅。",
                  "The following hypotheses, interpretations and proposals require independent review.")
-        kinds = {"hypothesis": "假设 / Hypothesis", "interpretation": "解释 / Interpretation",
-                 "next_step": "后续研究 / Next step"}
+        kinds = {"hypothesis": doc.label("假设", "Hypothesis"), "interpretation": doc.label("解释", "Interpretation"),
+                 "next_step": doc.label("后续研究", "Next step")}
         for note in report["notes"]:
             title = kinds[note["kind"]]
             if note.get("evidence"):
-                refs = [f"{key} ({_SCOPES['independent']})" if key in independent else key
+                refs = [f"{key} ({doc.scope('independent')})" if key in independent else key
                         for key in note["evidence"]]
                 title += " · " + ", ".join(refs)
             doc.heading(3, title)
             doc.pair(note.get("zh"), note.get("en"))
-    doc.heading(2, "复核依据 · Reproducibility")
-    doc.table(["标识 / Record", "值 / Value"], [
+    doc.heading(2, doc.label("复核依据", "Reproducibility", " · "))
+    doc.table([doc.label("标识", "Record"), doc.label("值", "Value")], [
         ["report_id", report.get("report_id", "—")],
         ["contract_id", contract.get("contract_id", "—")], ["model_id", contract.get("model_id", "—")],
-        ["版本 / Versions", report.get("versions", {})]])
+        [doc.label("版本", "Versions"), report.get("versions", {})]])
     for finding in findings:
         doc.heading(3, f"evidence/{finding['id']}.json")
-        doc.table(["标识 / Record", "值 / Value"],
+        doc.table([doc.label("标识", "Record"), doc.label("值", "Value")],
                   [[k, finding.get(k, "—")] for k in ("receipt_id", "input_id")])
-        doc.table(["阶段 / Stage", "状态 / Status", "结果标识 / Result ID"],
+        doc.table([doc.label("阶段", "Stage"), doc.label("状态", "Status"), doc.label("结果标识", "Result ID")],
                   [[s["stage"], s["status"], s["result_id"]] for s in finding.get("stages", [])])
     return doc.finish()
 
 
-def render_markdown(report):
-    """Render a Markdown report with bilingual prose and shared evidence tables."""
-    return _render(report, False)
+def render_markdown(report, *, language="en"):
+    """Render a Markdown view without changing the bilingual evidence."""
+    return _render(report, False, language)
 
 
-def render_html(report):
+def render_html(report, *, language="en"):
     """Render a self-contained HTML report with no external dependencies."""
-    return _render(report, True)
+    return _render(report, True, language)

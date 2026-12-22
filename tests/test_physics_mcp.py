@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exercise the local MCP wire format and the actual dispatch catalog."""
 from io import BytesIO
 import json

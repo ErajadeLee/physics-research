@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Classical CP classification with exact proofs in two supported complete families."""
 from __future__ import annotations
 

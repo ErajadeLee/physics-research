@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Weyl-fermion anomaly restrictions, twisted spin structures and matching.
 
 Only consume field tables and subgroup embeddings. These checks cannot infer a

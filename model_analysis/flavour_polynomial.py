@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact flavour substitutions in the compiler's graded component basis."""
 
 from itertools import product

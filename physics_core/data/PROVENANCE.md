@@ -1,46 +1,39 @@
-# Optional finite-group catalog / 可选有限群目录
+# UVBuilder finite-group catalog · UVBuilder 有限群目录
 
-The repository and its packages omit the UVBuilder catalog. Only calculations using a group of `kind="finite"` require catalog data. Lie groups, `kind="cyclic"` and tensors with explicit generators work without it. The software makes no network request to obtain a catalog.
+Physics Research includes an unmodified data snapshot from UVBuilder 0.23.0 with permission from UVBuilder developer Shi-Yu Li. The source ZIP, wheel and skill carry the same bytes. This permission concerns inclusion of the snapshot in Physics Research. It does not assign the project's Apache-2.0 license to UVBuilder or the data.
 
-仓库和发布包均不附带 UVBuilder 目录。只有 `kind="finite"` 的群因子查询需要外部数据。李群、`kind="cyclic"` 循环群以及显式给出生成元的张量计算可直接运行。程序不会联网获取目录。
+经 UVBuilder 开发者 Shi-Yu Li 同意，Physics Research 随附 UVBuilder 0.23.0 的原始数据快照。源码 ZIP、wheel 和技能包中的文件逐字节一致。授权范围为在 Physics Research 中随附此快照。项目未将自身的 Apache-2.0 许可证扩展到 UVBuilder 或其数据。
 
-## Reference data / 参考数据
+The terms in `LicenseRef-UVBuilder-Snapshot.txt` grant no additional downstream redistribution rights for this data, including in forks. The file is in the source root, the skill's `scripts/suite/` directory and the wheel's `.dist-info/licenses/` directory.
 
-- Origin · UVBuilder 0.23.0, `Data/FiniteGroups/BundledFiniteGroups.json`
-- Format · `UVBuilderFiniteGroupBundle-v1`
-- Coverage · 312 groups of order up to 60, with character tables, power maps and representation matrices
+`LicenseRef-UVBuilder-Snapshot.txt` 记录了此快照的随包授权，不另行授予下游用户随分支或其他副本再分发数据的权利。可在源码根目录、技能包的 `scripts/suite/` 或 wheel 的 `.dist-info/licenses/` 目录中查看。
+
+## Source · 来源
+
+- UVBuilder 0.23.0 · `Data/FiniteGroups/BundledFiniteGroups.json`
+- UVBuilder creators · Ping-Tao Chen, Gui-Jun Ding, Shi-Yu Li, Chang-Yuan Yao (as listed in `PacletInfo.wl`)
+- Format · `UVBuilderFiniteGroupBundle-v1` · GAP 4.10.2
 - SHA-256 · `5c0bed2d82391d6fcbe4708dad4de36d36bbd4ec2713f93ccc742434a8c95056`
+- 2,628,522 bytes · 312 groups of order up to 60, with character tables, power maps and representation matrices
 
-Use a copy you have permission to access, stored **outside this checkout**. Redistribution rights have not been established. The hash identifies the expected file and grants no rights. Preserve its exact bytes and the order of its group and representation labels.
+UVBuilder provides an offline generator in `tools/finite_groups.g` using GAP and SmallGrp, with Repsn for matrices of nonsolvable groups. The Python reader uses the JSON directly. No network, GAP, Wolfram runtime or UVBuilder installation is required.
 
-请自行确认文件使用权限并保存在**仓库外部**。再分发授权尚未确认。摘要只标识参考文件，不能证明授权。请保留文件原始字节和群、表示的原有编号。
+目录包含 312 个阶不超过 60 的群及其特征标表、幂映射和表示矩阵。UVBuilder 的离线生成脚本使用 GAP 和 SmallGrp，非可解群的矩阵生成还需 Repsn。Python 直接读取 JSON，运行时无需联网，也无需安装上述工具或 UVBuilder。
 
-## Configuration / 配置
-
-Set the environment variable in the process launching the CLI, tests or local MCP server. Restart the server when changing the file. Replace the illustrative path with the absolute path of the authorized copy.
-
-在运行 CLI、测试或本地 MCP 服务的环境中设置变量。请用实际文件的绝对路径替换示例路径。更换文件后，重启服务。
-
-**PowerShell**
-
-```powershell
-$env:PHYSICS_FINITE_GROUPS = 'C:\data\BundledFiniteGroups.json'
-python -m model_analysis finite 12 3 --tensor 4 4
-```
-
-**macOS / Linux**
+## Example · 示例
 
 ```sh
-export PHYSICS_FINITE_GROUPS=/path/to/BundledFiniteGroups.json
 python -m model_analysis finite 12 3 --tensor 4 4
 ```
 
-The A₄ example above uses catalog group (12, 3) and irrep 4. A missing, unreadable or different file produces a diagnostic. Tests that need this snapshot skip only when the variable is unset or empty. A wrong path or digest is an error.
+In the bundled ordering, A₄ is (12, 3), S₄ is (24, 12) and A₅ is (60, 5). For A₄ the triplet has label 4. Its tensor square gives labels 1, 2 and 3 once each and label 4 twice.
 
-该示例采用编号 (12, 3) 的 A₄ 群及其第 4 个不可约表示。文件缺失、不可读或摘要不符时会报告错误。只有变量缺省或为空时，依赖此目录的测试才会跳过。
+内置编号为 A₄ (12, 3)、S₄ (24, 12)、A₅ (60, 5)。上例将两个 A₄ 三重态相乘，编号 1、2、3 的表示各出现一次，编号 4 的三重态出现两次。
 
-## Custom catalogs / 自定义目录
+## File selection · 文件选择
 
-For local Python and module CLI use, supply a compatible file directly as the group's `data_file` or call `physics_core.finite_group(order, catalog_id, data_file=...)`. This takes precedence over the environment variable. Explicit catalogs have their own digest in a `Model` snapshot. Validate the representation labels and conventions before reuse. Report contracts reject file paths in model data.
+1. A model's explicit `data_file` or `physics_core.finite_group(order, catalog_id, data_file=...)` selects a compatible custom catalog. Check its label ordering. The model records its digest. Report contracts reject external model paths.
+2. A nonempty `PHYSICS_FINITE_GROUPS` selects a local copy of the reference snapshot. It must match the SHA-256 above. An invalid override produces an error. Unset the variable to restore the default.
+3. Otherwise the package reads and verifies the catalog beside this document. If it is missing or damaged, reinstall from a verified package.
 
-在本地 Python 或模块 CLI 中可通过群定义的 `data_file` 指定兼容目录，优先于环境变量。显式指定的文件按自身摘要绑定模型，需自行核对表示编号和约定。研究报告约定不接受模型中的外部文件路径。
+显式 `data_file` 优先，可使用兼容的自定义数据。请核对表示编号，模型会记录该文件的摘要。报告约定不接受模型中的外部路径。其次可用非空的 `PHYSICS_FINITE_GROUPS` 指定同一份参考快照。路径错误或摘要不符会报错，清除变量即可恢复默认。未设置或值为空时，程序读取并校验与本文同目录的内置文件。文件缺失或损坏时请使用已校验的发行包重新安装。

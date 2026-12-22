@@ -6,7 +6,7 @@
     "fields": []
   },
   "scope_mode": "strict",
-  "objective": "检验规范反常并推导一圈规范系数 / Check gauge anomalies and derive the one-loop gauge coefficients",
+  "objective": "Check gauge anomalies and derive the one-loop gauge coefficients",
   "tasks": ["anomalies", "gauge"],
   "actions": [{"task": "anomalies"}, {"task": "gauge"}]
 }

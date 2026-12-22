@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent one-loop generation, evolution and stability tests."""
 __version__ = "0.3.0"
 

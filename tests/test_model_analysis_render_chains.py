@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Bounded display and safe rendering of exact chain witnesses."""
 from copy import deepcopy
 from pathlib import Path
@@ -37,7 +40,7 @@ class ChainRenderingTests(unittest.TestCase):
         self.assertIn('n0 --> n1',output)
         self.assertNotIn('<script>',output)
         self.assertIn('&lt;script&gt;',output)
-        self.assertIn('这些省略是输入假设',output)
+        self.assertIn('These omissions are input assumptions',output)
         self.assertEqual(report,before)
 
     def test_display_caps_and_unresolved_dynamics_are_explicit(self):
@@ -45,16 +48,16 @@ class ChainRenderingTests(unittest.TestCase):
             path = write_chains_markdown(fixture(),Path(directory)/'chains.md',max_graph_nodes=2,max_vev_components=1)
             output = path.read_text(encoding='utf-8')
         self.assertNotIn('```mermaid',output)
-        self.assertIn('超过显示上限',output)
-        self.assertIn('未请求驻点与局部曲率检查',output)
-        self.assertIn('完整方向见 JSON',output)
+        self.assertIn('exceed the display limit',output)
+        self.assertIn('No stationarity or local curvature checks were requested',output)
+        self.assertIn('See the JSON file for the full directions',output)
 
     def test_inconclusive_never_reads_as_no_go(self):
         report = fixture()
         report.update(status='inconclusive',solutions=[],candidates=[{'id':'E0','status':'no_fixed_direction'}])
         with tempfile.TemporaryDirectory() as directory:
             output = write_chains_markdown(report,Path(directory)/'chains.md').read_text(encoding='utf-8')
-        self.assertIn('未找到证书不等同于证明不存在破缺链',output)
+        self.assertIn('The lack of a certificate does not rule out a symmetry-breaking chain',output)
 
 
 if __name__ == '__main__':

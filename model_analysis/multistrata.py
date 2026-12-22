@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact connected-symmetry dimensions over several real affine couplings."""
 from __future__ import annotations
 

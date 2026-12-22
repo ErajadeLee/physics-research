@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Presentation checks with synthetic evidence only."""
 from copy import deepcopy
 from html.parser import HTMLParser
@@ -37,6 +40,27 @@ class _Tags(HTMLParser):
 
 
 class RenderTests(unittest.TestCase):
+    def test_english_is_the_default_and_user_input_is_preserved(self):
+        report = fixture()
+        report.update(review_required=True, review_reasons=["open_questions"])
+        report["findings"][0]["observations"][0].update(label_en="Mass squared", label_zh="质量平方")
+        for render in (render_markdown, render_html):
+            default = render(report)
+            self.assertEqual(default, render(report, language="en"))
+            self.assertNotRegex(default, r"[\u4e00-\u9fff]")
+            for phrase in ("Physics research report", "Masses?", "Local curvature only.",
+                           "Mass squared", "Possibly unstable.", "Scientific review required"):
+                self.assertIn(phrase, default)
+            chinese = render(report, language="zh")
+            self.assertIn("可能不稳定。", chinese)
+            self.assertNotIn("Possibly unstable.", chinese)
+            with self.assertRaises(ValueError):
+                render(report, language="invalid")
+        self.assertIn('<html lang="en">', render_html(report))
+        self.assertIn('<html lang="zh">', render_html(report, language="zh"))
+        report["contract"]["objective"] = "原始问题 / User input"
+        self.assertIn("原始问题 / User input", render_markdown(report))
+
     def test_markdown_tables_have_literal_delimiters_and_escaped_cells(self):
         report = fixture()
         report["contract"]["objective"] = "A | B"
@@ -51,8 +75,8 @@ class RenderTests(unittest.TestCase):
         report = fixture()
         before = deepcopy(report)
         for render in (render_markdown, render_html):
-            doc = render(report)
-            self.assertEqual(doc, render(report))
+            doc = render(report, language="both")
+            self.assertEqual(doc, render(report, language="both"))
             self.assertEqual(report, before)
             for value in ("phi", "scalar", "partial", "complete", "failed", "needs_input", "breaking",
                           "E1", "evidence/E2.json", "inputs-A", "result-A", "receipt-A", "contract-A",
@@ -104,7 +128,7 @@ class RenderTests(unittest.TestCase):
         ]
         report["notes"][0]["evidence"] = ["E1", "E2"]
         for render in (render_markdown, render_html):
-            doc = render(report)
+            doc = render(report, language="both")
             for text in ("独立计算只检验各自的输入", "no direct evidence", "对称性 / Symmetries", "Z2",
                          "Completed 1/2 required questions", "Open questions include events.",
                          "E1 · inspect · 本模型 / Model", "E2 · events · 独立计算 / Independent",
@@ -118,7 +142,7 @@ class RenderTests(unittest.TestCase):
         report = {"contract": {}, "questions": [
             dict(task="events", scope="independent", status="needs_input", missing=["system"])]}
         for render in (render_markdown, render_html):
-            doc = render(report)
+            doc = render(report, language="both")
             self.assertIn("Independent calculations", doc)
             self.assertIn("独立计算 / Independent", doc)
             self.assertIn("system", doc)
@@ -132,7 +156,7 @@ class RenderTests(unittest.TestCase):
             "review_required": True, "review_reasons": ["conditional_evidence", "open_questions"],
         }
         for render in (render_markdown, render_html):
-            doc = render(report)
+            doc = render(report, language="both")
             for text in ("需科学审阅", "Scientific review required", "Conditional findings",
                          "尚未解决的约定问题", "仍缺完整对照", "baseline and control runs for events, running",
                          "needs_control", "Completed 0/2 required questions"):

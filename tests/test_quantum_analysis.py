@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Standalone Quantum Analysis, using only the Physics Core contract."""
 from contextlib import redirect_stderr, redirect_stdout
 from fractions import Fraction
@@ -155,7 +158,7 @@ class QuantumTests(unittest.TestCase):
             a = self.cli("anomalies", "--model", EXAMPLES / "sm_fields.json", "--output-dir", tmp)
             gauge = read_model_document(a["report_json"])
             self.assertEqual(gauge["status"], "passed")
-            self.assertIn("逐场贡献", Path(a["report_markdown"]).read_text(encoding="utf-8"))
+            self.assertIn("Contributions by field", Path(a["report_markdown"]).read_text(encoding="utf-8"))
             q = self.cli("currents", "--report", a["report_json"], "--current-config",
                          EXAMPLES / "sm_currents.json", "--output-dir", tmp)
             r = read_model_document(q["report_json"])
@@ -164,7 +167,7 @@ class QuantumTests(unittest.TestCase):
             self.assertEqual(r["input_report"]["upstream_source_model_sha256"], a["source_model_sha256"])
             self.assertTrue(r["input_report"]["model_id_verified"])
             self.assertEqual(r["selected"]["kind"], "gauge_only")
-            self.assertIn("引力混合项非零", Path(q["report_markdown"]).read_text(encoding="utf-8"))
+            self.assertIn("mixed gravitational term is nonzero", Path(q["report_markdown"]).read_text(encoding="utf-8"))
 
     def test_report_requires_matching_id_or_explicit_legacy_import(self):
         with TemporaryDirectory() as tmp:

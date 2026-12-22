@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Verified canonical mass bases, with no assumption that a background is a vacuum.
 
 Columns of every returned rotation express the old fields in terms of the new

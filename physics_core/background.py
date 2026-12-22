@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Evaluate exported canonical component tensors at real scalar backgrounds."""
 from functools import lru_cache
 from math import isfinite

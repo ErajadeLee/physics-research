@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Portable exact model-building calculations with optional native acceleration."""
 
 __version__ = "0.19.0"

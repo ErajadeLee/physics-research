@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Conservative, task-specific readings of trusted local physics_run receipts.
 
 Only selected values are displayed. Paths always refer to the *full* receipt,
@@ -17,9 +20,12 @@ def _outcome(task, status, summary, reports):
         return "complete", "conditional"
     if task == "chains" and status == "not_found":
         return "complete", "undetermined"
-    if status not in ("complete", "found", "passed", "failed", "closed", "violated", "empty"):
+    # Previously exported receipts lack the discrete residue view. Preserve
+    # their original verdict when reconstructing a verified report.
+    partial_evidence = task == "evidence" and status == "partial" and "discrete_residues" in summary
+    if not partial_evidence and status not in ("complete", "found", "passed", "failed", "closed", "violated", "empty"):
         return "partial", "undetermined"
-    execution = "partial" if summary.get("complete") is False else "complete"
+    execution = "partial" if partial_evidence or summary.get("complete") is False else "complete"
     if task == "anomalies":
         if status == "failed":
             return execution, "refuted"
@@ -27,7 +33,12 @@ def _outcome(task, status, summary, reports):
         return execution, "supported" if status == "passed" and checks else "undetermined"
     if task == "evidence":
         joint = reports.get("quantum.evidence", summary)
-        outcomes = {joint.get(k) for k in ("anomaly_status", "current_status", "classical_status", "rg_status")}
+        outcomes = {joint.get(k) for k in ("current_status", "classical_status", "rg_status")}
+        # A purely discrete model can have an empty continuous channel list.
+        # Its vacuous pass is not independent support against a counterexample.
+        if ("discrete_residues" not in joint or joint.get("anomaly_status") != "passed"
+                or joint.get("anomalies", {}).get("checks") != []):
+            outcomes.add(joint.get("anomaly_status"))
         outcomes.update(joint.get("discrete_status", {}).values())
         positive = outcomes.intersection({"passed", "protected", "closed"})
         negative = outcomes.intersection({"failed", "violated"})
@@ -35,7 +46,7 @@ def _outcome(task, status, summary, reports):
             return execution, "mixed"
         if negative:
             return execution, "refuted"
-        if outcomes - {None, "not_requested", "passed", "protected", "closed"}:
+        if partial_evidence or outcomes - {None, "not_requested", "passed", "protected", "closed"}:
             return execution, "undetermined"
         return execution, "computed"
     if task == "rg-stability":
@@ -75,13 +86,13 @@ def evaluate(receipt):
         if len(json.dumps(value, ensure_ascii=False)) > 1024:
             diagnostics.append(f"See the full receipt for the large field {path}.")
             return
-        row = dict(path=path, value=deepcopy(value), label_zh=zh, label_en=en)
+        row = dict(path=path, value=deepcopy(value), label_en=en, label_zh=zh)
         if unit:
             row["unit"] = unit
         observations.append(row)
 
     def limit(zh, en):
-        limits.append(dict(zh=zh, en=en))
+        limits.append(dict(en=en, zh=zh))
 
     def channels(path, zh, en):
         checks = lookup(path) or []
@@ -176,11 +187,35 @@ def evaluate(receipt):
             show("/status", "规范反常检验", "Gauge anomaly test")
             checks = "/reports/quantum.anomalies/checks"
         else:
-            show("anomaly_status", "规范反常检验", "Gauge anomaly test")
+            if s.get("discrete_status"):
+                show("anomaly_status", "连续规范反常检验", "Continuous gauge anomaly test")
+            else:
+                show("anomaly_status", "规范反常检验", "Gauge anomaly test")
             show("current_status", "全局流检验", "Global current test")
             show("classical_status", "经典保护", "Classical protection")
             show("rg_status", "固定阶演化", "Fixed-order running")
             show("/reports/quantum.evidence/discrete_status", "离散反常", "Discrete anomalies")
+            residues = s.get("discrete_residues", [])
+            for i, row in enumerate(residues):
+                path = f"discrete_residues/{i}"
+                channel = f"{row['kind']} ({', '.join(row['factors'])})"
+                role = "规范" if row["role"] == "gauge" else "全局"
+                label = f"{row['role'].capitalize()} {channel}"
+                if row["value"] is None:
+                    show(path + "/status", f"{role} {channel} 检验", label + " check")
+                else:
+                    show(path + "/value", f"{role} {channel} 余数", label + " residue", f"mod {row['modulus']}")
+                if row["status"] == "failed":
+                    show(path + "/phase_turns", f"{role} {channel} 相位（圈）", label + " phase in turns")
+            count = s.get("discrete_channel_count", 0)
+            if count > len(residues):
+                limit(f"只列出 {len(residues)}/{count} 个离散通道，完整数据见回执。",
+                      f"Showing {len(residues)}/{count} discrete channels. See the full receipt for all checks.")
+            if residues:
+                limit("逐因子检验不覆盖联合离散背景。即便覆盖不完整，非零余数仍能否定对应检验。"
+                      "全局因子的反常可能阻碍将该对称性规范化。",
+                      "Individual checks exclude joint discrete backgrounds. A nonzero residue remains a failed "
+                      "check even with partial coverage. A global anomaly can obstruct gauging that symmetry.")
             current = reports.get("quantum.evidence", {}).get("currents") or {}
             selected = "/reports/quantum.evidence/currents" + ("/selected" if "selected" in current else "")
             show(selected + "/coefficients", "流的线性组合", "Current coefficients")

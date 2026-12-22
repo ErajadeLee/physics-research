@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Build and call the portable C99 group kernel, preserving exact Python results."""
 
 from __future__ import annotations

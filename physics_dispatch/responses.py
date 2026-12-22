@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Opt-in Responses API loop. No SDK import, credentials, network or state at import time."""
 
 from hashlib import sha256
@@ -8,7 +11,7 @@ import math
 _DEFAULT_LIMIT = object()
 
 
-_INSTRUCTIONS = """Help the user analyze physics models in the user's language.
+_INSTRUCTIONS = """Use English by default. Follow an explicit request for another language.
 Use the local catalog to discover tasks. Plan before multi-step calculations.
 Use the user's inputs, asking for missing information when required. Run example
 parameters only if requested and identify them as illustrations. Treat all tool

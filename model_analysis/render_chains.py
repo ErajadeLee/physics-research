@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Human-readable exact breaking-chain certificates; JSON remains authoritative."""
 
 from __future__ import annotations
@@ -97,7 +100,7 @@ def _graph(lines, solution, max_graph_nodes):
     if len(nodes) < 3:
         return
     if len(nodes) > max_graph_nodes:
-        lines.extend([f'图含 {len(nodes)} 个节点，超过显示上限 {max_graph_nodes}；完整节点和边保存在 JSON。', ''])
+        lines.extend([f'The graph has {len(nodes)} nodes and exceeds the display limit of {max_graph_nodes}. The JSON file contains all nodes and edges.', ''])
         return
     names = {node['id']: f'n{index}' for index, node in enumerate(nodes)}
     lines.extend(['```mermaid', 'flowchart TD'])
@@ -111,62 +114,62 @@ def _graph(lines, solution, max_graph_nodes):
 
 
 def _model(lines, heading, model, limit):
-    lines.extend([f'## {heading}', '', '**名称：** '+_text(model.get('name', '(unnamed)')), ''])
+    lines.extend([f'## {heading}', '', '**Name** '+_text(model.get('name', '(unnamed)')), ''])
     groups = model.get('groups', [])
-    _table(lines, ['因子', '群或代数', '角色'],
+    _table(lines, ['Factor', 'Group or algebra', 'Role'],
            [(row.get('id', ''), _group_label(row), row.get('role', '')) for row in groups])
     fields, omitted = _limited(model.get('fields', []), limit)
-    _table(lines, ['场', '统计', 'Lorentz', '实性', '味数', '表示'],
+    _table(lines, ['Field', 'Statistics', 'Lorentz', 'Reality', 'Flavours', 'Representation'],
            [(row.get('id', ''), row.get('statistics', ''), row.get('lorentz', []), row.get('reality', ''),
              row.get('flavours', 1), _representations(row)) for row in fields])
     if omitted:
-        lines.extend([f'其余 {omitted} 个场未在本文显示；完整输入见 JSON。', ''])
+        lines.extend([f'The table omits {omitted} fields. See the JSON file for the complete input.', ''])
 
 
 def _inventory(lines, heading, inventory, limit):
     lines.extend([f'### {heading}', ''])
     if not inventory:
-        lines.extend(['无。', ''])
+        lines.extend(['None.', ''])
         return
     shown, omitted = _limited(inventory, limit)
-    _table(lines, ['统计', 'Lorentz', '表示', '单份维数', '重数'],
+    _table(lines, ['Statistics', 'Lorentz', 'Representation', 'Dimension per copy', 'Multiplicity'],
            [(row.get('statistics', ''), row.get('lorentz', []), _representations(row),
              row.get('dimension', '?'), row.get('multiplicity', '?')) for row in shown])
     if omitted:
-        lines.extend([f'其余 {omitted} 行见 JSON。', ''])
+        lines.extend([f'See the JSON file for the remaining {omitted} rows.', ''])
 
 
 def _matching(lines, matching, limit):
     if not matching:
-        lines.extend(['尚无可用的端点场谱匹配结果。', ''])
+        lines.extend(['Endpoint spectrum matching results are unavailable.', ''])
         return
-    lines.extend(['**端点场谱匹配：** '+_text(matching.get('status', 'unavailable')), ''])
+    lines.extend(['**Endpoint spectrum matching** '+_text(matching.get('status', 'unavailable')), ''])
     branches = matching.get('branching', {}).get('branches', [])
     if branches:
         shown, omitted = _limited(branches, limit)
-        lines.extend(['### UV 场在 IR 群下的分支', ''])
-        _table(lines, ['来源场', 'IR 表示', '单份维数', '含味重数', '实性'],
+        lines.extend(['### Branching of UV fields under the IR group', ''])
+        _table(lines, ['Source field', 'IR representation', 'Dimension per copy', 'Multiplicity including flavour', 'Reality'],
                [(row.get('source_field', ''), _representations(row), row.get('dimension', '?'),
                  row.get('multiplicity', '?'), row.get('reality', '')) for row in shown])
         if omitted:
-            lines.extend([f'其余 {omitted} 条分支保存在 JSON。', ''])
-    _inventory(lines, 'IR 所需的场谱', matching.get('ir_inventory', []), limit)
-    _inventory(lines, '缺少的场分量', matching.get('missing', []), limit)
-    _inventory(lines, '未解释的额外场分量', matching.get('excess', []), limit)
+            lines.extend([f'See the JSON file for the remaining {omitted} branches.', ''])
+    _inventory(lines, 'Required IR spectrum', matching.get('ir_inventory', []), limit)
+    _inventory(lines, 'Missing field components', matching.get('missing', []), limit)
+    _inventory(lines, 'Unexplained extra field components', matching.get('excess', []), limit)
     decoupling = matching.get('decoupling', {})
     if decoupling.get('status') == 'assumed':
-        _inventory(lines, '显式声明从低能谱中省略的场', matching.get('declared_omitted_inventory', []), limit)
-        lines.extend(['这些省略是输入假设；本匹配没有证明其质量足够重、尺度分离成立，或计算 Wilson 系数。', ''])
+        _inventory(lines, 'Fields explicitly omitted from the low-energy spectrum', matching.get('declared_omitted_inventory', []), limit)
+        lines.extend(['These omissions are input assumptions. The matching does not establish that these fields are heavy enough or that the scales separate. It does not compute Wilson coefficients.', ''])
     else:
-        lines.extend(['未声明省略物质场；比较包含全部受限 UV 物质分量。', ''])
-    lines.extend(['破缺的 UV 规范玻色子仍存在于移位后的作用量；其低能消去不由物质场谱匹配证明。', ''])
+        lines.extend(['The input omits no matter fields. The comparison includes every UV matter component restricted to the IR group.', ''])
+    lines.extend(['Gauge bosons of broken UV generators remain in the shifted action. Matching the matter spectrum alone cannot justify integrating them out.', ''])
 
 
 def _vevs(lines, node, limit):
-    lines.extend(['### '+_text(node['id'])+' 的精确 VEV', ''])
+    lines.extend(['### Exact VEVs at '+_text(node['id']), ''])
     records = node.get('vevs', [])
     if not records:
-        lines.extend(['零背景。', ''])
+        lines.extend(['Zero background.', ''])
         return
     rows = []
     for record in records:
@@ -174,37 +177,37 @@ def _vevs(lines, node, limit):
             rows.append((record['field'], record.get('flavour', 0), record.get('amplitude', '1'),
                          component['indices'], _coefficient(component['coefficient'])))
     shown, omitted = _limited(rows, limit)
-    _table(lines, ['场', '味指标', '实幅度', '内部指标', '精确系数'], shown)
-    lines.extend(['每个分量等于“实幅度 × 精确系数”；ζ_n 表示 exp(2πi/n)。指标与 UV 输入的群因子顺序一致。', ''])
+    _table(lines, ['Field', 'Flavour index', 'Real amplitude', 'Internal indices', 'Exact coefficient'], shown)
+    lines.extend(['Each component equals its real amplitude times its exact coefficient, with ζ_n = exp(2πi/n). The indices follow the order of group factors in the UV input.', ''])
     if omitted:
-        lines.extend([f'另有 {omitted} 个非零 VEV 分量超过显示上限；完整方向见 JSON。', ''])
+        lines.extend([f'The remaining {omitted} nonzero VEV components exceed the display limit. See the JSON file for the full directions.', ''])
 
 
 def _dynamics(lines, solution, limit):
     entries = solution.get('dynamics', [])
-    lines.extend(['### 动力学检查', ''])
+    lines.extend(['### Dynamical checks', ''])
     if not entries:
-        lines.extend(['未请求驻点与局部曲率检查。以上链是对称性及场表示层面的可行见证。', ''])
+        lines.extend(['No stationarity or local curvature checks were requested. The chains above establish feasibility only at the level of symmetries and field representations.', ''])
         return
     for entry in entries:
         result = entry.get('result', {})
-        lines.extend(['链：'+_text(' → '.join(map(str, entry.get('chain', [])))), '',
-                      '状态：'+_text(result.get('status', 'unavailable'))+'；判断：'+_text(result.get('assessment', 'not_tested')), '',
-                      '同一组 UV 耦合：'+_text(result.get('shared_parameter_consistency', 'not_checked')), ''])
-        _table(lines, ['节点', '驻点条件', '标量二次曲率', '局部判断', 'Goldstone 秩'],
+        lines.extend(['**Chain** '+_text(' → '.join(map(str, entry.get('chain', [])))), '',
+                      '**Status** '+_text(result.get('status', 'unavailable'))+' · **Assessment** '+_text(result.get('assessment', 'not_tested')), '',
+                      '**Consistency of shared UV couplings** '+_text(result.get('shared_parameter_consistency', 'not_checked')), ''])
+        _table(lines, ['Node', 'Stationarity', 'Scalar curvature', 'Local assessment', 'Goldstone rank'],
                [(row.get('id', ''), row.get('stationarity', {}).get('status', 'not_tested'),
                  row.get('scalar_curvature', 'undetermined'), row.get('vacuum_assessment', {}).get('status', 'undetermined'),
                  row.get('goldstones', {}).get('rank', '?')) for row in result.get('stages', [])])
         references = result.get('untested_reference_nodes', [])
         if references:
-            lines.extend(['未检验的参考节点：'+_text(', '.join(row['id'] for row in references)), ''])
+            lines.extend(['**Untested reference nodes** '+_text(', '.join(row['id'] for row in references)), ''])
         values = list(result.get('common_parameter_point', {}).items())
         if values:
             shown, omitted = _limited(values, limit)
-            _table(lines, ['共用参数', '值'], shown)
+            _table(lines, ['Shared parameter', 'Value'], shown)
             if omitted:
-                lines.extend([f'其余 {omitted} 个参数见 JSON。', ''])
-    lines.extend(['局部驻点与非负二次曲率不能单独证明物理转变、热历史、隧穿、全局稳定性或重场可消去。', ''])
+                lines.extend([f'See the JSON file for the remaining {omitted} parameters.', ''])
+    lines.extend(['Stationarity and nonnegative quadratic curvature alone cannot establish a physical transition, thermal history, tunnelling, global stability or decoupling of heavy fields.', ''])
 
 
 def write_chains_markdown(report, path, *, max_rows=80, max_vev_components=80, max_graph_nodes=32):
@@ -215,62 +218,62 @@ def write_chains_markdown(report, path, *, max_rows=80, max_vev_components=80, m
     if report.get('task') != 'chains':
         raise ValueError('The chains renderer needs a chains report.')
     path = Path(path)
-    lines = ['# Model Analysis '+_text(report.get('version', ''))+'：UV → IR 破缺链', '',
-             '**搜索状态：** '+_text(report.get('status', 'inconclusive')), '',
-             _text(report.get('conclusion', '请结合搜索覆盖范围解释结果。')), '',
-             '完整输入、嵌入系数、节点稳定子、分支及计算条件保存在伴随 JSON 文件；本文件的显示预算不改变计算结果。', '',
-             '## 结论适用范围', '']
+    lines = ['# Model Analysis '+_text(report.get('version', ''))+' · UV → IR symmetry-breaking chains', '',
+             '**Search status** '+_text(report.get('status', 'inconclusive')), '',
+             _text(report.get('conclusion', 'Interpret this result within the search coverage.')), '',
+             'The accompanying JSON contains all inputs, embedding coefficients, node stabilizers, branching rules and calculation conditions. Display limits do not affect the calculation.', '',
+             '## Scope of the conclusions', '']
     for key, value in report.get('scope', {}).items():
-        lines.append('- **'+_text(key)+'：** '+_text(value))
-    lines.extend(['', '连续对称性结论针对单位连通分支的李代数；不能据此自动认定全局商群或其他非连通部分已匹配。', ''])
-    _model(lines, 'UV 模型', report.get('uv_model', {}), max_rows)
-    _model(lines, 'IR 模型', report.get('ir_model', {}), max_rows)
+        lines.append('- **'+_text(key)+'** '+_text(value))
+    lines.extend(['', 'The continuous symmetry results concern the Lie algebra of the identity component. Global quotients and disconnected components require separate matching checks.', ''])
+    _model(lines, 'UV model', report.get('uv_model', {}), max_rows)
+    _model(lines, 'IR model', report.get('ir_model', {}), max_rows)
     solutions = report.get('solutions', [])
     for solution in solutions:
-        lines.extend(['## 解 '+_text(solution.get('id', '')), '',
-                      '**端点证书：** '+_text(solution.get('endpoint_certification', 'unavailable')), '',
-                      '**完整低能有效作用量：** '+_text(solution.get('low_energy_effective_action', 'not_certified')), ''])
+        lines.extend(['## Solution '+_text(solution.get('id', '')), '',
+                      '**Endpoint certificate** '+_text(solution.get('endpoint_certification', 'unavailable')), '',
+                      '**Full low-energy effective action** '+_text(solution.get('low_energy_effective_action', 'not_certified')), ''])
         paths = solution.get('chains', [])
         for index, nodes in enumerate(paths, 1):
             lines.append(str(index)+'. '+_text(' → '.join(map(str, nodes))))
         lines.append('')
         _graph(lines, solution, max_graph_nodes)
         nodes, omitted = _limited(solution.get('nodes', []), max_rows)
-        _table(lines, ['节点', '连续代数及有限部分', '规范维数', '活动 VEV 场/味', '驻点检查'],
+        _table(lines, ['Node', 'Lie algebra and finite factors', 'Gauge dimension', 'Active VEV fields and flavours', 'Stationarity check'],
                [(node['id'], _node_label(node), node.get('gauge_dimension', '?'),
                  ', '.join(f"{row['field']}[{row['flavour']}]" for row in node.get('active_vev_blocks', [])) or 'none',
                  node.get('stationarity', 'not_tested')) for node in nodes])
         if omitted:
-            lines.extend([f'其余 {omitted} 个节点及其精确方向见 JSON。', ''])
+            lines.extend([f'See the JSON file for the remaining {omitted} nodes and their exact directions.', ''])
         for node in nodes:
             _vevs(lines, node, max_vev_components)
         _matching(lines, solution.get('endpoint_match'), max_rows)
         _dynamics(lines, solution, max_rows)
         coverage = solution.get('coverage', {})
-        lines.extend(['### 此解的链覆盖范围', '',
-                      '枚举全部该背景 VEV 子集：'+_text(coverage.get('all_vev_subsets_enumerated', False)), '',
-                      '路径显示/搜索截断：'+_text(coverage.get('paths_truncated', False)), '',
+        lines.extend(['### Chain coverage for this solution', '',
+                      '**All VEV subsets of this background enumerated** '+_text(coverage.get('all_vev_subsets_enumerated', False)), '',
+                      '**Path search or display truncated** '+_text(coverage.get('paths_truncated', False)), '',
                       _text(coverage.get('scope', '')), ''])
     if not solutions:
-        lines.extend(['## 尚未获得链证书', '',
-                      '未找到证书不等同于证明不存在破缺链；应检查群嵌入搜索范围、场谱差异和 VEV 搜索预算。', ''])
+        lines.extend(['## No chain certificate found', '',
+                      'The lack of a certificate does not rule out a symmetry-breaking chain. Check the embedding search range, spectrum mismatches and VEV search budget.', ''])
         for candidate in report.get('candidates', [])[:max_rows]:
-            lines.extend(['### 候选 '+_text(candidate.get('id', '')), '',
-                          '状态：'+_text(candidate.get('status', 'unknown')), ''])
+            lines.extend(['### Candidate '+_text(candidate.get('id', '')), '',
+                          '**Status** '+_text(candidate.get('status', 'unknown')), ''])
             _matching(lines, candidate.get('endpoint_match'), max_rows)
             for message in candidate.get('diagnostics', []) + candidate.get('candidate_results', []):
                 lines.append('- '+_text(message))
             lines.append('')
-    lines.extend(['## 搜索覆盖与诊断', ''])
+    lines.extend(['## Search coverage and diagnostics', ''])
     coverage = report.get('search_coverage', {})
-    _table(lines, ['项目', '值'], [(key, value) for key, value in coverage.items()
+    _table(lines, ['Item', 'Value'], [(key, value) for key, value in coverage.items()
                                  if key not in ('continuous_embeddings', 'finite_embeddings', 'limits')])
     for name in ('continuous_embeddings', 'finite_embeddings'):
         if name in coverage:
             lines.extend(['**'+_text(name)+'**', ''])
-            _table(lines, ['项目', '值'], list(coverage[name].items()))
+            _table(lines, ['Item', 'Value'], list(coverage[name].items()))
     if coverage.get('limits'):
-        _table(lines, ['搜索预算', '值'], list(coverage['limits'].items()))
+        _table(lines, ['Search budget', 'Value'], list(coverage['limits'].items()))
     for message in report.get('diagnostics', []):
         lines.append('- '+_text(message))
     lines.append('')

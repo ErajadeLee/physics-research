@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Fixed handlers for offline dispatch, with a receipt for each computed result."""
 from copy import deepcopy
 import json
@@ -76,6 +79,10 @@ def _summary(r):
     if len(json.dumps(summary,ensure_ascii=False))>24000:
         summary={k:v for k,v in summary.items() if len(str(v))<1800}
         summary["truncated"]=True
+    # Older evidence stages have no residue view. Keep their original summary
+    # reproducible when validating an archived receipt.
+    if "discrete_residues" in r:
+        summary.update({k:r[k] for k in ("discrete_status","discrete_channel_count","discrete_residues")})
     if not summary or len(summary)<=3:
         summary["available_fields"]=sorted(r)
     return summary

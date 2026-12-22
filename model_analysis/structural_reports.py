@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """CLI reports for structural comparisons, symmetry enhancement and specified CP."""
 from pathlib import Path
 import json
@@ -9,16 +12,16 @@ from .lagrangian import save_lagrangian
 
 def _format(value):
     if value is None:
-        return "未判定"
+        return "Undetermined"
     if value is True:
-        return "是"
+        return "Yes"
     if value is False:
-        return "否"
+        return "No"
     return str(value).replace("|", "&#124;").replace("\n", " ").replace("\r", " ").replace("<", "&lt;")
 
 
 def _table(rows):
-    return ["| 检查项 | 结果 |", "| --- | --- |",
+    return ["| Check | Result |", "| --- | --- |",
             *[f"| {k} | {_format(v)} |" for k, v in rows], ""]
 
 
@@ -29,120 +32,120 @@ def _payload(data):
 
 def render(report):
     name = report["task"]
-    title = {"parameter_count": "独立实参数计数", "spurions": "显式破缺参数的最低允许次数",
-             "protection": "经典连续对称性对参数关系的约束", "strata": "连续对称性随参数的变化", "cp": "指定的广义 CP 变换",
-             "equivalence": "模型等价性检验", "multistrata": "多参数连续对称性分层",
-             "search_cp": "广义 CP 搜索", "search_equivalence": "连续基底变换搜索"}[name]
+    title = {"parameter_count": "Independent real parameters", "spurions": "Lowest allowed degree in explicit symmetry-breaking parameters",
+             "protection": "Parameter relations imposed by classical continuous symmetries", "strata": "Continuous symmetries along a parameter line", "cp": "Specified generalized CP transformation",
+             "equivalence": "Model equivalence", "multistrata": "Continuous symmetry strata across parameter space",
+             "search_cp": "Generalized CP search", "search_equivalence": "Search for continuous changes of basis"}[name]
     status = report["status"]
-    lines = ["# "+title, "", f"计算状态为 **{status}**。", "",
-             f"输入模型标识为 `{report['model_id']}`。", ""]
+    lines = ["# "+title, "", f"Calculation status · **{status}**", "",
+             f"Input model ID · `{report['model_id']}`", ""]
     if status != "complete":
-        lines += ["本次计算未完成。不能据此排除其他解或断言不存在对称性。", ""]
+        lines += ["The calculation is incomplete. Other solutions or symmetries may exist.", ""]
     if name == "parameter_count":
-        lines += _table([("独立实坐标数", report.get("real_parameters")),
-                         ("允许换基的维数", report.get("basis_dimension")),
-                         ("一般点稳定子维数", report.get("generic_stabilizer_dimension")),
-                         ("一般轨道维数", report.get("orbit_dimension")),
-                         ("物理参数数目", report.get("physical_parameters")),
-                         ("物理参数上下界", report.get("physical_parameters_bounds"))])
-        lines += ["限定在所选作用量和基底块。未将复标量实化，也未加入场与共轭场的混合。一般点维数不区分质量、混合角和相位。", ""]
+        lines += _table([("Independent real coordinates", report.get("real_parameters")),
+                         ("Dimension of allowed basis transformations", report.get("basis_dimension")),
+                         ("Generic stabilizer dimension", report.get("generic_stabilizer_dimension")),
+                         ("Generic orbit dimension", report.get("orbit_dimension")),
+                         ("Physical parameter count", report.get("physical_parameters")),
+                         ("Bounds on the physical parameter count", report.get("physical_parameters_bounds"))])
+        lines += ["The count covers the selected action and basis blocks. It excludes realification of complex scalars and mixing of fields with their conjugates. The generic dimension does not distinguish masses, mixing angles and phases.", ""]
     elif name == "spurions":
-        lines += ["次数由重相位选择定则给出。它约束解析展开，不保证允许项非零，也不决定圈阶。"
-                  "前缀 ~ 表示相应系数的复共轭。", ""]
+        lines += ["Rephasing selection rules constrain the degree in an analytic expansion. They neither guarantee a nonzero term nor determine the loop order. "
+                  "The prefix ~ denotes the complex conjugate of the coefficient.", ""]
         for target in report.get("targets", []):
             lines += ["## " + _format(target["id"]), ""]
-            for key, title in (("action", "经典作用量"), ("vacuum", "指定非零背景")):
+            for key, title in (("action", "Classical action"), ("vacuum", "Specified nonzero background")):
                 if key == "vacuum" and not report.get("vev_fields"):
                     continue
                 row = target[key]
                 lines += ["### " + title, ""] + _table([
-                    ("判定", row["status"]), ("零次项受禁戒", row.get("protected_at_zero")),
-                    ("最低允许总次数", row.get("minimum_degree")),
-                    ("是否列全最低阶组合", row.get("solutions_complete"))])
+                    ("Verdict", row["status"]), ("Constant term forbidden", row.get("protected_at_zero")),
+                    ("Lowest allowed total degree", row.get("minimum_degree")),
+                    ("All lowest-degree combinations listed", row.get("solutions_complete"))])
                 if row.get("monomials"):
                     lines += _payload(row["monomials"])
     elif name == "protection":
-        captions = {"protected": "所列非平凡关系均由连续对称性要求",
-                    "partly_protected": "部分关系有保护证据", "empty": "参数域为空",
-                    "identity": "仅含恒等式", "not_established": "未获得所测连续对称性的保护证据",
-                    "undetermined": "未判定"}
-        lines += _table([("结论", captions[report["verdict"]]),
-                         ("共同连续对称性的维数增量", report.get("dimension_gain")),
-                         ("重新施加生成元得到的约束", report.get("enforced_relations")),
-                         ("实点", report.get("witness"))])
-        lines += ["只检验所选参数族中的变化。量子修正、真空与离散变换另行分析。", ""]
+        captions = {"protected": "Continuous symmetries enforce all listed nontrivial relations",
+                    "partly_protected": "Evidence supports protection of some relations", "empty": "Empty parameter domain",
+                    "identity": "Identities only", "not_established": "No evidence of protection by the continuous symmetries tested",
+                    "undetermined": "Undetermined"}
+        lines += _table([("Conclusion", captions[report["verdict"]]),
+                         ("Increase in common continuous symmetry dimension", report.get("dimension_gain")),
+                         ("Constraints from reapplying the generators", report.get("enforced_relations")),
+                         ("Real point", report.get("witness"))])
+        lines += ["Only variations within the selected parameter family were tested. Quantum corrections, vacuum properties and discrete transformations require separate analysis.", ""]
         if report.get("checks"):
-            lines += ["## 逐项证据", ""] + _payload(report["checks"])
+            lines += ["## Evidence by relation", ""] + _payload(report["checks"])
     elif name in ("search_cp", "search_equivalence"):
-        outcome = {"found": "已找到并复核", "undetermined": "未判定", "inequivalent": "已证明范围内不等价"}
-        lines += _table([("判定", outcome.get(report.get("verdict"))),
-                         ("方法", report.get("method") or report.get("reason") or "未找到可核验的变换")])
+        outcome = {"found": "Found and verified", "undetermined": "Undetermined", "inequivalent": "Proven inequivalent within scope"}
+        lines += _table([("Verdict", outcome.get(report.get("verdict"))),
+                         ("Method", report.get("method") or report.get("reason") or "No verifiable transformation found")])
         if report.get("witness") is not None:
-            lines += ["## 经逐项检验的变换", ""] + _payload(report["witness"])
+            lines += ["## Transformation verified term by term", ""] + _payload(report["witness"])
         verification = report.get("verification") or {}
         keys = ("canonical_cp_invariant", "cp_invariant", "vacuum_invariant", "verdict", "reason")
         if verification:
-            lines += ["## 独立复核", ""] + _table([(key, verification[key]) for key in keys if key in verification])
-        lines += ["有限搜索未找到变换时，仍可能存在其他连续换基或广义 CP。", ""]
+            lines += ["## Independent verification", ""] + _table([(key, verification[key]) for key in keys if key in verification])
+        lines += ["A finite search can miss a continuous basis transformation or a generalized CP symmetry.", ""]
     elif name == "multistrata":
         domain = report.get("domain_status")
-        description = {"witnessed": "已找到实点", "empty": "已证明为空集",
-                       "unknown": "尚未判定实点是否存在"}.get(domain, "未完成")
-        lines += _table([("实参数", ", ".join(report.get("real_symbols", []))),
-                         ("参数域", description),
-                         ("秩上界", "不适用" if domain == "empty" else report.get("rank_upper_bound")),
-                         ("其余独立实坐标数", len(report.get("independent_symbols") or []))])
+        description = {"witnessed": "Real point found", "empty": "Proven empty",
+                       "unknown": "Existence of a real point remains open"}.get(domain, "Incomplete")
+        lines += _table([("Real parameters", ", ".join(report.get("real_symbols", []))),
+                         ("Parameter domain", description),
+                         ("Rank upper bound", "Not applicable" if domain == "empty" else report.get("rank_upper_bound")),
+                         ("Remaining independent real coordinates", len(report.get("independent_symbols") or []))])
         if report.get("independent_symbols"):
-            lines += ["在每个参数点上，维数对应其余独立系数任意取值时共同保留的连续对称性。", ""]
+            lines += ["At each parameter point, the dimension counts continuous symmetries common to all values of the remaining independent coefficients.", ""]
         if report.get("strata"):
-            lines += ["## 秩与维数", "", "等式列中的多项式须同时为零。非零条件列只需一项非零。空列表示无额外条件。", "",
-                      "| 秩 | 维数 | 等式 | 非零条件 | 实点 |", "| --- | --- | --- | --- | --- |"]
+            lines += ["## Rank and dimension", "", "All polynomials in the equations column must vanish. At least one entry in the nonzero column must be nonzero. A blank column adds no condition.", "",
+                      "| Rank | Dimension | Equations | Nonzero | Real point |", "| --- | --- | --- | --- | --- |"]
             for row in report["strata"]:
                 def cell(key):
                     terms = row.get(key) or []
                     return ", ".join("`"+_format(v)+"`" for v in terms) if terms else "—"
-                status_text = {"witnessed": "已验证", "unknown": "未知", "empty": "空"}.get(row.get("real_status"), "未知")
+                status_text = {"witnessed": "Verified", "unknown": "Unknown", "empty": "Empty"}.get(row.get("real_status"), "Unknown")
                 lines.append(f"| {row['rank']} | {row['dimension']} | {cell('equations')} | {cell('nonzero_any')} | {status_text} |")
-            lines += ["", "未判定实点存在性的层仅给出条件。秩上界可能高于可实现的实秩。", ""]
+            lines += ["", "Strata with unresolved real feasibility give conditional results only. The upper bound may exceed the maximum rank attainable over the reals.", ""]
         if report.get("points"):
-            lines += ["## 指定点复核", ""] + _payload([{k: row.get(k) for k in ("values", "rank", "dimension", "point_id")} for row in report["points"]])
+            lines += ["## Checks at specified points", ""] + _payload([{k: row.get(k) for k in ("values", "rank", "dimension", "point_id")} for row in report["points"]])
     elif name == "equivalence":
-        verdict = {"equivalent": "已验证等价映射", "inequivalent": "在约定范围内不等价",
-                   "undetermined": "尚未判定"}.get(report.get("verdict"))
-        lines += [f"另一模型标识为 `{report['right_model_id']}`。", ""]
-        lines += _table([("范围", "场表与群表示" if report["mode"] == "structure" else "指定参数下的局域作用量"),
-                         ("判定", verdict), ("依据", report.get("reason"))])
+        verdict = {"equivalent": "Equivalence map verified", "inequivalent": "Inequivalent within scope",
+                   "undetermined": "Undetermined"}.get(report.get("verdict"))
+        lines += [f"Second model ID · `{report['right_model_id']}`", ""]
+        lines += _table([("Scope", "Field content and group representations" if report["mode"] == "structure" else "Local action at the specified parameter values"),
+                         ("Verdict", verdict), ("Reason", report.get("reason"))])
         if report.get("witness") is not None:
-            lines += ["## 经验证的映射", ""] + _payload(report["witness"])
-        lines += ["场表同构只涉及指定群和表示。有限搜索未找到映射时，仍可能存在未测试的连续换基。", ""]
+            lines += ["## Verified map", ""] + _payload(report["witness"])
+        lines += ["Field table isomorphism covers only the specified groups and representations. A finite search may miss a continuous change of basis.", ""]
     elif name == "cp":
-        lines += _table([("标准 CP 保持作用量", report.get("canonical_cp_invariant")),
-                         ("指定 CP 保持作用量", report.get("cp_invariant")),
-                         ("指定真空保持该变换", report.get("vacuum_invariant"))])
+        lines += _table([("Canonical CP preserves the action", report.get("canonical_cp_invariant")),
+                         ("Specified CP preserves the action", report.get("cp_invariant")),
+                         ("Specified vacuum preserves the transformation", report.get("vacuum_invariant"))])
         if report.get("cp_square") is not None:
-            lines += ["## 连续施加两次 CP", ""] + _payload(report["cp_square"])
-        lines += ["判定针对给定变换和约定。某个变换检验失败仍可能存在其他广义 CP。", ""]
+            lines += ["## Applying CP twice", ""] + _payload(report["cp_square"])
+        lines += ["The verdict applies to the specified transformation and conventions. A failed test leaves other generalized CP transformations open.", ""]
     else:
         common, generic = report.get("common") or {}, report.get("generic") or {}
-        lines += _table([("参数", report.get("parameter")), ("全族共同对称性的维数", common.get("dimension")),
-                         ("一般参数点的维数", generic.get("dimension")),
-                         ("一般秩", generic.get("rank"))])
+        lines += _table([("Parameter", report.get("parameter")), ("Dimension of symmetries shared by the entire family", common.get("dimension")),
+                         ("Dimension at a generic point", generic.get("dimension")),
+                         ("Generic rank", generic.get("rank"))])
         if report.get("independent_symbols") and report.get("independent_mode") == "common":
             count = len(report["independent_symbols"])
-            lines += [f"每个参数值分别求解其余 {count} 个独立实系数任意取值时共同保留的连续对称性。", ""]
+            lines += [f"At each parameter value, the calculation finds continuous symmetries shared by all values of the remaining {count} independent real coefficients.", ""]
         if report.get("special_points"):
-            lines += ["## 维数增强点", "", "| 参数值 | 秩下降 | 维数 | 李代数 |",
+            lines += ["## Points of enhanced dimension", "", "| Parameter value | Rank drop | Dimension | Lie algebra |",
                       "| --- | --- | --- | --- |"]
             for point in report["special_points"]:
                 lie = point["action"].get("lie_algebra")
                 lines.append(f"| {_format(point['value'])} | {point['rank_drop']} | {point['dimension']} | {_format(lie)} |")
             lines += [""]
         elif status == "complete":
-            lines += ["在这条参数直线上没有连续对称性维数增强点。", ""]
-        lines += ["结论限于指定实参数仿射族中维数的改变。同维数下的李代数类型变化需要另行判断。", ""]
+            lines += ["The dimension of the continuous symmetry never increases along this line.", ""]
+        lines += ["These conclusions concern dimension changes within the specified real affine family. Changes of Lie algebra type at fixed dimension require separate checks.", ""]
     if report.get("diagnostics"):
-        lines += ["## 诊断", ""] + ["- "+_format(d) for d in report["diagnostics"]] + [""]
-    return "\n".join(lines + ["## 计算范围", ""] + _payload(report.get("scope", {})))
+        lines += ["## Diagnostics", ""] + ["- "+_format(d) for d in report["diagnostics"]] + [""]
+    return "\n".join(lines + ["## Scope", ""] + _payload(report.get("scope", {})))
 
 
 def run_structural(args):

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Finite-scale evolution of explicit autonomous polynomial RG systems.
 
 Inputs are parsed by Physics Core. No expression is passed to eval or lambdify.
@@ -300,17 +303,18 @@ def evolve(config):
 
 
 def evolution_markdown(report):
-    """Render a compact summary; full sampling and metadata are preserved in JSON."""
-    rows = ["# 重整化群数值演化", "", f"计算状态为 **{report['status']}**，原因是 {report['reason']}。",
-            "", f"使用 {report['method']}，输入归一化为 {report['normalization']}。",
-            "", f"成功输出 {len(report['trajectory'])} 个采样点，目标为 {report['requested_samples']} 个。",
-            "误差控制针对每一步的局部估计。没有进行阈值匹配或 Landau 极点判定。", ""]
+    """Render a compact summary. JSON preserves the full sampling and metadata."""
+    rows = ["# Numerical RG evolution", "", f"Calculation status **{report['status']}** ({report['reason']}).",
+            "", f"The solver uses {report['method']} with the input normalization {report['normalization']}.",
+            "", f"The solver returned {len(report['trajectory'])} of {report['requested_samples']} requested samples.",
+            "Error control uses local estimates at each step. This calculation does not perform threshold "
+            "matching or identify Landau poles.", ""]
     if report["final"]:
         end = report["final"]
-        rows += [f"最后记录的尺度为 {end['mu']:.12g}。", "", "| 参数 | 最后记录值 |", "| --- | ---: |"]
+        rows += [f"The last recorded scale is {end['mu']:.12g}.", "", "| Parameter | Last recorded value |", "| --- | ---: |"]
         rows += [f"| {k} | {v:.12g} |" for k, v in end["values"].items()]
     if report["event"]:
-        rows += ["", "触发绝对值上限的参数为 " + "、".join(report["event"]["parameters"]) + "。"]
+        rows += ["", "The absolute value limit was reached for " + ", ".join(report["event"]["parameters"]) + "."]
     if report["diagnostics"]:
-        rows += ["", "## 诊断", ""] + ["- " + d for d in report["diagnostics"]]
+        rows += ["", "## Diagnostics", ""] + ["- " + d for d in report["diagnostics"]]
     return "\n".join(rows)+"\n"

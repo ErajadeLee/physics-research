@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact selection rules for a finite list of interaction blocks."""
 
 from functools import lru_cache

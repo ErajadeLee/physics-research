@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Tests against explicit enumeration in nonnegative integer degree."""
 from itertools import combinations_with_replacement
 import json

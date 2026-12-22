@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Classical Abelian symmetries and selection rules of generic 4D renormalizable actions."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact Abelian rephasings of an integer interaction matrix, modulo known phases."""
 
 from __future__ import annotations

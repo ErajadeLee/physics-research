@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Offline, process-level checks of report publication and the opt-in MCP tools."""
 import json
 import os
@@ -102,6 +105,30 @@ class ReportCliTests(unittest.TestCase):
                     self.assertTrue(result["issues"])
                 finally:
                     path.write_bytes(original)
+
+    def test_language_is_a_verified_view_setting_and_preserves_legacy_bundles(self):
+        from physics_core import source_digest
+        save(self.contract, {"model": MODEL, "tasks": ["gauge"]})
+        views = {}
+        for lang, flags in (("en", []), ("zh", ["--language", "zh"]), ("both", ["--language", "both"])):
+            target = self.root / lang
+            result = self.cli("report", "--inputs", self.contract, *flags, "--out", target)
+            self.assertEqual(self.cli("report-verify", target)["report_id"], result["report_id"])
+            views[lang] = result["report_id"]
+            html = (target / "report.html").read_text(encoding="utf-8")
+            md = (target / "report.md").read_text(encoding="utf-8")
+            for view in (html, md):
+                self.assertEqual("Physics research report" in view, lang != "zh")
+                self.assertEqual("物理研究报告" in view, lang != "en")
+                if lang == "en":
+                    self.assertNotRegex(view, r"[\u4e00-\u9fff]")
+            manifest = json.loads((target / "environment.json").read_bytes())
+            self.assertEqual(manifest["language"], lang)
+        self.assertEqual(len(set(views.values())), 1)
+        manifest.pop("language")
+        manifest.pop("digest")
+        save(target / "environment.json", dict(manifest, digest=source_digest(manifest)))
+        self.assertEqual(self.cli("report-verify", target)["report_id"], views["both"])
 
     def mcp(self, flags, *calls):
         messages = [

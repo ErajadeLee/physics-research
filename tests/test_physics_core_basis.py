@@ -1,10 +1,12 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Semantic contracts at the three-program boundary."""
 import io
 import json
 from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import os
 import unittest
 from unittest.mock import patch
 
@@ -71,7 +73,6 @@ class BasisTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Basis.from_report(report)
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_real_field_and_abelian_character(self):
         b = Basis(example("a4_triplet"))
         self.assertEqual(b.tensor_index("Phi").shape, (1, 1, 1, 3))

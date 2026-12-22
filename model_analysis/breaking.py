@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Expand a classical model around specified Lorentz-scalar backgrounds."""
 
 from __future__ import annotations

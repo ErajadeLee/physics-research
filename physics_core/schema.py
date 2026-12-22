@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Normalize group factors and covariant fields for Model Analysis."""
 
 from __future__ import annotations

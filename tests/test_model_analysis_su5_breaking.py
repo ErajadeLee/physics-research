@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Checks of the SU(5) adjoint breaking in the defining matrix representation."""
 
 from collections import Counter

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Verify a specified generalized CP on a compiled 4D classical action."""
 from __future__ import annotations
 

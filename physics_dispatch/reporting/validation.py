@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Reconstruct the report from local full receipts. Digests check consistency, not authorship."""
 from copy import deepcopy
 import json
@@ -166,7 +169,7 @@ def coverage(contract, findings, notes=()):
             if (status == "complete" and key in required and contract["require_interpretation"] and
                     not any(f["id"] in refs and (not needs_control or controls & refs) for refs in interpretations)):
                 status = "needs_interpretation"
-        rows.append(dict(task=key, scope=task_scope(key), zh=zh, en=en, status=status, required=key in required,
+        rows.append(dict(task=key, scope=task_scope(key), en=en, zh=zh, status=status, required=key in required,
                          requires_control=needs_control, control_fields=control_fields(key) if needs_control or not strict else [],
                          missing=plan["missing"], evidence=[f["id"] for f in findings if f["task"] == key]))
         if "scope_mode" in contract:

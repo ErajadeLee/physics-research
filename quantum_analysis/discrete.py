@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Spin x Z_n Weyl anomalies and explicit mixed product-background tests.
 
 Hsieh 1808.02881 (2.31)-(2.32) gives the two pure Spin x Z_n invariants.

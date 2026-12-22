@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent mass reconstructions for the convenient flavour matrix inputs."""
 
 from fractions import Fraction

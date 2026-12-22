@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """The exact algebra layer takes matrices and polynomials, never field tables."""
 from itertools import product
 import json

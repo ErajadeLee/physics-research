@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Reference checks for polynomial derivations and real counterexample records."""
 import json
 from random import Random

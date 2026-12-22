@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact quadratic group data with the longest roots of squared length two."""
 from fractions import Fraction
 

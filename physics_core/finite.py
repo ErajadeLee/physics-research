@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact finite-group characters and matrix representations without Wolfram."""
 
 from __future__ import annotations
@@ -277,19 +280,19 @@ def _conjugate_coefficients(order, coefficients):
 
 
 CATALOG_SHA256 = "5c0bed2d82391d6fcbe4708dad4de36d36bbd4ec2713f93ccc742434a8c95056"
+BUNDLED_CATALOG = Path(__file__).with_name("data") / "BundledFiniteGroups.json"
 
 
 def _reference_key():
     """Invalidate cached groups if the configured catalog changes."""
     source = os.environ.get("PHYSICS_FINITE_GROUPS")
-    if not source:
-        raise ValueError("Finite-group catalog required. Set PHYSICS_FINITE_GROUPS to the "
-                         "verified UVBuilder JSON file. See physics_core/data/PROVENANCE.md.")
-    file = Path(source).expanduser().resolve()
     try:
+        file = Path(source).expanduser().resolve() if source else BUNDLED_CATALOG
         stat = file.stat()
-    except OSError as exc:
-        raise ValueError("Cannot access PHYSICS_FINITE_GROUPS. Check the local file path.") from exc
+    except (OSError, RuntimeError) as exc:
+        if source:
+            raise ValueError("Cannot access PHYSICS_FINITE_GROUPS. Check the path or unset it.") from exc
+        raise ValueError("Cannot access the bundled UVBuilder catalog. Reinstall Physics Research.") from exc
     return file, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
 
 
@@ -298,12 +301,13 @@ def _catalog(data_path):
     if data_path is not None:
         return _catalog_content(Path(data_path).read_bytes())
     file = _reference_key()[0]
+    label = "PHYSICS_FINITE_GROUPS" if os.environ.get("PHYSICS_FINITE_GROUPS") else "Bundled UVBuilder catalog"
     try:
         payload = file.read_bytes()
     except OSError as exc:
-        raise ValueError("Cannot read PHYSICS_FINITE_GROUPS. Set it to a readable JSON file.") from exc
+        raise ValueError(f"Cannot read {label}. See physics_core/data/PROVENANCE.md.") from exc
     if sha256(payload).hexdigest() != CATALOG_SHA256:
-        raise ValueError("PHYSICS_FINITE_GROUPS SHA-256 mismatch. See physics_core/data/PROVENANCE.md "
+        raise ValueError(f"{label} SHA-256 mismatch. See physics_core/data/PROVENANCE.md "
                          "for the required snapshot or use an explicit data_file for a custom catalog.")
     return _catalog_content(payload)
 

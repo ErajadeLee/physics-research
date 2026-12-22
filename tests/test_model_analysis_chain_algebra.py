@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Root-certified labels for intermediate compact stabilizer algebras."""
 from fractions import Fraction
 import json

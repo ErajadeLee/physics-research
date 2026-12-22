@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Sampled event localization, trajectory boundaries and diagnostics."""
 from copy import deepcopy
 from importlib.resources import files

@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent analytic benchmarks for the broken-model spectrum pipeline.
 
 Expected masses below are derived from the displayed invariant potentials,
@@ -7,7 +10,6 @@ not from the implementation's component-derivative helpers.
 from copy import deepcopy
 import json
 from pathlib import Path
-import os
 import unittest
 
 import numpy as np
@@ -104,7 +106,6 @@ class SpectrumIntegrationTests(unittest.TestCase):
         self.assertMassesSquared(report, 'scalar', [0, 0, 4])
         self.assertMassesSquared(report, 'gauge', [0, 4, 4])
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_a4_to_z3_has_a_doublet_but_no_goldstone(self):
         # V=c1 sum(x_i^2)+3*c2*x*y*z+c3 sum(i<j,x_i^2*x_j^2)
         #   +c4 sum(x_i^4).  At x=y=z=1,c2=c3=1,c4=2, c1=-15/2;
@@ -181,7 +182,6 @@ class SpectrumIntegrationTests(unittest.TestCase):
                     for row in report['scalar']['coordinates']}
         self.assertEqual(by_field, {'S': 0, 'T': 4})
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_partial_parent_does_not_claim_a_complete_spectrum(self):
         broken = break_model(_example('a4_triplet.json'), _example('a4_z3.json'),
                              max_components=1)

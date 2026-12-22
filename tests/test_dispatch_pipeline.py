@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Evidence separation, missing inputs and reproducibility through public tools."""
 from copy import deepcopy
 import json

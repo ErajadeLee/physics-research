@@ -35,17 +35,30 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: |
+            requirements.txt
+            tools/skill-requirements.txt
       - name: Build the combined wheel
         run: python -m pip wheel --no-deps --wheel-dir dist .
       - name: Install from wheel
         working-directory: ${{ runner.temp }}
         run: python -m pip install --pre --find-links "${{ github.workspace }}/dist" --no-index physics-research-suite --no-deps
+      - name: Install exact pure Python inputs for the skill
+        run: python -m pip install --only-binary=:all: --require-hashes --no-deps -r tools/skill-requirements.txt
       - name: Install numerical dependencies
         run: python -m pip install -r requirements.txt
       - name: Check installed entry point outside the checkout
         working-directory: ${{ runner.temp }}
         run: physics-research plan gauge --example sm-gauge
+      - name: Check the bundled A4 character table from the installed wheel
+        working-directory: ${{ runner.temp }}
+        run: python -I -B -m model_analysis finite 12 3 --tensor 4 4
+      - name: Check the English report example from the installed wheel
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -I -B -X utf8 -m physics_dispatch report --inputs "${{ github.workspace }}/examples/sm-check.json" --plan-only
+          python -I -B -X utf8 -m physics_dispatch report --inputs "${{ github.workspace }}/examples/sm-check.json" --out example-report
+          python -I -B -X utf8 -m physics_dispatch report-verify example-report
       - name: Check the host environment
         run: python -I -B -X utf8 skills/physics-research/scripts/physics.py doctor
       - name: Run regression tests
@@ -54,5 +67,25 @@ jobs:
         run: python -B benchmarks/check.py
       - name: Build the skill
         run: python -B tools/package_physics_skill.py
+      - name: Build the source archive from the checked-out commit
+        run: git archive --format=zip --prefix=physics-research/ --output=dist/PhysicsResearch-1.1.0rc7-source.zip HEAD
       - name: Inspect candidate files
         run: python -B tools/check_release.py
+      - name: Test the extracted skill on a host with only NumPy
+        shell: python {0}
+        run: |
+          import json, os, pathlib, subprocess, tempfile, venv, zipfile
+          archive, = pathlib.Path("dist").glob("PhysicsResearch-Codex-*.zip")
+          with tempfile.TemporaryDirectory() as tmp:
+              root = pathlib.Path(tmp)
+              venv.create(root / "host", with_pip=True)
+              py = root / "host" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+              subprocess.run([py, "-m", "pip", "install", "numpy>=1.24,<3"], check=True)
+              subprocess.run([py, "-I", "-c", "import importlib.util as u; assert not any(u.find_spec(x) for x in ['sympy','mpmath','physics_dispatch'])"], check=True)
+              with zipfile.ZipFile(archive) as z:
+                  z.extractall(root)
+              cmd = [py, "-I", "-B", "-X", "utf8", root / "physics-research/scripts/physics.py"]
+              doc = json.loads(subprocess.check_output([*cmd, "doctor"], cwd=root))
+              assert doc["status"] == "ready" and doc["dependency_sources"] == {"numpy":"host", "mpmath":"bundled", "sympy":"bundled"}
+              run = json.loads(subprocess.check_output([*cmd, "run", "real-solve", "--example", "real-system"], cwd=root))
+              assert run["status"] == "complete"

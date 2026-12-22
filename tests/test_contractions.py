@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Sparse exact contractions and dummy-index normalization."""
 from copy import deepcopy
 from fractions import Fraction

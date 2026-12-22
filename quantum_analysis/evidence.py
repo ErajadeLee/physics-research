@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Coordinate independent quantum checks without importing classical analysis."""
 from __future__ import annotations
 
@@ -78,6 +81,22 @@ def _check_rg(snapshot, options, imported, system):
     return result
 
 
+def _residues(discrete):
+    """Keep a bounded view of the independent checks, prioritizing counterexamples."""
+    rows = []
+    for status in ("failed", "partial", "passed"):
+        for name, result in discrete.items():
+            for check in result["checks"]:
+                if check["status"] != status:
+                    continue
+                rows.append({"factor": name, "role": result["role"],
+                             **{k: check[k] for k in ("kind", "factors", "status", "numerator",
+                                                      "modulus", "value", "phase_turns")}})
+                if len(rows) == 12:
+                    return rows
+    return rows
+
+
 def analyze_evidence(model, config, *, classical=None, system=None):
     """Collect results for one model. A complete audit can contain failed tests."""
     check_keys(config, {"currents", "rg", "discrete", "max_weights", "max_operations"}, "Evidence")
@@ -129,6 +148,8 @@ def analyze_evidence(model, config, *, classical=None, system=None):
         "anomaly_status": anomalies["status"], "current_status": current_status,
         "classical_status": imported["verdict"] if imported else "not_requested",
         "discrete_status": {k: v["status"] for k, v in discrete.items()}, "rg_status": rg_status,
+        "discrete_channel_count": sum(len(v["checks"]) for v in discrete.values()),
+        "discrete_residues": _residues(discrete),
         "anomalies": anomalies, "currents": currents, "discrete": discrete,
         "classical": imported, "rg": rg, "diagnostics": diagnostics,
         "radiative_stability": {"all_orders": "not_established",
@@ -147,25 +168,45 @@ def analyze_evidence(model, config, *, classical=None, system=None):
 
 def evidence_markdown(report):
     """Summarize separate verdicts without promoting them to a combined physics claim."""
-    rows = ["# 量子一致性与重整化群证据", "",
-            f"模型标识为 `{report['model_id']}`。", "",
-            "完成状态只反映申请的计算是否得到结果。有反例的检验也可以完成。", "",
-            "| 检查项 | 结果 |", "| --- | --- |",
-            f"| 任务完成状态 | {report['status']} |",
-            f"| 连续规范反常及相关检验 | {report['anomaly_status']} |",
-            f"| 指定或选出的全局流 | {report['current_status']} |",
-            f"| 经典保护证据 | {report['classical_status']} |",
-            f"| 指定圈阶的 RG 保持性 | {report['rg_status']} |",
-            "| 全阶辐射保护 | 未确立 |"]
+    rows = ["# Quantum consistency and renormalization group evidence", "",
+            f"Model ID `{report['model_id']}`", "",
+            "Completion records whether the requested calculations returned results. "
+            "A completed test can yield a counterexample.", "",
+            "| Check | Result |", "| --- | --- |",
+            f"| Calculation status | {report['status']} |",
+            f"| Continuous gauge anomalies and related checks | {report['anomaly_status']} |",
+            f"| Specified or selected global current | {report['current_status']} |",
+            f"| Evidence for classical protection | {report['classical_status']} |",
+            f"| RG invariance at the specified loop order | {report['rg_status']} |",
+            "| Radiative protection to all orders | Not established |"]
     for key, value in report["discrete_status"].items():
-        rows.append(f"| 独立循环因子 {key} | {value} |")
+        rows.append(f"| Independent cyclic factor {key} | {value} |")
+    residues = report.get("discrete_residues", [])
+    if residues:
+        rows += ["", "## Independent cyclic checks", "",
+                 "| Role | Channel | Residue | Phase in turns | Result |",
+                 "| --- | --- | --- | --- | --- |"]
+        for check in residues:
+            channel = f"{check['kind']} ({', '.join(check['factors'])})"
+            residue = f"{check['value']} mod {check['modulus']}" if check["value"] is not None else "unknown"
+            rows.append(f"| {check['role']} | {channel} | {residue} | "
+                        f"{check['phase_turns'] or 'unknown'} | {check['status']} |")
+        count = report["discrete_channel_count"]
+        if len(residues) < count:
+            rows += ["", f"Showing {len(residues)} of {count} channels. See the JSON for all checks."]
+        rows += ["", "A nonzero residue remains a failed check even when coverage is partial. "
+                 "For a global symmetry it can obstruct gauging that symmetry. "
+                 "Individual checks do not cover joint discrete backgrounds."]
     rg = report["rg"]
     if rg:
-        rows.extend(["", f"给定流的圈阶标签为 {rg['loop_order']}。判定依据为 {rg['reason']}。"])
+        rows.extend(["", f"The supplied RG flow has loop order {rg['loop_order']}. "
+                     f"The recorded reason for the verdict is `{rg['reason']}`."])
         if rg["counterexample"]:
-            rows.append("已在实约束集上找到导数非零的反例，见 JSON 中的 rg.counterexample。")
-    rows += ["", "规范反常与全局流检验相互独立。程序未将所测流自动等同于经典保护生成元。"
-             "给定阶的 RG 证据不覆盖其他圈阶、有限量子修正或阈值匹配。"]
+            rows.append("A derivative is nonzero at a real point satisfying all constraints. "
+                        "See `rg.counterexample` in the JSON report.")
+    rows += ["", "The gauge anomaly and global current checks are independent. The tested current need not "
+             "coincide with the generator of classical protection. The RG evidence does not cover other "
+             "loop orders, finite quantum corrections or threshold matching."]
     if report["diagnostics"]:
-        rows += ["", "## 诊断", ""] + ["- " + str(item).replace("\n", " ") for item in report["diagnostics"]]
+        rows += ["", "## Diagnostics", ""] + ["- " + str(item).replace("\n", " ") for item in report["diagnostics"]]
     return "\n".join(rows)+"\n"

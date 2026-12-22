@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent root and matrix checks of continuous UV-to-IR embeddings."""
 
 from fractions import Fraction

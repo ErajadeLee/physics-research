@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Cross-package invariants for the first shared-core release."""
 import hashlib
 import importlib
@@ -9,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 import physics_core as pc
+from physics_core.finite import CATALOG_SHA256
 from model_analysis import anomalies
 from model_analysis.analysis import analyze
 from model_analysis.symmetries import analyze_symmetries
@@ -81,20 +85,35 @@ class CoreIdentityTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Duplicate JSON"):
                 pc.Model.from_file(path)
 
-    def test_missing_and_unverified_reference_catalog(self):
+    def test_bundled_catalog_is_the_default(self):
+        source = Path(pc.__file__).parent / "data" / "BundledFiniteGroups.json"
+        self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), CATALOG_SHA256)
+        with patch.dict(os.environ):
+            os.environ.pop("PHYSICS_FINITE_GROUPS", None)
+            catalog = pc.finite_group_catalog()
+            self.assertEqual(len(catalog), 312)
+            self.assertEqual(pc.finite_group(12, 3).dimensions, (1, 1, 1, 3))
+            os.environ["PHYSICS_FINITE_GROUPS"] = ""
+            self.assertEqual(pc.finite_group_catalog(), catalog)
+
+    def test_reference_override_is_verified_and_never_silently_ignored(self):
         with TemporaryDirectory() as directory, patch.dict(os.environ):
             os.environ.pop("PHYSICS_FINITE_GROUPS", None)
-            with self.assertRaisesRegex(ValueError, "PHYSICS_FINITE_GROUPS"):
-                pc.finite_group(12, 3)
+            original = pc.finite_group(12, 3)
             path = Path(directory) / "groups.json"
             os.environ["PHYSICS_FINITE_GROUPS"] = str(path)
             with self.assertRaisesRegex(ValueError, "Cannot access"):
                 pc.finite_group_catalog()
+            source = Path(pc.__file__).parent / "data" / "BundledFiniteGroups.json"
+            path.write_bytes(source.read_bytes())
+            self.assertEqual(pc.finite_group(12, 3).dimensions, original.dimensions)
             path.write_bytes(b"{}")
             with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
                 pc.finite_group(12, 3)
+            os.environ.pop("PHYSICS_FINITE_GROUPS")
+            self.assertEqual(pc.finite_group(12, 3).dimensions, original.dimensions)
 
-    @patch.dict(os.environ, {"PHYSICS_FINITE_GROUPS": ""})
+    @patch.dict(os.environ, {"PHYSICS_FINITE_GROUPS": "unavailable-reference.json"})
     def test_catalog_change_reloads_custom_group_and_invalidates_snapshot(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "catalog.json"

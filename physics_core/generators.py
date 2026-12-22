@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact matrices for field components in a fixed highest-weight basis."""
 
 from collections import defaultdict

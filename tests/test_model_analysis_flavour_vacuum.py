@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Vacuum witnesses use the same compact gauge action as the compiler."""
 import json
 import unittest

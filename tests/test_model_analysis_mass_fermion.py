@@ -1,9 +1,11 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Fermion masses reconstructed from compiled, shifted Grassmann polynomials."""
 
 from copy import deepcopy
 import json
 from pathlib import Path
-import os
 import unittest
 
 import sympy as sp
@@ -88,7 +90,6 @@ class FermionMassTests(unittest.TestCase):
         c = parameter_symbols(report)['c_M_1']
         self.assertEqual(sp.simplify(normalized.H * normalized), c*sp.conjugate(c)*sp.eye(3))
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_pseudoreal_finite_doublet_pairs_flavours(self):
         report = _unshifted({
             'groups': [{'id': 'Q8', 'kind': 'finite', 'order': 8, 'catalog_id': 4}],

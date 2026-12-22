@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Generate, inspect and evolve one-loop systems independently."""
 import argparse
 import json

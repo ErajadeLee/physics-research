@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Public task boundary for the standalone model analysis package."""
 
 MODEL_TASKS = ("group", "finite", "tensors", "analyze", "lagrangian", "break",

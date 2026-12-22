@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Read the Weyl mass tensor directly from the shifted Grassmann action.
 
 The independent spinors in this module are all left handed.  A declared

@@ -1,7 +1,9 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Public certificates, spectator multiplicities and independent-field aliases."""
 from copy import deepcopy
 from fractions import Fraction
-import os
 import unittest
 
 from model_analysis.chain_branching import match_models
@@ -25,7 +27,6 @@ class ChainBranchingEdgeCases(unittest.TestCase):
         with self.assertRaises(ValueError):
             match_models(uv, ir, forged)
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_removed_finite_factor_counts_only_its_dimension_once(self):
         uv = {'groups': [{'id': 'G', 'kind': 'lie', 'family': 'A', 'rank': 1},
                          {'id': 'A', 'kind': 'finite', 'order': 12, 'catalog_id': 3}],
@@ -59,7 +60,6 @@ class ChainBranchingEdgeCases(unittest.TestCase):
         self.assertEqual(sum(row['multiplicity'] for row in result['restricted_uv_inventory']), 4)
         self.assertEqual({row['source_field'] for row in result['branching']['branches']}, {'D_L', 'D_Rc'})
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_matching_matter_is_not_a_certificate_that_trivial_action_breaks(self):
         from model_analysis.chains import find_breaking_chains
         uv = {'groups': [{'id': 'A', 'kind': 'finite', 'order': 12, 'catalog_id': 3}],

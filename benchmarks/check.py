@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Compare four illustrative dispatch examples with the references in docs/benchmarks.md."""
 import json
 import math

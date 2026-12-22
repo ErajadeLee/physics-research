@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact certificates for field-table isomorphisms and local-action comparisons."""
 from collections import Counter, defaultdict
 from copy import deepcopy

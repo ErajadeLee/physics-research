@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Test which relations a common connected flavour symmetry actually enforces."""
 from __future__ import annotations
 

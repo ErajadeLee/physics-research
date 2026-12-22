@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Global tree-level orbits for two equal-hypercharge Z2 doublets."""
 from copy import deepcopy
 from fractions import Fraction

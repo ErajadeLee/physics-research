@@ -1,8 +1,10 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Physical selection-rule checks independent of a particular Smith basis."""
 
 import json
 from pathlib import Path
-import os
 import unittest
 
 from model_analysis.symmetries import analyze_symmetries
@@ -119,7 +121,6 @@ class SymmetryPhysicsTests(unittest.TestCase):
         self.assertIsNone(cubic['vacuum_witness'])
         self.assertFalse(by_id(result['protection'], 'third')['solutions'])
 
-    @unittest.skipUnless(os.environ.get("PHYSICS_FINITE_GROUPS"), "requires PHYSICS_FINITE_GROUPS")
     def test_limited_finite_character_check_preserves_valid_phase_evidence(self):
         # The finite-character data offer no fifth Adams trace. This limits
         # the optional operator count, not the real singlet's sign selection.

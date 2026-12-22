@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Generic dimensions of families of local actions modulo kinetic basis changes."""
 from __future__ import annotations
 

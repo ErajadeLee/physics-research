@@ -1,8 +1,10 @@
-# 单态–三重态模型的可复核示例
+# A reproducible singlet–triplet benchmark
 
-场表取自 `examples/st_symmetry_fields.json`，数值点为 `examples/st_vacuum.json`。所有有量纲的量采用 GeV 及其幂。这是计算示例，未拟合实验数据。它包含一个奇宇称 Weyl 单态 $N$、一个奇宇称 Weyl 三重态 $\Sigma$、一个奇宇称复双重态 $\eta$ 和一个偶宇称实三重态 $\Omega$。标准模型 Yukawa 只保留顶夸克。$N$ 和 $\Sigma$ 只与第一代轻子及 $\eta$ 耦合，另有 $N\Sigma\Omega$ 耦合。所有未列入 `binding.parameters` 的算符系数都置为零。
+[简体中文 · Detailed reference](ST_POINT.zh-CN.md) · [Model Analysis](README.md)
 
-## 输入与坐标
+The inputs are `examples/st_symmetry_fields.json` and `examples/st_vacuum.json` inside Model Analysis. Dimensionful quantities use powers of GeV. This illustrative model adds a parity-odd Weyl singlet $N$, Weyl triplet $Σ$ and complex doublet $η$, and a parity-even real triplet $Ω$. Only the top Yukawa survives among SM Yukawas. The new singlet and triplet couple to the first lepton generation and $η$. The model also includes the singlet–triplet coupling to $Ω$. Unlisted operator coefficients vanish.
+
+## Background and coordinates
 
 ```python
 import json
@@ -22,9 +24,7 @@ loop = radiative_vacuum(action, dict(cfg, scale=point["scale"]))
 control = radiative_vacuum(action, dict(cfg, scale=2*point["scale"]))
 ```
 
-`action` 只需生成一次。复双重态各占四个实坐标，按带电和中性分量的实部、再按两者的虚部排列。实三重态占后三个坐标。两个起点取 $(h,r,w)=(246,0,2)$ 和 $(290,50,-4)$。优化坐标是从零编号的 $x_1=h=\sqrt2\,\mathrm{Re}\,\Phi^0$、$x_5=r=\sqrt2\,\mathrm{Re}\,\eta^0$、$x_9=w=\Omega^0$。其余八个坐标在搜索时固定为零。完整背景谱含 11 个实标量、49 个 Weyl 分量和 12 个规范场，包括零质量模。
-
-中性实切片的势为
+The 11 real scalar coordinates consist of four per complex doublet and the three real triplet components. The two starts in $(h,r,w)$ are $(246,0,2)$ and $(290,50,-4)$. Only real neutral components at zero-based indices 1, 5 and 9 move. The full spectrum includes 11 real scalars, 49 Weyl components and 12 gauge fields, including massless modes. On this slice,
 
 $$
 \begin{aligned}
@@ -34,37 +34,34 @@ $$
 \end{aligned}
 $$
 
-这里采用 $\lambda_H h^4/4$ 的归一化。三次耦合在本场表中对应 $c_{V,4}=-\sqrt2 a_H$ 与 $c_{V,5}=-\sqrt2 a_E$。一圈势使用分量作用量生成的完整背景谱。输入文件中的系数编号只适用于本场表。
+The trilinears correspond to $c_{V,4}=-\sqrt2 a_H$ and $c_{V,5}=-\sqrt2 a_E$ in this basis. Coefficient numbers depend on this field table.
 
-## 此数值点的全空间树级证明
+## Tree-level global bound for this point
 
-以下推导独立于数值优化器。令 $h^2=2\Phi^\dagger\Phi$、$r^2=2\eta^\dagger\eta$、$w=\|\Omega\|$，三者非负。两个双重态的复内积满足 $|2\Phi^\dagger\eta|^2\le h^2r^2$。三次项涉及的双重态伴随向量长度分别是 $h^2,r^2$。由 Cauchy–Schwarz 不等式，任意方向的 $4V$ 都不小于上式将 $\lambda_5$ 换成 $-|\lambda_5|$ 后的值。这里使用了 $a_H,a_E>0$ 和 $\lambda_4-|\lambda_5|<0$。在 $r=0$ 时可同时取到下界。
+Take $h^2=2\Phi^\dagger\Phi$, $r^2=2\eta^\dagger\eta$ and $w=\|\Omega\|$, with nonnegative radii. Cauchy–Schwarz bounds $|2\Phi^\dagger\eta|^2$ by $h^2r^2$. The adjoint vectors of the doublets have lengths $h^2$ and $r^2$. Since both trilinears are positive and $\lambda_4-|\lambda_5|<0$, replacing $\lambda_5$ by $-|\lambda_5|$ gives a lower bound on the full potential. It is attainable at $r=0$.
 
-- $\lambda_E>0$ 且 $\lambda_3+\lambda_4-|\lambda_5|=0.05999>0$。
-- $m_E^2+\lambda_{EO}w^2/2-a_Ew/2\ge m_E^2-a_E^2/(8\lambda_{EO})=44060.9375\,\mathrm{GeV}^2>0$。
-
-所以全局最低点必须有 $r=0$。令 $k=\lambda_{HO}$ 及 $B(w)=m_H^2+kw^2/2-a_Hw/2$。消去 $h^2=\max(0,-B/\lambda_H)$ 后得到
+The odd self-coupling is positive, $\lambda_3+\lambda_4-|\lambda_5|=0.05999$ and $m_E^2+\lambda_{EO}w^2/2-a_Ew/2$ is at least $44060.9375$ GeV². A global minimum therefore requires $r=0$. With $k=\lambda_{HO}$ and $B(w)=m_H^2+kw^2/2-a_Hw/2$, minimizing over $h^2$ gives
 
 $$
 F(w)=m_O^2w^2/2+\lambda_Ow^4/4-\min(B,0)^2/(4\lambda_H).
 $$
 
-$F'$ 在 $B=0$ 处连续。$B\ge0$ 的开区间内 $F''\ge m_O^2$。$B<0$ 时 $(B')^2=2k(B-m_H^2)+a_H^2/4$，因此
+The derivative is continuous across $B=0$. For $B>0$ the second derivative is at least $m_O^2$. For $B<0$ use $(B')^2=2k(B-m_H^2)+a_H^2/4$ to obtain
 
 $$
 F''(w)\ge m_O^2-\frac{a_H^2/4-2km_H^2}{2\lambda_H}
 >85192\,\mathrm{GeV}^2.
 $$
 
-于是 $F$ 严格凸。代入参数恰有 $F'(2)=0$ 且 $h=246$。全局最低值为 $-117927590.516\,\mathrm{GeV}^4$，取到下界的中性代表保持 $Z_2$。规范轨道维数为 3，剩余连续规范群维数为 9。树级 Hessian 有三个规范零模，最小非零本征值约 $15585.3012\,\mathrm{GeV}^2$。`tests/test_st_point19.py` 用精确多项式核对完整实分量势、上述不等式和驻点条件，并另用解析质量谱核对若干背景。一般数值优化器仍按局部搜索报告，`global_certified` 不会自动读取本例的手工证明。
+Thus $F$ is strictly convex. At $w=2$ its first derivative vanishes and $h=246$. The global energy is $-117927590.516$ GeV⁴ and parity is preserved. The three gauge zero modes leave nine unbroken continuous generators. The lowest nonzero squared mass is approximately $15585.3012$ GeV². See `tests/test_st_point19.py` in the source tree. The general numerical optimizer still reports a local search.
 
-## 一圈检验与限制
+## Fixed-input one-loop comparison
 
-采用零温 Landau 规范和 $\overline{\mathrm{MS}}$ 约定。两次计算保持参数点不变，只改变对数中的尺度。这是固定参数的敏感性检验，没有进行 RG 演化。
+The example uses zero-temperature Landau gauge and the MS-bar scheme. Only the scale in the logarithms changes. Couplings are held fixed.
 
-| $\mu$（GeV） | $h$（GeV） | $r$（GeV） | $w$（GeV） | 候选背景上的最小树级标量 $m^2$（GeV²） | 判定 |
-|---:|---:|---:|---:|---:|---|
-| 90 | 247.8065 | 约 0 | 2.01647 | +114.80 | 中性切片内的局部候选 |
-| 180 | 231.6526 | 约 0 | 1.77667 | −882.73 | 三个负模，仅保留实部延拓诊断 |
+| Scale (GeV) | $h$ (GeV) | $r$ (GeV) | $w$ (GeV) | Lowest tree scalar squared mass (GeV²) | Interpretation |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 90 | 247.8065 | ≈0 | 2.01647 | +114.80 | Local candidate within the neutral slice |
+| 180 | 231.6526 | ≈0 | 1.77667 | −882.73 | Three negative modes, real-part continuation only |
 
-90 GeV 的候选在终点没有负模，搜索过程中仍可能探测到负模。180 GeV 时 `best` 为空，应单独查看 `best_real` 和虚部。表中曲率来自候选背景的树级 Hessian，一圈实部的切片曲率另见 `curvature_eigenvalues`。没有完成全场空间的一圈最低点证明、Goldstone 重求和、阈值匹配或热演化。不能用这两行断言发生了物理相变或一圈 $Z_2$ 破缺。
+At 180 GeV inspect `best_real` and the imaginary contribution. The `best` field is empty. The separate `curvature_eigenvalues` refer to the real loop potential on the slice. Neither row establishes a full one-loop global minimum, RG evolution, a physical phase transition or a thermal history.

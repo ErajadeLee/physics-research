@@ -1,28 +1,71 @@
 # Physics RGE 0.3.0
 
-[thresholds](THRESHOLDS.md) 支持用户指定阈值、不同参数表和显式匹配映射。多代复 Yukawa 的一圈生成示例见 [MATTER](MATTER.md)。
+[简体中文](README.zh-CN.md)
 
-新增 [events](EVENTS.md)，可在已到达的对数尺度区间中定位监测多项式的零点。
+Physics RGE generates one-loop beta functions, integrates real systems of ordinary differential equations, locates zeros along a trajectory and checks whether parameter relations survive running. It is a Python calculation module. You can use it without an AI client, a skill or an API key.
 
-独立的一圈重整化群计算引擎。只依赖 Physics Core 0.7.0 的模型、群论和代数接口。Python 3.10+，符号生成和积分另需 SymPy 1.13 或 1.14。无需安装另两个分析程序、Wolfram、PyR@TE 或 RGBeta。
+## First calculation
 
-| 命令 | 输入与产物 | 说明 |
-| --- | --- | --- |
-| `gauge` | 场表 → 规范耦合、逐场贡献、多个 U(1) 的混合矩阵 | [表示、指标和基底](GAUGE.md) |
-| `matter` | 作用量 → 标量、Weyl 质量、Yukawa 和规范耦合的联合方程 | [假设、公式和投影](MATTER.md) |
-| `rg-stability` | 生成或提供的多项式流与指定等式 → 闭合证明、反例或未判定 | [稳定性检验](RG_STABILITY.md) |
-| `evolve` | 完整实变量流与有边界的初值问题 → 轨迹、误差控制和终止原因 | [数值算法](EVOLUTION.md) |
+Use Python 3.10 or later. From the source root, install the suite once in your virtual environment and run the following commands. If the wheel is already installed, skip the installation step. Example paths below are relative to the source root.
 
-在源码根目录使用以下命令。无编译器时可用 `--backend python`，放在子命令前面。
-
-```powershell
+```sh
+python -m pip install .
+python -m physics_rge scope
 python -m physics_rge gauge --model physics_rge/examples/gauge_sm.json
-python -m physics_rge matter --config physics_rge/examples/matter_yukawa.json
-$a = python -m model_analysis export-rge --model model_analysis/examples/sm_fields.json --config model_analysis/examples/rg_sm_top.json | ConvertFrom-Json
-$b = python -m physics_rge matter --action $a.report_json | ConvertFrom-Json
-python -m physics_rge evolve --config physics_rge/examples/run_sm_top.json --system $b.report_json
 ```
 
-`--system` 接收生成报告的 JSON。引擎检查摘要和重复字段，拒绝冲突参数、部分方程和已修改的方程。摘要用于检测内容错配，请自行确认上游来源可信。直接提供方程时，已有给定流接口仍可用。微分算子默认采用 $D=(4\pi)^2 d/d\ln\mu$，自动生成限一圈，每段的活跃场固定。跨阈值演化用 thresholds 接收给定的匹配关系。
+The three-generation Standard Model example uses ordinary hypercharge with $Y_H=1/2$. For $D=(4\pi)^2 d/d\ln\mu$ and $Dg_i=b_i g_i^3$, expect $(b_3,b_2,b_Y)=(-7,-19/6,41/6)$. This step computes the equations. Integrating them requires boundary conditions and a scale interval.
 
-Python 用 `generate_gauge(model, config)` 或 `generate_matter(config, action=report)` 得到报告。`attach_system(options, report)` 的返回值可直接交给 `evolve` 或 `analyze_rg_stability`。只有规范任务支持多 U(1)。完整联合方程的覆盖范围取决于组件作用量、投影和资源预算。
+The CLI prints a JSON summary with `report_json` and `report_markdown`. Each run creates a new subdirectory under `physics_rge_runs/` or your chosen `--output-dir`. Read the English Markdown summary, then inspect the JSON for diagnostics, assumptions and numerical results. The installed command `physics-rge` is equivalent to `python -m physics_rge`. For the Python backend, place `--backend python` before the subcommand.
+
+## Choose a task
+
+| Command | Inputs | Result | Guide |
+| --- | --- | --- | --- |
+| `gauge` | Field table | Gauge coefficients, contributions by field and mixing matrices for several U(1) factors | [Indices and conventions](GAUGE.md) |
+| `matter` | Canonical action or a supported parameterization | Coupled equations for scalars, Weyl masses, Yukawa and gauge couplings | [Equations and projections](MATTER.md) |
+| `rg-stability` | Polynomial flow and relations | Closure proof, counterexample or an unresolved verdict | [Stability](RG_STABILITY.md) |
+| `evolve` | Real flow, scale interval and initial conditions | Trajectory, error estimates and stopping reason | [Integration](EVOLUTION.md) |
+| `events` | Evolution inputs and monitor polynomials | Sampled zeros and brackets for sign changes | [Event search](EVENTS.md) |
+| `thresholds` | Directed regimes, threshold scales and explicit maps | Piecewise evolution with matching records | [Thresholds](THRESHOLDS.md) |
+
+## Run the generated equations
+
+The following PowerShell example passes the generated gauge system to the solver. The configuration supplies illustrative boundary values. The shell variable stores the CLI summary, and `--system` receives the full JSON report path.
+
+```powershell
+$gauge = python -m physics_rge gauge --model physics_rge/examples/gauge_sm.json | ConvertFrom-Json
+python -m physics_rge evolve --config physics_rge/examples/run_sm_scales.json --system $gauge.report_json
+```
+
+The same calculation is available from Python.
+
+```python
+from physics_core import Model, read_model_document
+from physics_rge import generate_gauge, attach_system, evolve
+
+model = Model.from_file("physics_rge/examples/gauge_sm.json")
+gauge = generate_gauge(model, {})
+options = read_model_document("physics_rge/examples/run_sm_scales.json")
+trajectory = evolve(attach_system(options, gauge))
+print(trajectory["status"], trajectory["final"])
+```
+
+The solver rejects conflicting inputs, partial equations and inconsistent digests. Verify the origin of upstream reports before using them. To supply a complete system directly, use `python -m physics_rge evolve --config physics_rge/examples/run_gauge.json`.
+
+## Include matter couplings
+
+```powershell
+python -m physics_rge matter --config physics_rge/examples/matter_yukawa.json
+$action = python -m model_analysis export-rge --model model_analysis/examples/sm_fields.json --config model_analysis/examples/rg_sm_top.json | ConvertFrom-Json
+$system = python -m physics_rge matter --action $action.report_json | ConvertFrom-Json
+python -m physics_rge evolve --config physics_rge/examples/run_sm_top.json --system $system.report_json
+```
+
+The first command uses a standalone Yukawa example. The remaining commands form a separate workflow, starting from a canonical action exported by Model Analysis. In Python, use `generate_matter(config, action=report)` and pass the result through `attach_system` to `evolve` or `analyze_rg_stability`.
+
+## Assumptions and limits
+
+Physics RGE uses Physics Core for models and algebra. Symbolic generation and integration use SymPy 1.13 or 1.14. The gauge task supports several U(1) factors. Coverage of the coupled system depends on the action, the chosen basis and the available resources. Inspect projection residuals before interpreting a generated system.
+
+Each regime has fixed active fields. Threshold matching requires explicit maps. The RG scale is not a temperature, and a sign change along an RG trajectory alone cannot establish vacuum symmetry breaking.

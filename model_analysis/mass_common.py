@@ -1,3 +1,6 @@
+# Copyright 2026 Shi-Yu Li
+# SPDX-License-Identifier: Apache-2.0
+
 """Exact symbolic interchange for the optional tree-level spectrum workflow."""
 
 from __future__ import annotations
